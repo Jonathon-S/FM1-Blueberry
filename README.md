@@ -8,6 +8,45 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
 3. In M-Flasher, use **FLASH FIRMWARE** (FIRMWARE mode), choose `FM1-Blueberry.fwsc`, and follow the prompts.
 
+## Features
+
+### Sequencer
+
+- 8 tracks with up to 20 simultaneous voices
+- 11 sections (A–K), each up to 16 bars
+- 8,000 events per project (notes and parameter locks)
+- Parameter locks
+- Individual bar and section toggling
+- Note repeat and probability
+- Undo and redo
+
+### Performance
+
+- Velocity-sensitive keys with adjustable sensitivity
+- Performance mode with instant, end-of-bar or end-of-section jumps between sections and bars
+- Mixer with individual track mute toggles
+- 16 Punch In FX with pressure sensitivity
+- Control All for temporary parameter changes across all tracks, restored on release
+- Arpeggiator
+
+### Sound
+
+- Morphing between two selectable single-cycle waveforms, with adjustable depth and speed
+- 9 drum kits with 11 sounds each
+- 54 individual drum and percussion presets
+- Per-track vibrato, tremolo and filter modulation
+
+### Mixing and effects
+
+- Per-track volume and pan
+- Reverb, delay, chorus and bitcrusher
+- Eight-channel real-time oscilloscope
+
+### Storage
+
+- Project saving and loading
+- Custom preset saving and loading
+
 ## Screenshots
 
 The buttons are listed left to right across the top row, then the bottom row.
