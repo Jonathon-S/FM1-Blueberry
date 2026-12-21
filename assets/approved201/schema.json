@@ -1,0 +1,578 @@
+{
+  "params": [
+    "P_LEVEL",
+    "P_ATK",
+    "P_DEC",
+    "P_SUS",
+    "P_REL",
+    "P_ED_FLT",
+    "P_ED_PIT",
+    "P_ED_SHP",
+    "P_ED_FX",
+    "P_LRATE",
+    "P_LWAVE",
+    "P_LPHASE",
+    "P_LFADE",
+    "P_LD_PIT",
+    "P_LD_FLT",
+    "P_LD_SHP",
+    "P_LD_AMP",
+    "P_AMODE",
+    "P_ARATE",
+    "P_AOCT",
+    "P_AGATE",
+    "P_ASWING",
+    "P_APROB",
+    "P_AHOLD",
+    "P_AORDER",
+    "P_ROOT",
+    "P_SCALE",
+    "P_QUANT",
+    "P_TRANS",
+    "P_SLEN",
+    "P_SDIV",
+    "P_SSWING",
+    "P_SGATE",
+    "P_DIST",
+    "P_CHOR",
+    "P_DLY",
+    "P_REV",
+    "P_VOICE",
+    "P_GLIDE",
+    "P_PAN",
+    "P_MUTE",
+    "P_GLMODE",
+    "P_PRIO",
+    "P_ALLOC",
+    "P_DETUNE",
+    "P_SLCR",
+    "P_SLPAT",
+    "P_SLRATE",
+    "P_SLDEPTH",
+    "P_CHORD",
+    "P_TFLT",
+    "P_STRUM",
+    "P_VLEAD",
+    "P_ITYPE",
+    "P_IA",
+    "P_IB",
+    "P_IC",
+    "P_IMIX",
+    "P_FTYPE",
+    "P_ESYNC",
+    "P_LSYNC",
+    "P_LTRIG",
+    "P_LPOL",
+    "P_FATK",
+    "P_FDEC",
+    "P_FREL",
+    "P_FON",
+    "P_AON",
+    "P_DBASE",
+    "P_DENV",
+    "P_E0",
+    "P_E1",
+    "P_E2",
+    "P_E3",
+    "P_E4",
+    "P_E5",
+    "P_E6",
+    "P_E7"
+  ],
+  "mods": [
+    "MOD_TREM_RATE",
+    "MOD_TREM_DEPTH",
+    "MOD_VIB_RATE",
+    "MOD_VIB_DEPTH",
+    "MOD_FILTER_RATE",
+    "MOD_FILTER_DEPTH"
+  ],
+  "globals": [
+    "G_BPM",
+    "G_SWING",
+    "G_CLOCK",
+    "G_TUNE",
+    "G_DTIME",
+    "G_DFDBK",
+    "G_DCOLOR",
+    "G_DMIX",
+    "G_RSIZE",
+    "G_RDAMP",
+    "G_CRATE",
+    "G_CDEPTH",
+    "G_MIDI",
+    "G_SYNC",
+    "G_ROUTE",
+    "G_INFO",
+    "G_SLOT",
+    "G_NAME",
+    "G_LOAD",
+    "G_SAVE",
+    "G_ENGSEL",
+    "G_ENGGO",
+    "G_CLRSEQ",
+    "G_INITSND",
+    "G_DRCH",
+    "G_DRLVL",
+    "G_DRREV",
+    "G_DUST",
+    "G_DUCK",
+    "G_FILT",
+    "G_ROLL",
+    "G_NEWPRJ",
+    "G_DRDLY",
+    "G_CH1",
+    "G_CH2",
+    "G_CH3",
+    "G_CHOTH",
+    "G_TXSRC",
+    "G_TXLVL",
+    "G_TXTONE",
+    "G_TXMOVE",
+    "G_TXRATE",
+    "G_TXWHEN",
+    "G_TXDUCK",
+    "G_BEND",
+    "G_FXCH",
+    "G_DRMAP",
+    "G_RMCH",
+    "G_CLKOUT",
+    "G_RVOL"
+  ],
+  "defaults": {
+    "P_AON": 0,
+    "P_FON": 0,
+    "P_FATK": 0,
+    "P_FDEC": 55,
+    "P_FREL": 45,
+    "P_DBASE": 0,
+    "P_DENV": 0,
+    "P_LEVEL": 104,
+    "P_ATK": 10,
+    "P_DEC": 70,
+    "P_SUS": 90,
+    "P_REL": 60,
+    "P_ED_FLT": 0,
+    "P_ED_PIT": 0,
+    "P_ED_SHP": 0,
+    "P_ED_FX": 0,
+    "P_LRATE": 60,
+    "P_LWAVE": 0,
+    "P_LPHASE": 0,
+    "P_LFADE": 0,
+    "P_LD_PIT": 0,
+    "P_LD_FLT": 0,
+    "P_LD_SHP": 0,
+    "P_LD_AMP": 0,
+    "P_AMODE": 0,
+    "P_ARATE": 2,
+    "P_AOCT": 1,
+    "P_AGATE": 64,
+    "P_ASWING": 0,
+    "P_APROB": 127,
+    "P_AHOLD": 0,
+    "P_AORDER": 0,
+    "P_ROOT": 0,
+    "P_SCALE": 0,
+    "P_QUANT": 0,
+    "P_TRANS": 0,
+    "P_SLEN": 16,
+    "P_SDIV": 2,
+    "P_SSWING": 0,
+    "P_SGATE": 64,
+    "P_DIST": 0,
+    "P_CHOR": 0,
+    "P_DLY": 0,
+    "P_REV": 0,
+    "P_VOICE": 0,
+    "P_GLIDE": 0,
+    "P_GLMODE": 0,
+    "P_PRIO": 0,
+    "P_ALLOC": 0,
+    "P_DETUNE": 40,
+    "P_PAN": 0,
+    "P_MUTE": 0,
+    "P_SLCR": 0,
+    "P_SLPAT": 1,
+    "P_SLRATE": 1,
+    "P_SLDEPTH": 127,
+    "P_CHORD": 0,
+    "P_TFLT": 0,
+    "P_STRUM": 0,
+    "P_VLEAD": 0,
+    "P_ITYPE": 0,
+    "P_IA": 64,
+    "P_IB": 96,
+    "P_IC": 96,
+    "P_IMIX": 127,
+    "P_FTYPE": 0,
+    "P_ESYNC": 0,
+    "P_LSYNC": 0,
+    "P_LTRIG": 0,
+    "P_LPOL": 0,
+    "G_BPM": 90,
+    "G_SWING": 0,
+    "G_CLOCK": 0,
+    "G_TUNE": 0,
+    "G_DFDBK": 60,
+    "G_DCOLOR": 70,
+    "G_DMIX": 90,
+    "G_RSIZE": 90,
+    "G_RVOL": 127,
+    "G_RDAMP": 60,
+    "G_CRATE": 40,
+    "G_CDEPTH": 60,
+    "G_MIDI": 0,
+    "G_SYNC": 0,
+    "G_ROUTE": 0,
+    "G_INFO": 0,
+    "G_NAME": 0,
+    "G_LOAD": 0,
+    "G_SAVE": 0,
+    "G_ENGSEL": 0,
+    "G_ENGGO": 0,
+    "G_CLRSEQ": 0,
+    "G_INITSND": 0,
+    "G_DRCH": 10,
+    "G_DRLVL": 0,
+    "G_DRREV": 16,
+    "G_DUST": 0,
+    "G_DUCK": 0,
+    "G_FILT": 0,
+    "G_ROLL": 1,
+    "G_NEWPRJ": 0,
+    "G_DRDLY": 0,
+    "G_CH1": 1,
+    "G_CH2": 2,
+    "G_CH3": 3,
+    "G_CHOTH": 0,
+    "G_TXSRC": 0,
+    "G_TXLVL": 64,
+    "G_TXTONE": 0,
+    "G_TXMOVE": 40,
+    "G_TXRATE": 2,
+    "G_TXWHEN": 0,
+    "G_TXDUCK": 0,
+    "G_FXCH": 0,
+    "G_DRMAP": 0,
+    "G_CLKOUT": 0,
+    "G_RMCH": 0,
+    "G_BEND": 2,
+    "G_DTIME": 1,
+    "G_SLOT": 1
+  },
+  "limits": {
+    "P_AON": [
+      0,
+      1
+    ],
+    "P_FON": [
+      0,
+      1
+    ],
+    "P_FATK": [
+      0,
+      127
+    ],
+    "P_FDEC": [
+      0,
+      127
+    ],
+    "P_FREL": [
+      0,
+      127
+    ],
+    "P_DBASE": [
+      0,
+      127
+    ],
+    "P_DENV": [
+      -64,
+      63
+    ],
+    "P_LEVEL": [
+      0,
+      127
+    ],
+    "P_ATK": [
+      0,
+      127
+    ],
+    "P_DEC": [
+      0,
+      127
+    ],
+    "P_SUS": [
+      0,
+      127
+    ],
+    "P_REL": [
+      0,
+      127
+    ],
+    "P_ED_FLT": [
+      -64,
+      63
+    ],
+    "P_ED_PIT": [
+      -64,
+      63
+    ],
+    "P_ED_SHP": [
+      -64,
+      63
+    ],
+    "P_ED_FX": [
+      -64,
+      63
+    ],
+    "P_LRATE": [
+      0,
+      127
+    ],
+    "P_LWAVE": [
+      0,
+      4
+    ],
+    "P_LPHASE": [
+      0,
+      127
+    ],
+    "P_LFADE": [
+      0,
+      127
+    ],
+    "P_LD_PIT": [
+      -64,
+      63
+    ],
+    "P_LD_FLT": [
+      -64,
+      63
+    ],
+    "P_LD_SHP": [
+      -64,
+      63
+    ],
+    "P_LD_AMP": [
+      0,
+      127
+    ],
+    "P_AMODE": [
+      0,
+      14
+    ],
+    "P_ARATE": [
+      0,
+      5
+    ],
+    "P_AOCT": [
+      1,
+      4
+    ],
+    "P_AGATE": [
+      1,
+      127
+    ],
+    "P_ASWING": [
+      0,
+      100
+    ],
+    "P_APROB": [
+      0,
+      127
+    ],
+    "P_AHOLD": [
+      0,
+      1
+    ],
+    "P_AORDER": [
+      0,
+      4
+    ],
+    "P_ROOT": [
+      0,
+      11
+    ],
+    "P_SCALE": [
+      0,
+      15
+    ],
+    "P_QUANT": [
+      0,
+      2
+    ],
+    "P_TRANS": [
+      -24,
+      24
+    ],
+    "P_SLEN": [
+      1,
+      16
+    ],
+    "P_SDIV": [
+      0,
+      8
+    ],
+    "P_SSWING": [
+      0,
+      100
+    ],
+    "P_SGATE": [
+      1,
+      127
+    ],
+    "P_DIST": [
+      0,
+      127
+    ],
+    "P_CHOR": [
+      0,
+      127
+    ],
+    "P_DLY": [
+      0,
+      127
+    ],
+    "P_REV": [
+      0,
+      127
+    ],
+    "P_VOICE": [
+      0,
+      3
+    ],
+    "P_GLIDE": [
+      0,
+      127
+    ],
+    "P_GLMODE": [
+      0,
+      1
+    ],
+    "P_PRIO": [
+      0,
+      2
+    ],
+    "P_ALLOC": [
+      0,
+      1
+    ],
+    "P_DETUNE": [
+      0,
+      127
+    ],
+    "P_PAN": [
+      -64,
+      63
+    ],
+    "P_MUTE": [
+      0,
+      1
+    ],
+    "P_SLCR": [
+      0,
+      2
+    ],
+    "P_SLPAT": [
+      1,
+      16
+    ],
+    "P_SLRATE": [
+      0,
+      5
+    ],
+    "P_SLDEPTH": [
+      0,
+      127
+    ],
+    "P_CHORD": [
+      0,
+      5
+    ],
+    "P_TFLT": [
+      -64,
+      0
+    ],
+    "P_STRUM": [
+      -60,
+      60
+    ],
+    "P_VLEAD": [
+      0,
+      1
+    ],
+    "P_ITYPE": [
+      0,
+      8
+    ],
+    "P_IA": [
+      0,
+      127
+    ],
+    "P_IB": [
+      0,
+      127
+    ],
+    "P_IC": [
+      0,
+      127
+    ],
+    "P_IMIX": [
+      0,
+      127
+    ],
+    "P_FTYPE": [
+      0,
+      2
+    ],
+    "P_ESYNC": [
+      0,
+      1
+    ],
+    "P_LSYNC": [
+      0,
+      10
+    ],
+    "P_LTRIG": [
+      0,
+      1
+    ],
+    "P_LPOL": [
+      0,
+      1
+    ],
+    "P_E0": [
+      0,
+      127
+    ],
+    "P_E1": [
+      0,
+      127
+    ],
+    "P_E2": [
+      0,
+      127
+    ],
+    "P_E3": [
+      0,
+      127
+    ],
+    "P_E4": [
+      0,
+      127
+    ],
+    "P_E5": [
+      0,
+      127
+    ],
+    "P_E6": [
+      0,
+      127
+    ],
+    "P_E7": [
+      0,
+      29
+    ]
+  }
+}

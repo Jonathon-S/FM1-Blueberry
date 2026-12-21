@@ -1,0 +1,4 @@
+/build/
+__pycache__/
+/web/words/
+/assets/approved201/mapping.json

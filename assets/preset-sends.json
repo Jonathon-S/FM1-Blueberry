@@ -1,0 +1,3399 @@
+{
+  "schema": 1,
+  "units": "Raw0..127",
+  "scope": "Authored per-preset sends only. Shared FX remain song-global. Historical approval data unchanged; new wet defaults require fresh listening approval.",
+  "presets": [
+    {
+      "id": "FACTORY-0-0",
+      "category": 0,
+      "selector": 0,
+      "name": "SUB REED",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Keep the foundational sub centred and dry",
+      "send_intent": "Keep the foundational sub centred and dry"
+    },
+    {
+      "id": "BASS01",
+      "category": 0,
+      "selector": 1,
+      "name": "COCOON",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "A small halo around the bellows body",
+      "send_intent": "A small halo around the bellows body"
+    },
+    {
+      "id": "BASS02",
+      "category": 0,
+      "selector": 2,
+      "name": "RATTAN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Short space behind the woody pluck",
+      "send_intent": "Short space behind the woody pluck"
+    },
+    {
+      "id": "BASS03",
+      "category": 0,
+      "selector": 3,
+      "name": "WOOLREED",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Soft width around the wool reed",
+      "send_intent": "Soft width around the wool reed"
+    },
+    {
+      "id": "BASS04",
+      "category": 0,
+      "selector": 4,
+      "name": "JAW",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Tiny room behind the jaw transient",
+      "send_intent": "Tiny room behind the jaw transient"
+    },
+    {
+      "id": "BASS06",
+      "category": 0,
+      "selector": 5,
+      "name": "V PULSE",
+      "sends": {
+        "CHO": 5,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Subtle width for the velvet pulse",
+      "send_intent": "Subtle width for the velvet pulse"
+    },
+    {
+      "id": "BASS08",
+      "category": 0,
+      "selector": 6,
+      "name": "LANTERN",
+      "sends": {
+        "CHO": 3,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "Low echo behind the octave colour",
+      "send_intent": "Low echo behind the octave colour"
+    },
+    {
+      "id": "BASS11",
+      "category": 0,
+      "selector": 7,
+      "name": "ROUND",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Keep the round low foundation focused",
+      "send_intent": "Keep the round low foundation focused"
+    },
+    {
+      "id": "BASS12",
+      "category": 0,
+      "selector": 8,
+      "name": "DEWPLUCK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "A quiet repeat behind the dew pluck",
+      "send_intent": "A quiet repeat behind the dew pluck"
+    },
+    {
+      "id": "BASS14",
+      "category": 0,
+      "selector": 9,
+      "name": "THUNK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Short room behind the nasal thunk",
+      "send_intent": "Short room behind the nasal thunk"
+    },
+    {
+      "id": "BASS15",
+      "category": 0,
+      "selector": 10,
+      "name": "OCTAGUM",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "A little width around the octave gum",
+      "send_intent": "A little width around the octave gum"
+    },
+    {
+      "id": "BASS16",
+      "category": 0,
+      "selector": 11,
+      "name": "BUZZFELT",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Restrained space around the felt buzz",
+      "send_intent": "Restrained space around the felt buzz"
+    },
+    {
+      "id": "BASS19",
+      "category": 0,
+      "selector": 12,
+      "name": "PRESSURE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "A tiny room around the pressure articulation",
+      "send_intent": "A tiny room around the pressure articulation"
+    },
+    {
+      "id": "BASS24",
+      "category": 0,
+      "selector": 13,
+      "name": "THUMBS",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Short room behind thumb attacks",
+      "send_intent": "Short room behind thumb attacks"
+    },
+    {
+      "id": "BASS27",
+      "category": 0,
+      "selector": 14,
+      "name": "BOTTLE",
+      "sends": {
+        "CHO": 2,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "Low repeat and width for the bottleneck colour",
+      "send_intent": "Low repeat and width for the bottleneck colour"
+    },
+    {
+      "id": "M220-BASS03",
+      "category": 0,
+      "selector": 15,
+      "name": "REESE",
+      "sends": {
+        "CHO": 5,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Gentle width around the Reese texture",
+      "send_intent": "Gentle width around the Reese texture"
+    },
+    {
+      "id": "M220-BASS10",
+      "category": 0,
+      "selector": 16,
+      "name": "GHOST",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Quiet depth for the ghost pipe",
+      "send_intent": "Quiet depth for the ghost pipe"
+    },
+    {
+      "id": "M220-BASS12",
+      "category": 0,
+      "selector": 17,
+      "name": "SPOOL",
+      "sends": {
+        "CHO": 4,
+        "DLY": 2,
+        "REV": 4
+      },
+      "intent": "Soft width and a low repeat for the phase spool",
+      "send_intent": "Soft width and a low repeat for the phase spool"
+    },
+    {
+      "id": "M220-BASS14",
+      "category": 0,
+      "selector": 18,
+      "name": "UNDERCUT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 2
+      },
+      "intent": "Keep square undercut punch with minimal room",
+      "send_intent": "Keep square undercut punch with minimal room"
+    },
+    {
+      "id": "M220-BASS18",
+      "category": 0,
+      "selector": 19,
+      "name": "CRUSHER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "A little room around the slow crusher",
+      "send_intent": "A little room around the slow crusher"
+    },
+    {
+      "id": "M220-BASS20",
+      "category": 0,
+      "selector": 20,
+      "name": "CYLINDER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Keep the deep cylinder foundation dry",
+      "send_intent": "Keep the deep cylinder foundation dry"
+    },
+    {
+      "id": "M220-BASIC03",
+      "category": 0,
+      "selector": 21,
+      "name": "ROOT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Dry pulse-root utility",
+      "send_intent": "Dry pulse-root utility"
+    },
+    {
+      "id": "M220-BASIC04",
+      "category": 0,
+      "selector": 22,
+      "name": "PRIMAL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Tiny room around the primitive jaw",
+      "send_intent": "Tiny room around the primitive jaw"
+    },
+    {
+      "id": "C90-BASS12",
+      "category": 0,
+      "selector": 23,
+      "name": "MEMDENT",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Small space around the memory dent",
+      "send_intent": "Small space around the memory dent"
+    },
+    {
+      "id": "C90-BASS13",
+      "category": 0,
+      "selector": 24,
+      "name": "ALIEN",
+      "sends": {
+        "CHO": 3,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "A quiet repeat for the alien articulation",
+      "send_intent": "A quiet repeat for the alien articulation"
+    },
+    {
+      "id": "C90-BASS18",
+      "category": 0,
+      "selector": 25,
+      "name": "NEG TINE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "A low repeat behind the negative tine",
+      "send_intent": "A low repeat behind the negative tine"
+    },
+    {
+      "id": "C90-BASS21",
+      "category": 0,
+      "selector": 26,
+      "name": "DARKCURR",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Subtle width around the dark current",
+      "send_intent": "Subtle width around the dark current"
+    },
+    {
+      "id": "C90-BASS24",
+      "category": 0,
+      "selector": 27,
+      "name": "RADAR",
+      "sends": {
+        "CHO": 0,
+        "DLY": 3,
+        "REV": 4
+      },
+      "intent": "A deliberate low radar echo",
+      "send_intent": "A deliberate low radar echo"
+    },
+    {
+      "id": "C90-BASS27",
+      "category": 0,
+      "selector": 28,
+      "name": "TELEPORT",
+      "sends": {
+        "CHO": 4,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "Light width and echo around the transporter",
+      "send_intent": "Light width and echo around the transporter"
+    },
+    {
+      "id": "FACTORY-0-29",
+      "category": 0,
+      "selector": 29,
+      "name": "SQ REESE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS03 (YES r1): Squelch reese: resonant 1.8 Hz filter wobble, hard drive"
+    },
+    {
+      "id": "FACTORY-0-30",
+      "category": 0,
+      "selector": 30,
+      "name": "GROWL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS05 (YES r1): Growl: near-sine driven hard through a resonant 2.9 Hz filter wobble"
+    },
+    {
+      "id": "FACTORY-0-31",
+      "category": 0,
+      "selector": 31,
+      "name": "TALKER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS07 (YES r1): Talking bass: stepped quarter-note resonant filter jumps on a bright edge wave"
+    },
+    {
+      "id": "FACTORY-0-32",
+      "category": 0,
+      "selector": 32,
+      "name": "BEDROCK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS08 (YES r1): Clean sub with a trace of third harmonic from light drive"
+    },
+    {
+      "id": "FACTORY-0-33",
+      "category": 0,
+      "selector": 33,
+      "name": "BOUNCER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS12 (YES r1): Rubbery funk bass: resonant short filter bounce"
+    },
+    {
+      "id": "FACTORY-0-34",
+      "category": 0,
+      "selector": 34,
+      "name": "WOOFER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS13 (YES r1): Ladder-style saw bass with a resonant envelope and drive"
+    },
+    {
+      "id": "FACTORY-0-35",
+      "category": 0,
+      "selector": 35,
+      "name": "ACIDLINE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "new88 N88-BASS14 (YES r1): Acid line: high resonance, short envelope and glide"
+    },
+    {
+      "id": "FACTORY-0-36",
+      "category": 0,
+      "selector": 36,
+      "name": "DBLBASS",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "new88 N88-BASS16 (YES r1): Upright pluck: short thump that rings down without sustain"
+    },
+    {
+      "id": "FACTORY-0-37",
+      "category": 0,
+      "selector": 37,
+      "name": "CELLOLOW",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 20
+      },
+      "intent": "new88 N88-BASS18 (YES r1): Bowed low strings with a short swell and vibrato"
+    },
+    {
+      "id": "FACTORY-1-0",
+      "category": 1,
+      "selector": 0,
+      "name": "EMBER",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-1-1",
+      "category": 1,
+      "selector": 1,
+      "name": "GLASSAIR",
+      "sends": {
+        "CHO": 8,
+        "DLY": 4,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-1-2",
+      "category": 1,
+      "selector": 2,
+      "name": "HOLLOW",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-1-3",
+      "category": 1,
+      "selector": 3,
+      "name": "FORMANT",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS01",
+      "category": 1,
+      "selector": 4,
+      "name": "CURTAIN",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS02",
+      "category": 1,
+      "selector": 5,
+      "name": "LANTERNS",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS03",
+      "category": 1,
+      "selector": 6,
+      "name": "BRASS",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS04",
+      "category": 1,
+      "selector": 7,
+      "name": "MOTH",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS05",
+      "category": 1,
+      "selector": 8,
+      "name": "WINDOW",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS08",
+      "category": 1,
+      "selector": 9,
+      "name": "CLOUD",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS10",
+      "category": 1,
+      "selector": 10,
+      "name": "HALO",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS14",
+      "category": 1,
+      "selector": 11,
+      "name": "PETALS",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS15",
+      "category": 1,
+      "selector": 12,
+      "name": "ALLOY",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS16",
+      "category": 1,
+      "selector": 13,
+      "name": "CANOPY",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS17",
+      "category": 1,
+      "selector": 14,
+      "name": "SPIRAL",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS19",
+      "category": 1,
+      "selector": 15,
+      "name": "SILKSQR",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS20",
+      "category": 1,
+      "selector": 16,
+      "name": "TRIROOM",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 16
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS23",
+      "category": 1,
+      "selector": 17,
+      "name": "SAWVEIL",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS24",
+      "category": 1,
+      "selector": 18,
+      "name": "TIDE",
+      "sends": {
+        "CHO": 12,
+        "DLY": 5,
+        "REV": 28
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS28",
+      "category": 1,
+      "selector": 19,
+      "name": "NEST",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS29",
+      "category": 1,
+      "selector": 20,
+      "name": "ARCH",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "PADS30",
+      "category": 1,
+      "selector": 21,
+      "name": "ORGAN",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS01",
+      "category": 1,
+      "selector": 22,
+      "name": "NEONVEIL",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS02",
+      "category": 1,
+      "selector": 23,
+      "name": "VACANT",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS03",
+      "category": 1,
+      "selector": 24,
+      "name": "SHARDS",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS05",
+      "category": 1,
+      "selector": 25,
+      "name": "DARKRECT",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS06",
+      "category": 1,
+      "selector": 26,
+      "name": "HORIZON",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS07",
+      "category": 1,
+      "selector": 27,
+      "name": "STILL",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS08",
+      "category": 1,
+      "selector": 28,
+      "name": "TURBINE",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS09",
+      "category": 1,
+      "selector": 29,
+      "name": "MIRAGE",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS12",
+      "category": 1,
+      "selector": 30,
+      "name": "BLOOM",
+      "sends": {
+        "CHO": 8,
+        "DLY": 6,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PADS19",
+      "category": 1,
+      "selector": 31,
+      "name": "AIRLOCK",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS02",
+      "category": 1,
+      "selector": 32,
+      "name": "VACUUM",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS03",
+      "category": 1,
+      "selector": 33,
+      "name": "ICE TAPE",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS07",
+      "category": 1,
+      "selector": 34,
+      "name": "SATURN",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS09",
+      "category": 1,
+      "selector": 35,
+      "name": "SYNAPSE",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS10",
+      "category": 1,
+      "selector": 36,
+      "name": "SIGNAL",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS11",
+      "category": 1,
+      "selector": 37,
+      "name": "RADIANT",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS13",
+      "category": 1,
+      "selector": 38,
+      "name": "GARDEN",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS14",
+      "category": 1,
+      "selector": 39,
+      "name": "ORBIT",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS18",
+      "category": 1,
+      "selector": 40,
+      "name": "CHROME",
+      "sends": {
+        "CHO": 14,
+        "DLY": 0,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS21",
+      "category": 1,
+      "selector": 41,
+      "name": "SKYBUS",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS25",
+      "category": 1,
+      "selector": 42,
+      "name": "LATTICE",
+      "sends": {
+        "CHO": 18,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-PADS28",
+      "category": 1,
+      "selector": 43,
+      "name": "CATHEDRA",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 34
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-1-44",
+      "category": 1,
+      "selector": 44,
+      "name": "STILLICE",
+      "sends": {
+        "CHO": 60,
+        "DLY": 14,
+        "REV": 95
+      },
+      "intent": "new88 N88-PADS01 (YES r1): Still glass sine; the one-hertz shimmer now comes from a slow vibrato, a faint level sway and the chorus send"
+    },
+    {
+      "id": "FACTORY-1-45",
+      "category": 1,
+      "selector": 45,
+      "name": "WHITEOUT",
+      "sends": {
+        "CHO": 40,
+        "DLY": 10,
+        "REV": 100
+      },
+      "intent": "new88 N88-PADS02 (YES r1): White-out glass: brighter two-partial glass, quickest swell of the set, faint vibrato, plain hall"
+    },
+    {
+      "id": "FACTORY-1-46",
+      "category": 1,
+      "selector": 46,
+      "name": "PALEGLOW",
+      "sends": {
+        "CHO": 20,
+        "DLY": 0,
+        "REV": 115
+      },
+      "intent": "new88 N88-PADS03 (YES r1): Pale glow: the still-glass sine kept dark and nearly pure, a slow three-and-a-half-second swell into a long hall"
+    },
+    {
+      "id": "FACTORY-1-47",
+      "category": 1,
+      "selector": 47,
+      "name": "HOLLOWS",
+      "sends": {
+        "CHO": 55,
+        "DLY": 10,
+        "REV": 100
+      },
+      "intent": "new88 N88-PADS04 (YES r1): Hollow FM glass: 1:5 sidebands filtered soft so only the hollow 4th and 6th glint over the sine, gentle beating"
+    },
+    {
+      "id": "FACTORY-1-48",
+      "category": 1,
+      "selector": 48,
+      "name": "ICEVEIN",
+      "sends": {
+        "CHO": 35,
+        "DLY": 15,
+        "REV": 105
+      },
+      "intent": "new88 N88-PADS05 (YES r1): Ice vein: low-index 1:7 FM glass, the 6th and 8th partials a thin cold edge, faint level sway"
+    },
+    {
+      "id": "FACTORY-1-49",
+      "category": 1,
+      "selector": 49,
+      "name": "SINEHAZE",
+      "sends": {
+        "CHO": 110,
+        "DLY": 0,
+        "REV": 95
+      },
+      "intent": "new88 N88-PADS08 (YES r1): Sine haze: pure sines detuned wide under full chorus, so the chord shimmers only by slow beating"
+    },
+    {
+      "id": "FACTORY-1-50",
+      "category": 1,
+      "selector": 50,
+      "name": "QUARTZ",
+      "sends": {
+        "CHO": 50,
+        "DLY": 10,
+        "REV": 110
+      },
+      "intent": "new88 N88-PADS09 (YES r1): Quartz: odd-partial hollow (3rd, 5th, 9th) rolled soft, early-computer organ-glass in a long hall"
+    },
+    {
+      "id": "FACTORY-1-51",
+      "category": 1,
+      "selector": 51,
+      "name": "SKYGLASS",
+      "sends": {
+        "CHO": 60,
+        "DLY": 10,
+        "REV": 105
+      },
+      "intent": "new88 N88-PADS15 (YES r1): Sky glass: the still-glass sine an octave up, chorused, high and hollow"
+    },
+    {
+      "id": "FACTORY-1-52",
+      "category": 1,
+      "selector": 52,
+      "name": "TWINBEAT",
+      "sends": {
+        "CHO": 90,
+        "DLY": 0,
+        "REV": 100
+      },
+      "intent": "new88 N88-PADS16 (YES r1): Twin beat: 1:7 FM glass with wide detune and heavy chorus, the chord beats slowly against itself"
+    },
+    {
+      "id": "FACTORY-1-53",
+      "category": 1,
+      "selector": 53,
+      "name": "POLARHUM",
+      "sends": {
+        "CHO": 60,
+        "DLY": 10,
+        "REV": 110
+      },
+      "intent": "new88 N88-PADS20 (YES r1): Polar hum: 1:7 FM glass starts dark and pure, the cold edge opens as the note swells"
+    },
+    {
+      "id": "FACTORY-1-54",
+      "category": 1,
+      "selector": 54,
+      "name": "LADDER",
+      "sends": {
+        "CHO": 25,
+        "DLY": 15,
+        "REV": 70
+      },
+      "intent": "new88 N88-PADS21 (YES r1): Ladder bloom: strongly resonant filter opens over 1.5 s, settles darker and breathes slowly"
+    },
+    {
+      "id": "FACTORY-1-55",
+      "category": 1,
+      "selector": 55,
+      "name": "RUSTBLOM",
+      "sends": {
+        "CHO": 30,
+        "DLY": 0,
+        "REV": 60
+      },
+      "intent": "new88 N88-PADS22 (YES r1): Thicker resonant bloom on the strong fourth-harmonic warm wave"
+    },
+    {
+      "id": "FACTORY-1-56",
+      "category": 1,
+      "selector": 56,
+      "name": "VELOUR",
+      "sends": {
+        "CHO": 40,
+        "DLY": 0,
+        "REV": 55
+      },
+      "intent": "new88 N88-PADS23 (YES r1): Velour pulse: odd-weighted body with a half-hertz shape and tone motion"
+    },
+    {
+      "id": "FACTORY-1-57",
+      "category": 1,
+      "selector": 57,
+      "name": "PLUSH",
+      "sends": {
+        "CHO": 20,
+        "DLY": 15,
+        "REV": 75
+      },
+      "intent": "new88 N88-PADS24 (YES r1): Velour body sliding toward an oo-vowel wave under a resonant filter sway (was an insert phaser)"
+    },
+    {
+      "id": "FACTORY-1-58",
+      "category": 1,
+      "selector": 58,
+      "name": "NOCTURNE",
+      "sends": {
+        "CHO": 15,
+        "DLY": 10,
+        "REV": 85
+      },
+      "intent": "new88 N88-PADS27 (YES r1): Nocturne haze: dark rounded ramp with analog spread, long rise and release"
+    },
+    {
+      "id": "FACTORY-1-59",
+      "category": 1,
+      "selector": 59,
+      "name": "MIDNIGHT",
+      "sends": {
+        "CHO": 10,
+        "DLY": 15,
+        "REV": 95
+      },
+      "intent": "new88 N88-PADS28 (YES r1): An octave-down amber haze with a faint slow vibrato and a dark hall"
+    },
+    {
+      "id": "FACTORY-1-60",
+      "category": 1,
+      "selector": 60,
+      "name": "SAWGLOW",
+      "sends": {
+        "CHO": 115,
+        "DLY": 0,
+        "REV": 55
+      },
+      "intent": "new88 N88-PADS29 (YES r1): Chorused saw glow: rolled saw through a full-depth chorus"
+    },
+    {
+      "id": "FACTORY-1-61",
+      "category": 1,
+      "selector": 61,
+      "name": "CANDLE",
+      "sends": {
+        "CHO": 125,
+        "DLY": 0,
+        "REV": 60
+      },
+      "intent": "new88 N88-PADS30 (YES r1): Brighter saw glow with deep chorus and drift"
+    },
+    {
+      "id": "FACTORY-1-62",
+      "category": 1,
+      "selector": 62,
+      "name": "ENSEMBLE",
+      "sends": {
+        "CHO": 110,
+        "DLY": 0,
+        "REV": 70
+      },
+      "intent": "new88 N88-PADS31 (YES r1): String ensemble from the bowed wave, chorused, with gentle vibrato"
+    },
+    {
+      "id": "FACTORY-1-63",
+      "category": 1,
+      "selector": 63,
+      "name": "SWEEPING",
+      "sends": {
+        "CHO": 25,
+        "DLY": 20,
+        "REV": 60
+      },
+      "intent": "new88 N88-PADS33 (YES r1): Resonant analog sweep pad: slow filter rise and fall"
+    },
+    {
+      "id": "FACTORY-1-64",
+      "category": 1,
+      "selector": 64,
+      "name": "BRONZE",
+      "sends": {
+        "CHO": 30,
+        "DLY": 0,
+        "REV": 60
+      },
+      "intent": "new88 N88-PADS35 (YES r1): Detuned-feeling saw pad: strong analog spread, drift and a slow resonant filter sway (was a phaser)"
+    },
+    {
+      "id": "FACTORY-1-65",
+      "category": 1,
+      "selector": 65,
+      "name": "CANTOR",
+      "sends": {
+        "CHO": 90,
+        "DLY": 0,
+        "REV": 80
+      },
+      "intent": "new88 N88-PADS36 (YES r1): Warm vowel choir with vibrato and chorus"
+    },
+    {
+      "id": "FACTORY-1-66",
+      "category": 1,
+      "selector": 66,
+      "name": "DUNE",
+      "sends": {
+        "CHO": 35,
+        "DLY": 0,
+        "REV": 55
+      },
+      "intent": "new88 N88-PADS37 (YES r1): Fat poly pad from the strong fourth-harmonic wave"
+    },
+    {
+      "id": "FACTORY-1-67",
+      "category": 1,
+      "selector": 67,
+      "name": "CASSETTE",
+      "sends": {
+        "CHO": 15,
+        "DLY": 20,
+        "REV": 60
+      },
+      "intent": "new88 N88-PADS38 (YES r1): Amber body with tape-like wow and a soft lo-fi edge"
+    },
+    {
+      "id": "FACTORY-2-0",
+      "category": 2,
+      "selector": 0,
+      "name": "SAWLINE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-2-1",
+      "category": 2,
+      "selector": 1,
+      "name": "NARROW",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-2-2",
+      "category": 2,
+      "selector": 2,
+      "name": "BUZZ",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-2-3",
+      "category": 2,
+      "selector": 3,
+      "name": "VOWEL",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD01",
+      "category": 2,
+      "selector": 4,
+      "name": "MELTREED",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD02",
+      "category": 2,
+      "selector": 5,
+      "name": "AMBER",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD03",
+      "category": 2,
+      "selector": 6,
+      "name": "RIBBON",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD04",
+      "category": 2,
+      "selector": 7,
+      "name": "SOFT SAW",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD05",
+      "category": 2,
+      "selector": 8,
+      "name": "TIN BIRD",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD06",
+      "category": 2,
+      "selector": 9,
+      "name": "SINGER",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD08",
+      "category": 2,
+      "selector": 10,
+      "name": "NEEDLE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD09",
+      "category": 2,
+      "selector": 11,
+      "name": "T FLUTE",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD10",
+      "category": 2,
+      "selector": 12,
+      "name": "RUBVOWEL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD11",
+      "category": 2,
+      "selector": 13,
+      "name": "THREAD",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD12",
+      "category": 2,
+      "selector": 14,
+      "name": "LARK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD20",
+      "category": 2,
+      "selector": 15,
+      "name": "LOUDHAIL",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD23",
+      "category": 2,
+      "selector": 16,
+      "name": "MOSS",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD27",
+      "category": 2,
+      "selector": 17,
+      "name": "SINEGLOW",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD29",
+      "category": 2,
+      "selector": 18,
+      "name": "WOVEN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "LEAD30",
+      "category": 2,
+      "selector": 19,
+      "name": "OBOE",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD01",
+      "category": 2,
+      "selector": 20,
+      "name": "FANG",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD03",
+      "category": 2,
+      "selector": 21,
+      "name": "SAWBLADE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD06",
+      "category": 2,
+      "selector": 22,
+      "name": "BITWIRE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD08",
+      "category": 2,
+      "selector": 23,
+      "name": "NEONSTEP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 6,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD09",
+      "category": 2,
+      "selector": 24,
+      "name": "DAGGER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD12",
+      "category": 2,
+      "selector": 25,
+      "name": "KNIFE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD13",
+      "category": 2,
+      "selector": 26,
+      "name": "METORBIT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD15",
+      "category": 2,
+      "selector": 27,
+      "name": "THROAT",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD17",
+      "category": 2,
+      "selector": 28,
+      "name": "CORNET",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD18",
+      "category": 2,
+      "selector": 29,
+      "name": "SHRINK",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-LEAD20",
+      "category": 2,
+      "selector": 30,
+      "name": "BROKENCH",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-BASIC02",
+      "category": 2,
+      "selector": 31,
+      "name": "SAWFLOW",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD02",
+      "category": 2,
+      "selector": 32,
+      "name": "FILAMENT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD04",
+      "category": 2,
+      "selector": 33,
+      "name": "SERRATE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD05",
+      "category": 2,
+      "selector": 34,
+      "name": "DIGIOBOE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD06",
+      "category": 2,
+      "selector": 35,
+      "name": "PRISMPIN",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD07",
+      "category": 2,
+      "selector": 36,
+      "name": "FRACTURE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD10",
+      "category": 2,
+      "selector": 37,
+      "name": "TONGUE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 4,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD14",
+      "category": 2,
+      "selector": 38,
+      "name": "ION",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD15",
+      "category": 2,
+      "selector": 39,
+      "name": "SIREN",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD16",
+      "category": 2,
+      "selector": 40,
+      "name": "PLECTRUM",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD24",
+      "category": 2,
+      "selector": 41,
+      "name": "BARK",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD26",
+      "category": 2,
+      "selector": 42,
+      "name": "POLAR",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD27",
+      "category": 2,
+      "selector": 43,
+      "name": "MELTTONE",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD29",
+      "category": 2,
+      "selector": 44,
+      "name": "BEACON",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "C90-LEAD30",
+      "category": 2,
+      "selector": 45,
+      "name": "AFTER",
+      "sends": {
+        "CHO": 6,
+        "DLY": 6,
+        "REV": 18
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-2-46",
+      "category": 2,
+      "selector": 46,
+      "name": "SOLOVLN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 10,
+        "REV": 55
+      },
+      "intent": "new88 N88-LEAD01 (YES r1): Solo violin: bowed swell, 2.4 kHz body resonance and vibrato"
+    },
+    {
+      "id": "FACTORY-2-47",
+      "category": 2,
+      "selector": 47,
+      "name": "SULTASTO",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 60
+      },
+      "intent": "new88 N88-LEAD02 (YES r1): Sul tasto: softer, darker bow over the fingerboard"
+    },
+    {
+      "id": "FACTORY-2-48",
+      "category": 2,
+      "selector": 48,
+      "name": "FANFARE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 10,
+        "REV": 45
+      },
+      "intent": "new88 N88-LEAD04 (YES r1): Open trumpet: lipped scoop, brightness rising with the attack"
+    },
+    {
+      "id": "FACTORY-2-49",
+      "category": 2,
+      "selector": 49,
+      "name": "DREAMER",
+      "sends": {
+        "CHO": 40,
+        "DLY": 40,
+        "REV": 45
+      },
+      "intent": "new88 N88-LEAD07 (YES r1): Delayed-vibrato lead: soft rounded tone, vibrato arrives after the note"
+    },
+    {
+      "id": "FACTORY-2-50",
+      "category": 2,
+      "selector": 50,
+      "name": "CRYING",
+      "sends": {
+        "CHO": 0,
+        "DLY": 35,
+        "REV": 40
+      },
+      "intent": "new88 N88-LEAD08 (YES r1): Crying sync-like lead: even-harmonic cry that darkens over 0.7 s"
+    },
+    {
+      "id": "FACTORY-2-51",
+      "category": 2,
+      "selector": 51,
+      "name": "WAILER",
+      "sends": {
+        "CHO": 120,
+        "DLY": 0,
+        "REV": 35
+      },
+      "intent": "new88 N88-LEAD09 (YES r1): Unison-style wail from a full chorus send, drift and analog spread"
+    },
+    {
+      "id": "FACTORY-2-52",
+      "category": 2,
+      "selector": 52,
+      "name": "SOARING",
+      "sends": {
+        "CHO": 0,
+        "DLY": 25,
+        "REV": 100
+      },
+      "intent": "new88 N88-LEAD10 (YES r1): Soaring bent lead: long glide, late vibrato, big hall"
+    },
+    {
+      "id": "FACTORY-2-53",
+      "category": 2,
+      "selector": 53,
+      "name": "GLISTEN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 60,
+        "REV": 40
+      },
+      "intent": "new88 N88-LEAD11 (YES r1): Glistening lead: bright rolled saw, decays to 60 % with eighth echoes"
+    },
+    {
+      "id": "FACTORY-3-0",
+      "category": 3,
+      "selector": 0,
+      "name": "PLUCK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS01",
+      "category": 3,
+      "selector": 1,
+      "name": "FELT",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 16
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS02",
+      "category": 3,
+      "selector": 2,
+      "name": "PAPERKEY",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS05",
+      "category": 3,
+      "selector": 3,
+      "name": "REEDCAB",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS09",
+      "category": 3,
+      "selector": 4,
+      "name": "RUBBER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS11",
+      "category": 3,
+      "selector": 5,
+      "name": "MALLET",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 16
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS17",
+      "category": 3,
+      "selector": 6,
+      "name": "EMBERKEY",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS19",
+      "category": 3,
+      "selector": 7,
+      "name": "SAWKEY",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS21",
+      "category": 3,
+      "selector": 8,
+      "name": "THUMBKEY",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS24",
+      "category": 3,
+      "selector": 9,
+      "name": "COPPER",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 16
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "KEYS27",
+      "category": 3,
+      "selector": 10,
+      "name": "BLOOMKEY",
+      "sends": {
+        "CHO": 8,
+        "DLY": 4,
+        "REV": 18
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-KEYS10",
+      "category": 3,
+      "selector": 11,
+      "name": "PAPER EP",
+      "sends": {
+        "CHO": 8,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-KEYS12",
+      "category": 3,
+      "selector": 12,
+      "name": "REGISTER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-KEYS16",
+      "category": 3,
+      "selector": 13,
+      "name": "REVERSE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 4,
+        "REV": 16
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-KEYS17",
+      "category": 3,
+      "selector": 14,
+      "name": "DUSTCAP",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "W10-KEYS01",
+      "category": 3,
+      "selector": 15,
+      "name": "VELVET",
+      "sends": {
+        "CHO": 12,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "W10-KEYS03",
+      "category": 3,
+      "selector": 16,
+      "name": "HAMMER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 12
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "W10-KEYS09",
+      "category": 3,
+      "selector": 17,
+      "name": "GENTLE",
+      "sends": {
+        "CHO": 6,
+        "DLY": 0,
+        "REV": 16
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-3-18",
+      "category": 3,
+      "selector": 18,
+      "name": "PARLOR",
+      "sends": {
+        "CHO": 10,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "new88 N88-KEYS09 (YES r1): Reedy organ: static bright reed with 6.5 Hz vibrato"
+    },
+    {
+      "id": "FACTORY-3-19",
+      "category": 3,
+      "selector": 19,
+      "name": "CHAPEL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 100
+      },
+      "intent": "new88 N88-KEYS10 (YES r1): Hall organ: soft rise, long reverb release"
+    },
+    {
+      "id": "FACTORY-3-20",
+      "category": 3,
+      "selector": 20,
+      "name": "ODDSTAB",
+      "sends": {
+        "CHO": 60,
+        "DLY": 0,
+        "REV": 25
+      },
+      "intent": "new88 N88-KEYS11 (YES r1): Organ stabs: odd-only drawbar body with chorus send"
+    },
+    {
+      "id": "FACTORY-3-21",
+      "category": 3,
+      "selector": 21,
+      "name": "PULSEKEY",
+      "sends": {
+        "CHO": 20,
+        "DLY": 20,
+        "REV": 30
+      },
+      "intent": "new88 N88-KEYS14 (YES r1): Hollow pulse keys with a short filter blip"
+    },
+    {
+      "id": "FACTORY-3-22",
+      "category": 3,
+      "selector": 22,
+      "name": "BRASSTAB",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 30
+      },
+      "intent": "new88 N88-KEYS15 (YES r1): Brass stab keys: lipped attack, bright bite, short body"
+    },
+    {
+      "id": "FACTORY-3-23",
+      "category": 3,
+      "selector": 23,
+      "name": "PIZZ",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 45
+      },
+      "intent": "new88 N88-KEYS16 (YES r1): Pizzicato strings: plucked bowed-wave body"
+    },
+    {
+      "id": "DD-KICK",
+      "category": 4,
+      "selector": 0,
+      "name": "KICK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Keep kick low-end and attack dry",
+      "send_intent": "Keep kick low-end and attack dry"
+    },
+    {
+      "id": "DD-SNARE",
+      "category": 4,
+      "selector": 1,
+      "name": "SNARE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Restrained room behind the snare body",
+      "send_intent": "Restrained room behind the snare body"
+    },
+    {
+      "id": "DD-CLAP",
+      "category": 4,
+      "selector": 2,
+      "name": "CLAP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Short spatial halo around the clap",
+      "send_intent": "Short spatial halo around the clap"
+    },
+    {
+      "id": "DD-HAT",
+      "category": 4,
+      "selector": 3,
+      "name": "HAT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 2
+      },
+      "intent": "A very small room behind the hat",
+      "send_intent": "A very small room behind the hat"
+    },
+    {
+      "id": "FACTORY-5-0",
+      "category": 5,
+      "selector": 0,
+      "name": "DUST BED",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Dry record-dust reference texture",
+      "send_intent": "Dry record-dust reference texture"
+    },
+    {
+      "id": "ATMO01",
+      "category": 5,
+      "selector": 1,
+      "name": "SHELF",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "A small room around shelf dust",
+      "send_intent": "A small room around shelf dust"
+    },
+    {
+      "id": "ATMO02",
+      "category": 5,
+      "selector": 2,
+      "name": "VEIL",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Soft width and depth for the veil",
+      "send_intent": "Soft width and depth for the veil"
+    },
+    {
+      "id": "ATMO03",
+      "category": 5,
+      "selector": 3,
+      "name": "WOOLDRAG",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "A little space around wool drag",
+      "send_intent": "A little space around wool drag"
+    },
+    {
+      "id": "ATMO04",
+      "category": 5,
+      "selector": 4,
+      "name": "VMOTH",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "A gentle halo around the moth texture",
+      "send_intent": "A gentle halo around the moth texture"
+    },
+    {
+      "id": "ATMO05",
+      "category": 5,
+      "selector": 5,
+      "name": "PAPERFOG",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 7
+      },
+      "intent": "Diffuse paper fog without rhythmic echo",
+      "send_intent": "Diffuse paper fog without rhythmic echo"
+    },
+    {
+      "id": "ATMO06",
+      "category": 5,
+      "selector": 6,
+      "name": "DEEPFELT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Small room around the low felt bed",
+      "send_intent": "Small room around the low felt bed"
+    },
+    {
+      "id": "ATMO10",
+      "category": 5,
+      "selector": 7,
+      "name": "HAZE",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Subtle width for needle haze",
+      "send_intent": "Subtle width for needle haze"
+    },
+    {
+      "id": "ATMO11",
+      "category": 5,
+      "selector": 8,
+      "name": "ASH",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "A little space around gathering ash",
+      "send_intent": "A little space around gathering ash"
+    },
+    {
+      "id": "ATMO12",
+      "category": 5,
+      "selector": 9,
+      "name": "MUSLIN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Retain the coarse cloth detail with minimal room",
+      "send_intent": "Retain the coarse cloth detail with minimal room"
+    },
+    {
+      "id": "ATMO13",
+      "category": 5,
+      "selector": 10,
+      "name": "EDDY",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Soft moving width for the eddy",
+      "send_intent": "Soft moving width for the eddy"
+    },
+    {
+      "id": "ATMO15",
+      "category": 5,
+      "selector": 11,
+      "name": "MEMDUST",
+      "sends": {
+        "CHO": 2,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "A very low memory echo in the dust",
+      "send_intent": "A very low memory echo in the dust"
+    },
+    {
+      "id": "ATMO20",
+      "category": 5,
+      "selector": 12,
+      "name": "DRYPETAL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Keep the explicitly dry petal texture dry",
+      "send_intent": "Keep the explicitly dry petal texture dry"
+    },
+    {
+      "id": "ATMO22",
+      "category": 5,
+      "selector": 13,
+      "name": "SPINDLE",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Light width around spindle dust",
+      "send_intent": "Light width around spindle dust"
+    },
+    {
+      "id": "ATMO23",
+      "category": 5,
+      "selector": 14,
+      "name": "VELLUM",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Small room around the dense vellum",
+      "send_intent": "Small room around the dense vellum"
+    },
+    {
+      "id": "ATMO24",
+      "category": 5,
+      "selector": 15,
+      "name": "FLUTTER",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Subtle width around faint flutter",
+      "send_intent": "Subtle width around faint flutter"
+    },
+    {
+      "id": "ATMO26",
+      "category": 5,
+      "selector": 16,
+      "name": "FELTRUB",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Minimal room retains the felt rubbing detail",
+      "send_intent": "Minimal room retains the felt rubbing detail"
+    },
+    {
+      "id": "M220-ATMO01",
+      "category": 5,
+      "selector": 17,
+      "name": "EDGE AIR",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Gentle width around edge air",
+      "send_intent": "Gentle width around edge air"
+    },
+    {
+      "id": "M220-ATMO02",
+      "category": 5,
+      "selector": 18,
+      "name": "ROOM",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 9
+      },
+      "intent": "A restrained room for the glass-room bed",
+      "send_intent": "A restrained room for the glass-room bed"
+    },
+    {
+      "id": "M220-ATMO03",
+      "category": 5,
+      "selector": 19,
+      "name": "FILM",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Soft width around tension film",
+      "send_intent": "Soft width around tension film"
+    },
+    {
+      "id": "M220-ATMO04",
+      "category": 5,
+      "selector": 20,
+      "name": "SILKFLOW",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Light width and depth for the silk flow",
+      "send_intent": "Light width and depth for the silk flow"
+    },
+    {
+      "id": "M220-ATMO05",
+      "category": 5,
+      "selector": 21,
+      "name": "ARC MIST",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "A diffuse halo around arc mist",
+      "send_intent": "A diffuse halo around arc mist"
+    },
+    {
+      "id": "M220-ATMO06",
+      "category": 5,
+      "selector": 22,
+      "name": "VAPOR",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained depth behind floor vapor",
+      "send_intent": "Restrained depth behind floor vapor"
+    },
+    {
+      "id": "M220-ATMO09",
+      "category": 5,
+      "selector": 23,
+      "name": "CAP FILM",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "A small spatial film around the capacitor",
+      "send_intent": "A small spatial film around the capacitor"
+    },
+    {
+      "id": "M220-ATMO14",
+      "category": 5,
+      "selector": 24,
+      "name": "STATE",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Subtle width around state dust",
+      "send_intent": "Subtle width around state dust"
+    },
+    {
+      "id": "FACTORY-6-0",
+      "category": 6,
+      "selector": 0,
+      "name": "SOFTBIT",
+      "sends": {
+        "CHO": 2,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Soft width around the rounded bit tone",
+      "send_intent": "Soft width around the rounded bit tone"
+    },
+    {
+      "id": "FACTORY-6-1",
+      "category": 6,
+      "selector": 1,
+      "name": "RUST",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-6-2",
+      "category": 6,
+      "selector": 2,
+      "name": "PIXEL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Dry pixel reference retains crisp edges",
+      "send_intent": "Dry pixel reference retains crisp edges"
+    },
+    {
+      "id": "FACTORY-6-3",
+      "category": 6,
+      "selector": 3,
+      "name": "TAPE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP02",
+      "category": 6,
+      "selector": 4,
+      "name": "PINPULSE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Tiny room behind the pin pulse",
+      "send_intent": "Tiny room behind the pin pulse"
+    },
+    {
+      "id": "CHIP03",
+      "category": 6,
+      "selector": 5,
+      "name": "TINYTRI",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP04",
+      "category": 6,
+      "selector": 6,
+      "name": "DUSTBYTE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "A little room around dust-byte noise",
+      "send_intent": "A little room around dust-byte noise"
+    },
+    {
+      "id": "CHIP05",
+      "category": 6,
+      "selector": 7,
+      "name": "GLASSPX",
+      "sends": {
+        "CHO": 0,
+        "DLY": 4,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP07",
+      "category": 6,
+      "selector": 8,
+      "name": "SPRITE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "A low repeat behind the saw sprite",
+      "send_intent": "A low repeat behind the saw sprite"
+    },
+    {
+      "id": "CHIP08",
+      "category": 6,
+      "selector": 9,
+      "name": "CART",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP11",
+      "category": 6,
+      "selector": 10,
+      "name": "SINE DOT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Dry sine-dot utility",
+      "send_intent": "Dry sine-dot utility"
+    },
+    {
+      "id": "CHIP12",
+      "category": 6,
+      "selector": 11,
+      "name": "BUZZGRID",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP13",
+      "category": 6,
+      "selector": 12,
+      "name": "HARP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 3,
+        "REV": 7
+      },
+      "intent": "A quiet echo behind the plastic harp",
+      "send_intent": "A quiet echo behind the plastic harp"
+    },
+    {
+      "id": "CHIP14",
+      "category": 6,
+      "selector": 13,
+      "name": "BOOT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP18",
+      "category": 6,
+      "selector": 14,
+      "name": "LATCH",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Tiny room behind the paper latch",
+      "send_intent": "Tiny room behind the paper latch"
+    },
+    {
+      "id": "CHIP19",
+      "category": 6,
+      "selector": 15,
+      "name": "LO RATE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP20",
+      "category": 6,
+      "selector": 16,
+      "name": "COMB",
+      "sends": {
+        "CHO": 3,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Subtle width around the wavering comb",
+      "send_intent": "Subtle width around the wavering comb"
+    },
+    {
+      "id": "CHIP22",
+      "category": 6,
+      "selector": 17,
+      "name": "CLIPPER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "CHIP23",
+      "category": 6,
+      "selector": 18,
+      "name": "SCREEN",
+      "sends": {
+        "CHO": 2,
+        "DLY": 2,
+        "REV": 5
+      },
+      "intent": "A quiet echo behind the vowel screen",
+      "send_intent": "A quiet echo behind the vowel screen"
+    },
+    {
+      "id": "CHIP30",
+      "category": 6,
+      "selector": 19,
+      "name": "FADING",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-CHIP04",
+      "category": 6,
+      "selector": 20,
+      "name": "CLEANBIT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Dry clean-bit reference",
+      "send_intent": "Dry clean-bit reference"
+    },
+    {
+      "id": "M220-CHIP06",
+      "category": 6,
+      "selector": 21,
+      "name": "PACKET",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-CHIP08",
+      "category": 6,
+      "selector": 22,
+      "name": "TINDIGIT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 2,
+        "REV": 4
+      },
+      "intent": "Low repeat behind the tin digit",
+      "send_intent": "Low repeat behind the tin digit"
+    },
+    {
+      "id": "M220-CHIP18",
+      "category": 6,
+      "selector": 23,
+      "name": "UPLINK",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-7-0",
+      "category": 7,
+      "selector": 0,
+      "name": "PRISM",
+      "sends": {
+        "CHO": 0,
+        "DLY": 4,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "BELL03",
+      "category": 7,
+      "selector": 1,
+      "name": "DING",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "BELL04",
+      "category": 7,
+      "selector": 2,
+      "name": "WINDWIRE",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 18
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "BELL05",
+      "category": 7,
+      "selector": 3,
+      "name": "CHIME",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "BELL11",
+      "category": 7,
+      "selector": 4,
+      "name": "TINY ICE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 20
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "BELL15",
+      "category": 7,
+      "selector": 5,
+      "name": "CLAYDROP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "BELL16",
+      "category": 7,
+      "selector": 6,
+      "name": "SILVER",
+      "sends": {
+        "CHO": 4,
+        "DLY": 0,
+        "REV": 18
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-BELL02",
+      "category": 7,
+      "selector": 7,
+      "name": "GLASSGRD",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-BELL03",
+      "category": 7,
+      "selector": 8,
+      "name": "LOWALLOY",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 20
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-BELL04",
+      "category": 7,
+      "selector": 9,
+      "name": "BROKEN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 26
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-BELL08",
+      "category": 7,
+      "selector": 10,
+      "name": "OCTAL",
+      "sends": {
+        "CHO": 0,
+        "DLY": 5,
+        "REV": 24
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-BELL09",
+      "category": 7,
+      "selector": 11,
+      "name": "PING",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 22
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "FACTORY-8-0",
+      "category": 8,
+      "selector": 0,
+      "name": "PURE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Pure dry utility oscillator",
+      "send_intent": "Pure dry utility oscillator"
+    },
+    {
+      "id": "M220-BASIC01",
+      "category": 8,
+      "selector": 1,
+      "name": "SUB ZERO",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Pure sub utility stays dry",
+      "send_intent": "Pure sub utility stays dry"
+    },
+    {
+      "id": "FACTORY-8-2",
+      "category": 8,
+      "selector": 2,
+      "name": "SINE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Raw static sine waveform, dry utility",
+      "send_intent": "Raw basic waveform stays dry"
+    },
+    {
+      "id": "FACTORY-8-3",
+      "category": 8,
+      "selector": 3,
+      "name": "TRIANGLE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Raw static triangle waveform, dry utility",
+      "send_intent": "Raw basic waveform stays dry"
+    },
+    {
+      "id": "FACTORY-8-4",
+      "category": 8,
+      "selector": 4,
+      "name": "SAW",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Raw static saw waveform, dry utility",
+      "send_intent": "Raw basic waveform stays dry"
+    },
+    {
+      "id": "FACTORY-8-5",
+      "category": 8,
+      "selector": 5,
+      "name": "SQUARE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Raw static square waveform, dry utility",
+      "send_intent": "Raw basic waveform stays dry"
+    },
+    {
+      "id": "FACTORY-9-0",
+      "category": 9,
+      "selector": 0,
+      "name": "WOODTAP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "Small room behind the wooden tap",
+      "send_intent": "Small room behind the wooden tap"
+    },
+    {
+      "id": "PERC05",
+      "category": 9,
+      "selector": 1,
+      "name": "FELTBLK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Restrained room around the felt block",
+      "send_intent": "Restrained room around the felt block"
+    },
+    {
+      "id": "PERC11",
+      "category": 9,
+      "selector": 2,
+      "name": "TIN TAP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Small bright room behind tin taps",
+      "send_intent": "Small bright room behind tin taps"
+    },
+    {
+      "id": "PERC14",
+      "category": 9,
+      "selector": 3,
+      "name": "PAPYRUS",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Keep papyrus detail with a tiny room",
+      "send_intent": "Keep papyrus detail with a tiny room"
+    },
+    {
+      "id": "PERC26",
+      "category": 9,
+      "selector": 4,
+      "name": "WIREBLK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Room around the wire-block ring",
+      "send_intent": "Room around the wire-block ring"
+    },
+    {
+      "id": "PERC29",
+      "category": 9,
+      "selector": 5,
+      "name": "THUD",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "Small space behind the low felt thud",
+      "send_intent": "Small space behind the low felt thud"
+    },
+    {
+      "id": "M220-PERC01",
+      "category": 9,
+      "selector": 6,
+      "name": "SUBPUNCH",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 0
+      },
+      "intent": "Keep the low sub-punch utility dry",
+      "send_intent": "Keep the low sub-punch utility dry"
+    },
+    {
+      "id": "M220-PERC03",
+      "category": 9,
+      "selector": 7,
+      "name": "CLAPLET",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Short room behind the claplet",
+      "send_intent": "Short room behind the claplet"
+    },
+    {
+      "id": "M220-PERC04",
+      "category": 9,
+      "selector": 8,
+      "name": "RIM",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 6
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PERC05",
+      "category": 9,
+      "selector": 9,
+      "name": "RUB TOM",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "A small room around the rubber tom",
+      "send_intent": "A small room around the rubber tom"
+    },
+    {
+      "id": "M220-PERC06",
+      "category": 9,
+      "selector": 10,
+      "name": "BIT TAP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 2,
+        "REV": 4
+      },
+      "intent": "A quiet repeat behind the bit tap",
+      "send_intent": "A quiet repeat behind the bit tap"
+    },
+    {
+      "id": "M220-PERC07",
+      "category": 9,
+      "selector": 11,
+      "name": "METWOOD",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-PERC08",
+      "category": 9,
+      "selector": 12,
+      "name": "FOAMSNAP",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Tiny space behind the foam snap",
+      "send_intent": "Tiny space behind the foam snap"
+    },
+    {
+      "id": "M220-PERC10",
+      "category": 9,
+      "selector": 13,
+      "name": "SHAKER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 3
+      },
+      "intent": "A subtle room around grain shaker detail",
+      "send_intent": "A subtle room around grain shaker detail"
+    },
+    {
+      "id": "M220-PERC13",
+      "category": 9,
+      "selector": 14,
+      "name": "STICK",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 5
+      },
+      "intent": "A short room behind the buzz stick",
+      "send_intent": "A short room behind the buzz stick"
+    },
+    {
+      "id": "FACTORY-10-0",
+      "category": 10,
+      "selector": 0,
+      "name": "SHIMMER",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 14
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "METAL02",
+      "category": 10,
+      "selector": 1,
+      "name": "TIN HAT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 4
+      },
+      "intent": "Small room behind the tin hat",
+      "send_intent": "Small room behind the tin hat"
+    },
+    {
+      "id": "M220-METAL01",
+      "category": 10,
+      "selector": 2,
+      "name": "TINBLADE",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 8
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    },
+    {
+      "id": "M220-METAL06",
+      "category": 10,
+      "selector": 3,
+      "name": "BIT HAT",
+      "sends": {
+        "CHO": 0,
+        "DLY": 2,
+        "REV": 4
+      },
+      "intent": "A quiet repeat behind the bit hat",
+      "send_intent": "A quiet repeat behind the bit hat"
+    },
+    {
+      "id": "M220-METAL09",
+      "category": 10,
+      "selector": 4,
+      "name": "COIN",
+      "sends": {
+        "CHO": 0,
+        "DLY": 0,
+        "REV": 10
+      },
+      "intent": "Restrained space; delay only when explicitly authored"
+    }
+  ],
+  "send_policy": "Choose sends individually by role, articulation and character; no category-only dry/wet exclusions or wet minimum. Zero is valid for a genuinely dry utility."
+}

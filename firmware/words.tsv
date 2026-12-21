@@ -1,0 +1,90 @@
+# Manual delivery: this firmware does not advertise an unhosted URL.
+HM1	home sound
+HM2	home pitch
+AMPENV	amplitude envelope
+FLTENV	filter envelope
+FLT	filter
+SND	sound
+MST	master
+MUTE	track selection and mutes
+SETUP	settings
+TRK	track
+SEL	selection
+COLR	colour
+DRIFT	drift
+SIDECHAIN	sidechain
+SIDECHN	sidechain
+DBASE	drive base
+DENV	drive envelope
+GLM	glide mode
+PER HIT	per drum sound
+PERC	percussion
+ATMO	atmosphere
+CHIP	chip
+WT KIT	wavetable kit
+GLASSAIR	glass air
+SAWLINE	saw line
+SOFTBIT	soft bit
+WOODTAP	wood tap
+MELODEE	Melodee
+LXR	L X R
+808	eight oh eight
+909	nine oh nine
+ELIXIR	Elixir
+NO X2	not doubled
+K1	knob one
+K2	knob two
+K3	knob three
+K4	knob four
+ALGORITHM	category
+ALGO	category
+SEC	section
+REV	 reverb
+CHOR	chorus
+LO	low
+HI	high
+BAR ON/OFF	bar toggle
+SEC ON/OFF	section toggle
+PLAY/STOP	play and stop
+OPEN >	open
+CLOCK OUTPUT OUT	clock output enabled
+DEC	decay
+DST	distortion
+FDBK	feedback
+CRT	chorus rate
+CDP	chorus depth
+METRO	metronome
+CHG	change
+DIR	direction
+LPF	low pass filter
+GLD	glide
+GLMOD	glide mode
+VEL	velocity
+PRE FADER	before fader
+POST FADER	after fader
+INT	internal
+STARTUP	start up
+DIAG	diagnostics
+DJ	D J
+TRS	T R S
+CH #	channel #
+1.1k Hz	1100 hertz
+1.4k Hz	1400 hertz
+1.8k Hz	1800 hertz
+2.2k Hz	2200 hertz
+2.8k Hz	2800 hertz
+3.7k Hz	3700 hertz
+4.4k Hz	4400 hertz
+5.5k Hz	5500 hertz
+7.4k Hz	7400 hertz
+8.8k Hz	8800 hertz
+11k Hz	11000 hertz
+15k Hz	15000 hertz
+22k Hz	22000 hertz
+44k Hz	44000 hertz
+CL/R	clap or rim
+8T	eighth triplet
+16T	sixteenth triplet
+THR	threshold
+P-LOCKS	P locks
+PROB	probability

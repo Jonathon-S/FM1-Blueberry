@@ -1,0 +1,4 @@
+# Preserve imported DSP bytes and their recorded hashes.
+firmware/src/vendor/** -whitespace
+# Preserve byte-exact historical source/patches, including original whitespace.
+archive/** -whitespace

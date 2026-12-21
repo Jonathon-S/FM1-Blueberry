@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "reference_velocity": 96,
+  "sends": 0,
+  "gain_range_db": [
+    -9,
+    6
+  ],
+  "solo_peak_limit_dbfs": -15,
+  "atmo_preserved": true,
+  "method": "Fixed full-mixer EBU R128 phrase survey; bounded static output gain. Short percussion retains articulation; no per-note normalization.",
+  "recipe_gains_q15": [
+    22410,
+    39396,
+    18007,
+    35929,
+    31656,
+    49029,
+    65381,
+    35518,
+    17597,
+    52535,
+    26943,
+    65381,
+    14978,
+    29205,
+    32767,
+    31293,
+    15865,
+    54789,
+    38945,
+    35518,
+    35518,
+    35518,
+    35518
+  ],
+  "measurements": [
+    {
+      "engine": 0,
+      "preset": 0,
+      "integrated_lufs": -19.2,
+      "rms_dbfs": -21.186872561576543,
+      "peak_dbfs": -17.839877737795685,
+      "gain_db": -6.8,
+      "gain_q15": 14978,
+      "target_lufs": -26
+    },
+    {
+      "engine": 1,
+      "preset": 0,
+      "integrated_lufs": -22.7,
+      "rms_dbfs": -25.085108844362267,
+      "peak_dbfs": -20.763678790697305,
+      "gain_db": -3.3,
+      "gain_q15": 22410,
+      "target_lufs": -26
+    },
+    {
+      "engine": 1,
+      "preset": 1,
+      "integrated_lufs": -27.6,
+      "rms_dbfs": -30.866331116958754,
+      "peak_dbfs": -21.8440812204582,
+      "gain_db": 1.6,
+      "gain_q15": 39396,
+      "target_lufs": -26
+    },
+    {
+      "engine": 1,
+      "preset": 2,
+      "integrated_lufs": -20.8,
+      "rms_dbfs": -22.770615891569264,
+      "peak_dbfs": -19.422675864245814,
+      "gain_db": -5.2,
+      "gain_q15": 18007,
+      "target_lufs": -26
+    },
+    {
+      "engine": 1,
+      "preset": 3,
+      "integrated_lufs": -26.8,
+      "rms_dbfs": -29.431356181530433,
+      "peak_dbfs": -21.5539874427866,
+      "gain_db": 0.8,
+      "gain_q15": 35929,
+      "target_lufs": -26
+    },
+    {
+      "engine": 10,
+      "preset": 0,
+      "integrated_lufs": -33.5,
+      "rms_dbfs": -37.38294422483507,
+      "peak_dbfs": -23.300161568493138,
+      "gain_db": 1.5,
+      "gain_q15": 38945,
+      "target_lufs": -32
+    },
+    {
+      "engine": 2,
+      "preset": 0,
+      "integrated_lufs": -25.7,
+      "rms_dbfs": -28.393951839558298,
+      "peak_dbfs": -20.4314764821379,
+      "gain_db": -0.3,
+      "gain_q15": 31656,
+      "target_lufs": -26
+    },
+    {
+      "engine": 2,
+      "preset": 1,
+      "integrated_lufs": -29.5,
+      "rms_dbfs": -32.08000278729793,
+      "peak_dbfs": -19.26780801543667,
+      "gain_db": 3.5,
+      "gain_q15": 49029,
+      "target_lufs": -26
+    },
+    {
+      "engine": 2,
+      "preset": 2,
+      "integrated_lufs": -32.9,
+      "rms_dbfs": -36.01612766625426,
+      "peak_dbfs": -22.367587700006183,
+      "gain_db": 6,
+      "gain_q15": 65381,
+      "target_lufs": -26
+    },
+    {
+      "engine": 2,
+      "preset": 3,
+      "integrated_lufs": -26.7,
+      "rms_dbfs": -29.721193182937455,
+      "peak_dbfs": -20.244083269892105,
+      "gain_db": 0.7,
+      "gain_q15": 35518,
+      "target_lufs": -26
+    },
+    {
+      "engine": 3,
+      "preset": 0,
+      "integrated_lufs": -25.0,
+      "rms_dbfs": -28.03460581334616,
+      "peak_dbfs": -18.55702410476946,
+      "gain_db": -1.0,
+      "gain_q15": 29205,
+      "target_lufs": -26
+    },
+    {
+      "engine": 5,
+      "preset": 0,
+      "integrated_lufs": -31.8,
+      "rms_dbfs": -38.064825102692275,
+      "peak_dbfs": -31.360324261453343,
+      "gain_db": 0,
+      "gain_q15": 32767,
+      "target_lufs": "preserve quiet ATMO"
+    },
+    {
+      "engine": 6,
+      "preset": 0,
+      "integrated_lufs": -20.6,
+      "rms_dbfs": -22.58878384773056,
+      "peak_dbfs": -18.6609127388138,
+      "gain_db": -5.4,
+      "gain_q15": 17597,
+      "target_lufs": -26
+    },
+    {
+      "engine": 6,
+      "preset": 1,
+      "integrated_lufs": -30.1,
+      "rms_dbfs": -33.3605418800032,
+      "peak_dbfs": -22.38152414846423,
+      "gain_db": 4.1,
+      "gain_q15": 52535,
+      "target_lufs": -26
+    },
+    {
+      "engine": 6,
+      "preset": 2,
+      "integrated_lufs": -24.3,
+      "rms_dbfs": -27.10960929492112,
+      "peak_dbfs": -19.482407145860485,
+      "gain_db": -1.7,
+      "gain_q15": 26943,
+      "target_lufs": -26
+    },
+    {
+      "engine": 6,
+      "preset": 3,
+      "integrated_lufs": -32.4,
+      "rms_dbfs": -35.609334334899415,
+      "peak_dbfs": -21.989510471663042,
+      "gain_db": 6,
+      "gain_q15": 65381,
+      "target_lufs": -26
+    },
+    {
+      "engine": 7,
+      "preset": 0,
+      "integrated_lufs": -25.6,
+      "rms_dbfs": -28.35237637682814,
+      "peak_dbfs": -20.723252369670956,
+      "gain_db": -0.4,
+      "gain_q15": 31293,
+      "target_lufs": -26
+    },
+    {
+      "engine": 8,
+      "preset": 0,
+      "integrated_lufs": -19.7,
+      "rms_dbfs": -21.683193923232167,
+      "peak_dbfs": -18.337565429551535,
+      "gain_db": -6.3,
+      "gain_q15": 15865,
+      "target_lufs": -26
+    },
+    {
+      "engine": 9,
+      "preset": 0,
+      "integrated_lufs": -39.6,
+      "rms_dbfs": -45.492387153397075,
+      "peak_dbfs": -19.464943050513796,
+      "gain_db": 4.46,
+      "gain_q15": 54789,
+      "target_lufs": -32
+    }
+  ],
+  "measurements_scope": "Preserved19 non-drum factory measurements; dedicated35518 gains retain their separate approved provenance"
+}

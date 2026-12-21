@@ -1,0 +1,1933 @@
+{
+  "schema": 1,
+  "scope": "Current display metadata; non-drum identity and approval bindings preserved",
+  "first_keys_id": "W10-KEYS01",
+  "first_keys_selector": 15,
+  "presets": [
+    {
+      "id": "FACTORY-0-0",
+      "category": 0,
+      "selector": 0,
+      "original_name": "SUB REED",
+      "name": "SUB REED"
+    },
+    {
+      "id": "BASS01",
+      "category": 0,
+      "selector": 1,
+      "original_name": "COCOON BELLOWS",
+      "name": "COCOON"
+    },
+    {
+      "id": "BASS02",
+      "category": 0,
+      "selector": 2,
+      "original_name": "RATTAN",
+      "name": "RATTAN"
+    },
+    {
+      "id": "BASS03",
+      "category": 0,
+      "selector": 3,
+      "original_name": "WOOL REED",
+      "name": "WOOLREED"
+    },
+    {
+      "id": "BASS04",
+      "category": 0,
+      "selector": 4,
+      "original_name": "RUBBER JAW",
+      "name": "JAW"
+    },
+    {
+      "id": "BASS06",
+      "category": 0,
+      "selector": 5,
+      "original_name": "VELVET PULSE",
+      "name": "V PULSE"
+    },
+    {
+      "id": "BASS08",
+      "category": 0,
+      "selector": 6,
+      "original_name": "LANTERN OCTAVE",
+      "name": "LANTERN"
+    },
+    {
+      "id": "BASS11",
+      "category": 0,
+      "selector": 7,
+      "original_name": "TAPE ROUND",
+      "name": "ROUND"
+    },
+    {
+      "id": "BASS12",
+      "category": 0,
+      "selector": 8,
+      "original_name": "DEW PLUCK",
+      "name": "DEWPLUCK"
+    },
+    {
+      "id": "BASS14",
+      "category": 0,
+      "selector": 9,
+      "original_name": "NASAL THUNK",
+      "name": "THUNK"
+    },
+    {
+      "id": "BASS15",
+      "category": 0,
+      "selector": 10,
+      "original_name": "OCTAVE GUM",
+      "name": "OCTAGUM"
+    },
+    {
+      "id": "BASS16",
+      "category": 0,
+      "selector": 11,
+      "original_name": "BUZZ FELT",
+      "name": "BUZZFELT"
+    },
+    {
+      "id": "BASS19",
+      "category": 0,
+      "selector": 12,
+      "original_name": "PAPER PRESSURE",
+      "name": "PRESSURE"
+    },
+    {
+      "id": "BASS24",
+      "category": 0,
+      "selector": 13,
+      "original_name": "THUMBS",
+      "name": "THUMBS"
+    },
+    {
+      "id": "BASS27",
+      "category": 0,
+      "selector": 14,
+      "original_name": "BOTTLENECK",
+      "name": "BOTTLE"
+    },
+    {
+      "id": "M220-BASS03",
+      "category": 0,
+      "selector": 15,
+      "original_name": "RAZOR REESE",
+      "name": "REESE"
+    },
+    {
+      "id": "M220-BASS10",
+      "category": 0,
+      "selector": 16,
+      "original_name": "GHOST PIPE",
+      "name": "GHOST"
+    },
+    {
+      "id": "M220-BASS12",
+      "category": 0,
+      "selector": 17,
+      "original_name": "PHASE SPOOL",
+      "name": "SPOOL"
+    },
+    {
+      "id": "M220-BASS14",
+      "category": 0,
+      "selector": 18,
+      "original_name": "SQUARE UNDERCUT",
+      "name": "UNDERCUT"
+    },
+    {
+      "id": "M220-BASS18",
+      "category": 0,
+      "selector": 19,
+      "original_name": "SLOW CRUSHER",
+      "name": "CRUSHER"
+    },
+    {
+      "id": "M220-BASS20",
+      "category": 0,
+      "selector": 20,
+      "original_name": "DEEP CYLINDER",
+      "name": "CYLINDER"
+    },
+    {
+      "id": "M220-BASIC03",
+      "category": 0,
+      "selector": 21,
+      "original_name": "PULSE ROOT",
+      "name": "ROOT"
+    },
+    {
+      "id": "M220-BASIC04",
+      "category": 0,
+      "selector": 22,
+      "original_name": "JAW PRIMITIVE",
+      "name": "PRIMAL"
+    },
+    {
+      "id": "C90-BASS12",
+      "category": 0,
+      "selector": 23,
+      "original_name": "MEMORY DENT",
+      "name": "MEMDENT"
+    },
+    {
+      "id": "C90-BASS13",
+      "category": 0,
+      "selector": 24,
+      "original_name": "ALIEN SEAL",
+      "name": "ALIEN"
+    },
+    {
+      "id": "C90-BASS18",
+      "category": 0,
+      "selector": 25,
+      "original_name": "NEGATIVE TINE",
+      "name": "NEG TINE"
+    },
+    {
+      "id": "C90-BASS21",
+      "category": 0,
+      "selector": 26,
+      "original_name": "DARK CURRENT",
+      "name": "DARKCURR"
+    },
+    {
+      "id": "C90-BASS24",
+      "category": 0,
+      "selector": 27,
+      "original_name": "RADAR STEP",
+      "name": "RADAR"
+    },
+    {
+      "id": "C90-BASS27",
+      "category": 0,
+      "selector": 28,
+      "original_name": "TRANSPORTER",
+      "name": "TELEPORT"
+    },
+    {
+      "id": "FACTORY-0-29",
+      "category": 0,
+      "selector": 29,
+      "original_name": "SQUELCH REESE",
+      "name": "SQ REESE"
+    },
+    {
+      "id": "FACTORY-0-30",
+      "category": 0,
+      "selector": 30,
+      "original_name": "GROWL",
+      "name": "GROWL"
+    },
+    {
+      "id": "FACTORY-0-31",
+      "category": 0,
+      "selector": 31,
+      "original_name": "TALKER",
+      "name": "TALKER"
+    },
+    {
+      "id": "FACTORY-0-32",
+      "category": 0,
+      "selector": 32,
+      "original_name": "BEDROCK",
+      "name": "BEDROCK"
+    },
+    {
+      "id": "FACTORY-0-33",
+      "category": 0,
+      "selector": 33,
+      "original_name": "BOUNCER",
+      "name": "BOUNCER"
+    },
+    {
+      "id": "FACTORY-0-34",
+      "category": 0,
+      "selector": 34,
+      "original_name": "WOOFER",
+      "name": "WOOFER"
+    },
+    {
+      "id": "FACTORY-0-35",
+      "category": 0,
+      "selector": 35,
+      "original_name": "ACIDLINE",
+      "name": "ACIDLINE"
+    },
+    {
+      "id": "FACTORY-0-36",
+      "category": 0,
+      "selector": 36,
+      "original_name": "DBLBASS",
+      "name": "DBLBASS"
+    },
+    {
+      "id": "FACTORY-0-37",
+      "category": 0,
+      "selector": 37,
+      "original_name": "CELLOLOW",
+      "name": "CELLOLOW"
+    },
+    {
+      "id": "FACTORY-1-0",
+      "category": 1,
+      "selector": 0,
+      "original_name": "EMBER",
+      "name": "EMBER"
+    },
+    {
+      "id": "FACTORY-1-1",
+      "category": 1,
+      "selector": 1,
+      "original_name": "GLASSAIR",
+      "name": "GLASSAIR"
+    },
+    {
+      "id": "FACTORY-1-2",
+      "category": 1,
+      "selector": 2,
+      "original_name": "HOLLOW",
+      "name": "HOLLOW"
+    },
+    {
+      "id": "FACTORY-1-3",
+      "category": 1,
+      "selector": 3,
+      "original_name": "FORMANT",
+      "name": "FORMANT"
+    },
+    {
+      "id": "PADS01",
+      "category": 1,
+      "selector": 4,
+      "original_name": "WOOL CURTAIN",
+      "name": "CURTAIN"
+    },
+    {
+      "id": "PADS02",
+      "category": 1,
+      "selector": 5,
+      "original_name": "TIN LANTERNS",
+      "name": "LANTERNS"
+    },
+    {
+      "id": "PADS03",
+      "category": 1,
+      "selector": 6,
+      "original_name": "SLOW BRASS",
+      "name": "BRASS"
+    },
+    {
+      "id": "PADS04",
+      "category": 1,
+      "selector": 7,
+      "original_name": "MOTH CHOIR",
+      "name": "MOTH"
+    },
+    {
+      "id": "PADS05",
+      "category": 1,
+      "selector": 8,
+      "original_name": "TAPE WINDOW",
+      "name": "WINDOW"
+    },
+    {
+      "id": "PADS08",
+      "category": 1,
+      "selector": 9,
+      "original_name": "OCTAVE CLOUD",
+      "name": "CLOUD"
+    },
+    {
+      "id": "PADS10",
+      "category": 1,
+      "selector": 10,
+      "original_name": "GLASS HALO",
+      "name": "HALO"
+    },
+    {
+      "id": "PADS14",
+      "category": 1,
+      "selector": 11,
+      "original_name": "FROST PETALS",
+      "name": "PETALS"
+    },
+    {
+      "id": "PADS15",
+      "category": 1,
+      "selector": 12,
+      "original_name": "SOFT ALLOY",
+      "name": "ALLOY"
+    },
+    {
+      "id": "PADS16",
+      "category": 1,
+      "selector": 13,
+      "original_name": "RUBBER CANOPY",
+      "name": "CANOPY"
+    },
+    {
+      "id": "PADS17",
+      "category": 1,
+      "selector": 14,
+      "original_name": "DARK SPIRAL",
+      "name": "SPIRAL"
+    },
+    {
+      "id": "PADS19",
+      "category": 1,
+      "selector": 15,
+      "original_name": "SILK SQUARE",
+      "name": "SILKSQR"
+    },
+    {
+      "id": "PADS20",
+      "category": 1,
+      "selector": 16,
+      "original_name": "TRIANGLE ROOM",
+      "name": "TRIROOM"
+    },
+    {
+      "id": "PADS23",
+      "category": 1,
+      "selector": 17,
+      "original_name": "VELVET SAW",
+      "name": "SAWVEIL"
+    },
+    {
+      "id": "PADS24",
+      "category": 1,
+      "selector": 18,
+      "original_name": "CRYSTAL TIDE",
+      "name": "TIDE"
+    },
+    {
+      "id": "PADS28",
+      "category": 1,
+      "selector": 19,
+      "original_name": "NESTED REEDS",
+      "name": "NEST"
+    },
+    {
+      "id": "PADS29",
+      "category": 1,
+      "selector": 20,
+      "original_name": "EMBER ARCH",
+      "name": "ARCH"
+    },
+    {
+      "id": "PADS30",
+      "category": 1,
+      "selector": 21,
+      "original_name": "DELICATE ORGAN",
+      "name": "ORGAN"
+    },
+    {
+      "id": "M220-PADS01",
+      "category": 1,
+      "selector": 22,
+      "original_name": "NEON VEIL",
+      "name": "NEONVEIL"
+    },
+    {
+      "id": "M220-PADS02",
+      "category": 1,
+      "selector": 23,
+      "original_name": "VACANT CHOIR",
+      "name": "VACANT"
+    },
+    {
+      "id": "M220-PADS03",
+      "category": 1,
+      "selector": 24,
+      "original_name": "SHARDS IN GLASS",
+      "name": "SHARDS"
+    },
+    {
+      "id": "M220-PADS05",
+      "category": 1,
+      "selector": 25,
+      "original_name": "DARK RECTANGLE",
+      "name": "DARKRECT"
+    },
+    {
+      "id": "M220-PADS06",
+      "category": 1,
+      "selector": 26,
+      "original_name": "WIRE HORIZON",
+      "name": "HORIZON"
+    },
+    {
+      "id": "M220-PADS07",
+      "category": 1,
+      "selector": 27,
+      "original_name": "STILL CURRENT",
+      "name": "STILL"
+    },
+    {
+      "id": "M220-PADS08",
+      "category": 1,
+      "selector": 28,
+      "original_name": "TURBINE HALO",
+      "name": "TURBINE"
+    },
+    {
+      "id": "M220-PADS09",
+      "category": 1,
+      "selector": 29,
+      "original_name": "PAPER MIRAGE",
+      "name": "MIRAGE"
+    },
+    {
+      "id": "M220-PADS12",
+      "category": 1,
+      "selector": 30,
+      "original_name": "CLOCKED BLOOM",
+      "name": "BLOOM"
+    },
+    {
+      "id": "M220-PADS19",
+      "category": 1,
+      "selector": 31,
+      "original_name": "REVERSE AIRLOCK",
+      "name": "AIRLOCK"
+    },
+    {
+      "id": "C90-PADS02",
+      "category": 1,
+      "selector": 32,
+      "original_name": "VACUUM PETALS",
+      "name": "VACUUM"
+    },
+    {
+      "id": "C90-PADS03",
+      "category": 1,
+      "selector": 33,
+      "original_name": "ICE TAPE",
+      "name": "ICE TAPE"
+    },
+    {
+      "id": "C90-PADS07",
+      "category": 1,
+      "selector": 34,
+      "original_name": "SATURN REED",
+      "name": "SATURN"
+    },
+    {
+      "id": "C90-PADS09",
+      "category": 1,
+      "selector": 35,
+      "original_name": "DEEP SYNAPSE",
+      "name": "SYNAPSE"
+    },
+    {
+      "id": "C90-PADS10",
+      "category": 1,
+      "selector": 36,
+      "original_name": "SOFT SIGNAL",
+      "name": "SIGNAL"
+    },
+    {
+      "id": "C90-PADS11",
+      "category": 1,
+      "selector": 37,
+      "original_name": "RADIANT TEETH",
+      "name": "RADIANT"
+    },
+    {
+      "id": "C90-PADS13",
+      "category": 1,
+      "selector": 38,
+      "original_name": "WIRE GARDEN",
+      "name": "GARDEN"
+    },
+    {
+      "id": "C90-PADS14",
+      "category": 1,
+      "selector": 39,
+      "original_name": "SILENT ORBIT",
+      "name": "ORBIT"
+    },
+    {
+      "id": "C90-PADS18",
+      "category": 1,
+      "selector": 40,
+      "original_name": "CHROME MIST",
+      "name": "CHROME"
+    },
+    {
+      "id": "C90-PADS21",
+      "category": 1,
+      "selector": 41,
+      "original_name": "HORIZON BUS",
+      "name": "SKYBUS"
+    },
+    {
+      "id": "C90-PADS25",
+      "category": 1,
+      "selector": 42,
+      "original_name": "PEARL LATTICE",
+      "name": "LATTICE"
+    },
+    {
+      "id": "C90-PADS28",
+      "category": 1,
+      "selector": 43,
+      "original_name": "EMPTY CATHEDRA",
+      "name": "CATHEDRA"
+    },
+    {
+      "id": "FACTORY-1-44",
+      "category": 1,
+      "selector": 44,
+      "original_name": "STILLICE",
+      "name": "STILLICE"
+    },
+    {
+      "id": "FACTORY-1-45",
+      "category": 1,
+      "selector": 45,
+      "original_name": "WHITEOUT",
+      "name": "WHITEOUT"
+    },
+    {
+      "id": "FACTORY-1-46",
+      "category": 1,
+      "selector": 46,
+      "original_name": "PALEGLOW",
+      "name": "PALEGLOW"
+    },
+    {
+      "id": "FACTORY-1-47",
+      "category": 1,
+      "selector": 47,
+      "original_name": "HOLLOWS",
+      "name": "HOLLOWS"
+    },
+    {
+      "id": "FACTORY-1-48",
+      "category": 1,
+      "selector": 48,
+      "original_name": "ICEVEIN",
+      "name": "ICEVEIN"
+    },
+    {
+      "id": "FACTORY-1-49",
+      "category": 1,
+      "selector": 49,
+      "original_name": "SINEHAZE",
+      "name": "SINEHAZE"
+    },
+    {
+      "id": "FACTORY-1-50",
+      "category": 1,
+      "selector": 50,
+      "original_name": "QUARTZ",
+      "name": "QUARTZ"
+    },
+    {
+      "id": "FACTORY-1-51",
+      "category": 1,
+      "selector": 51,
+      "original_name": "SKYGLASS",
+      "name": "SKYGLASS"
+    },
+    {
+      "id": "FACTORY-1-52",
+      "category": 1,
+      "selector": 52,
+      "original_name": "TWINBEAT",
+      "name": "TWINBEAT"
+    },
+    {
+      "id": "FACTORY-1-53",
+      "category": 1,
+      "selector": 53,
+      "original_name": "POLARHUM",
+      "name": "POLARHUM"
+    },
+    {
+      "id": "FACTORY-1-54",
+      "category": 1,
+      "selector": 54,
+      "original_name": "LADDER",
+      "name": "LADDER"
+    },
+    {
+      "id": "FACTORY-1-55",
+      "category": 1,
+      "selector": 55,
+      "original_name": "RUSTBLOM",
+      "name": "RUSTBLOM"
+    },
+    {
+      "id": "FACTORY-1-56",
+      "category": 1,
+      "selector": 56,
+      "original_name": "VELOUR",
+      "name": "VELOUR"
+    },
+    {
+      "id": "FACTORY-1-57",
+      "category": 1,
+      "selector": 57,
+      "original_name": "PLUSH",
+      "name": "PLUSH"
+    },
+    {
+      "id": "FACTORY-1-58",
+      "category": 1,
+      "selector": 58,
+      "original_name": "NOCTURNE",
+      "name": "NOCTURNE"
+    },
+    {
+      "id": "FACTORY-1-59",
+      "category": 1,
+      "selector": 59,
+      "original_name": "MIDNIGHT",
+      "name": "MIDNIGHT"
+    },
+    {
+      "id": "FACTORY-1-60",
+      "category": 1,
+      "selector": 60,
+      "original_name": "SAWGLOW",
+      "name": "SAWGLOW"
+    },
+    {
+      "id": "FACTORY-1-61",
+      "category": 1,
+      "selector": 61,
+      "original_name": "CANDLE",
+      "name": "CANDLE"
+    },
+    {
+      "id": "FACTORY-1-62",
+      "category": 1,
+      "selector": 62,
+      "original_name": "ENSEMBLE",
+      "name": "ENSEMBLE"
+    },
+    {
+      "id": "FACTORY-1-63",
+      "category": 1,
+      "selector": 63,
+      "original_name": "SWEEPING PAD",
+      "name": "SWEEPING"
+    },
+    {
+      "id": "FACTORY-1-64",
+      "category": 1,
+      "selector": 64,
+      "original_name": "BRONZE",
+      "name": "BRONZE"
+    },
+    {
+      "id": "FACTORY-1-65",
+      "category": 1,
+      "selector": 65,
+      "original_name": "CANTOR",
+      "name": "CANTOR"
+    },
+    {
+      "id": "FACTORY-1-66",
+      "category": 1,
+      "selector": 66,
+      "original_name": "DUNE",
+      "name": "DUNE"
+    },
+    {
+      "id": "FACTORY-1-67",
+      "category": 1,
+      "selector": 67,
+      "original_name": "CASSETTE",
+      "name": "CASSETTE"
+    },
+    {
+      "id": "FACTORY-2-0",
+      "category": 2,
+      "selector": 0,
+      "original_name": "SAWLINE",
+      "name": "SAWLINE"
+    },
+    {
+      "id": "FACTORY-2-1",
+      "category": 2,
+      "selector": 1,
+      "original_name": "NARROW",
+      "name": "NARROW"
+    },
+    {
+      "id": "FACTORY-2-2",
+      "category": 2,
+      "selector": 2,
+      "original_name": "BUZZ",
+      "name": "BUZZ"
+    },
+    {
+      "id": "FACTORY-2-3",
+      "category": 2,
+      "selector": 3,
+      "original_name": "VOWEL",
+      "name": "VOWEL"
+    },
+    {
+      "id": "LEAD01",
+      "category": 2,
+      "selector": 4,
+      "original_name": "MELT REED",
+      "name": "MELTREED"
+    },
+    {
+      "id": "LEAD02",
+      "category": 2,
+      "selector": 5,
+      "original_name": "AMBER FLUTE",
+      "name": "AMBER"
+    },
+    {
+      "id": "LEAD03",
+      "category": 2,
+      "selector": 6,
+      "original_name": "NARROW RIBBON",
+      "name": "RIBBON"
+    },
+    {
+      "id": "LEAD04",
+      "category": 2,
+      "selector": 7,
+      "original_name": "SOFT SAW",
+      "name": "SOFT SAW"
+    },
+    {
+      "id": "LEAD05",
+      "category": 2,
+      "selector": 8,
+      "original_name": "TIN BIRD",
+      "name": "TIN BIRD"
+    },
+    {
+      "id": "LEAD06",
+      "category": 2,
+      "selector": 9,
+      "original_name": "HOLLOW SINGER",
+      "name": "SINGER"
+    },
+    {
+      "id": "LEAD08",
+      "category": 2,
+      "selector": 10,
+      "original_name": "COPPER NEEDLE",
+      "name": "NEEDLE"
+    },
+    {
+      "id": "LEAD09",
+      "category": 2,
+      "selector": 11,
+      "original_name": "TAPE FLUTE",
+      "name": "T FLUTE"
+    },
+    {
+      "id": "LEAD10",
+      "category": 2,
+      "selector": 12,
+      "original_name": "RUBBER VOWEL",
+      "name": "RUBVOWEL"
+    },
+    {
+      "id": "LEAD11",
+      "category": 2,
+      "selector": 13,
+      "original_name": "FOLDED THREAD",
+      "name": "THREAD"
+    },
+    {
+      "id": "LEAD12",
+      "category": 2,
+      "selector": 14,
+      "original_name": "PIXEL LARK",
+      "name": "LARK"
+    },
+    {
+      "id": "LEAD20",
+      "category": 2,
+      "selector": 15,
+      "original_name": "SOFT MEGAPHONE",
+      "name": "LOUDHAIL"
+    },
+    {
+      "id": "LEAD23",
+      "category": 2,
+      "selector": 16,
+      "original_name": "MOSS TRIANGLE",
+      "name": "MOSS"
+    },
+    {
+      "id": "LEAD27",
+      "category": 2,
+      "selector": 17,
+      "original_name": "SINE EMBER",
+      "name": "SINEGLOW"
+    },
+    {
+      "id": "LEAD29",
+      "category": 2,
+      "selector": 18,
+      "original_name": "WOVEN BUZZ",
+      "name": "WOVEN"
+    },
+    {
+      "id": "LEAD30",
+      "category": 2,
+      "selector": 19,
+      "original_name": "WICK OBOE",
+      "name": "OBOE"
+    },
+    {
+      "id": "M220-LEAD01",
+      "category": 2,
+      "selector": 20,
+      "original_name": "FANG SIGNAL",
+      "name": "FANG"
+    },
+    {
+      "id": "M220-LEAD03",
+      "category": 2,
+      "selector": 21,
+      "original_name": "SAW BLADE",
+      "name": "SAWBLADE"
+    },
+    {
+      "id": "M220-LEAD06",
+      "category": 2,
+      "selector": 22,
+      "original_name": "BITTEN WIRE",
+      "name": "BITWIRE"
+    },
+    {
+      "id": "M220-LEAD08",
+      "category": 2,
+      "selector": 23,
+      "original_name": "NEON STAIR",
+      "name": "NEONSTEP"
+    },
+    {
+      "id": "M220-LEAD09",
+      "category": 2,
+      "selector": 24,
+      "original_name": "PAPER DAGGER",
+      "name": "DAGGER"
+    },
+    {
+      "id": "M220-LEAD12",
+      "category": 2,
+      "selector": 25,
+      "original_name": "PULSE KNIFE",
+      "name": "KNIFE"
+    },
+    {
+      "id": "M220-LEAD13",
+      "category": 2,
+      "selector": 26,
+      "original_name": "METAL ORBIT",
+      "name": "METORBIT"
+    },
+    {
+      "id": "M220-LEAD15",
+      "category": 2,
+      "selector": 27,
+      "original_name": "STATIC THROAT",
+      "name": "THROAT"
+    },
+    {
+      "id": "M220-LEAD17",
+      "category": 2,
+      "selector": 28,
+      "original_name": "DIGITAL CORNET",
+      "name": "CORNET"
+    },
+    {
+      "id": "M220-LEAD18",
+      "category": 2,
+      "selector": 29,
+      "original_name": "SHRINK RAY",
+      "name": "SHRINK"
+    },
+    {
+      "id": "M220-LEAD20",
+      "category": 2,
+      "selector": 30,
+      "original_name": "BROKEN CHANNEL",
+      "name": "BROKENCH"
+    },
+    {
+      "id": "M220-BASIC02",
+      "category": 2,
+      "selector": 31,
+      "original_name": "SAW CURRENT",
+      "name": "SAWFLOW"
+    },
+    {
+      "id": "C90-LEAD02",
+      "category": 2,
+      "selector": 32,
+      "original_name": "LASER FILAMENT",
+      "name": "FILAMENT"
+    },
+    {
+      "id": "C90-LEAD04",
+      "category": 2,
+      "selector": 33,
+      "original_name": "SERRATED WING",
+      "name": "SERRATE"
+    },
+    {
+      "id": "C90-LEAD05",
+      "category": 2,
+      "selector": 34,
+      "original_name": "DIGITAL OBOE",
+      "name": "DIGIOBOE"
+    },
+    {
+      "id": "C90-LEAD06",
+      "category": 2,
+      "selector": 35,
+      "original_name": "PRISM PIN",
+      "name": "PRISMPIN"
+    },
+    {
+      "id": "C90-LEAD07",
+      "category": 2,
+      "selector": 36,
+      "original_name": "FRACTURE HORN",
+      "name": "FRACTURE"
+    },
+    {
+      "id": "C90-LEAD10",
+      "category": 2,
+      "selector": 37,
+      "original_name": "GHOST TONGUE",
+      "name": "TONGUE"
+    },
+    {
+      "id": "C90-LEAD14",
+      "category": 2,
+      "selector": 38,
+      "original_name": "ION SPECKLE",
+      "name": "ION"
+    },
+    {
+      "id": "C90-LEAD15",
+      "category": 2,
+      "selector": 39,
+      "original_name": "MIRROR SIREN",
+      "name": "SIREN"
+    },
+    {
+      "id": "C90-LEAD16",
+      "category": 2,
+      "selector": 40,
+      "original_name": "GLASS PLECTRUM",
+      "name": "PLECTRUM"
+    },
+    {
+      "id": "C90-LEAD24",
+      "category": 2,
+      "selector": 41,
+      "original_name": "LATTICE BARK",
+      "name": "BARK"
+    },
+    {
+      "id": "C90-LEAD26",
+      "category": 2,
+      "selector": 42,
+      "original_name": "POLAR PLATE",
+      "name": "POLAR"
+    },
+    {
+      "id": "C90-LEAD27",
+      "category": 2,
+      "selector": 43,
+      "original_name": "MELTED TONE",
+      "name": "MELTTONE"
+    },
+    {
+      "id": "C90-LEAD29",
+      "category": 2,
+      "selector": 44,
+      "original_name": "SOFT TELEMETRY",
+      "name": "BEACON"
+    },
+    {
+      "id": "C90-LEAD30",
+      "category": 2,
+      "selector": 45,
+      "original_name": "AFTERIMAGE",
+      "name": "AFTER"
+    },
+    {
+      "id": "FACTORY-2-46",
+      "category": 2,
+      "selector": 46,
+      "original_name": "SOLOVLN",
+      "name": "SOLOVLN"
+    },
+    {
+      "id": "FACTORY-2-47",
+      "category": 2,
+      "selector": 47,
+      "original_name": "SULTASTO",
+      "name": "SULTASTO"
+    },
+    {
+      "id": "FACTORY-2-48",
+      "category": 2,
+      "selector": 48,
+      "original_name": "FANFARE",
+      "name": "FANFARE"
+    },
+    {
+      "id": "FACTORY-2-49",
+      "category": 2,
+      "selector": 49,
+      "original_name": "DREAMER",
+      "name": "DREAMER"
+    },
+    {
+      "id": "FACTORY-2-50",
+      "category": 2,
+      "selector": 50,
+      "original_name": "CRYING",
+      "name": "CRYING"
+    },
+    {
+      "id": "FACTORY-2-51",
+      "category": 2,
+      "selector": 51,
+      "original_name": "WAILER",
+      "name": "WAILER"
+    },
+    {
+      "id": "FACTORY-2-52",
+      "category": 2,
+      "selector": 52,
+      "original_name": "SOARING",
+      "name": "SOARING"
+    },
+    {
+      "id": "FACTORY-2-53",
+      "category": 2,
+      "selector": 53,
+      "original_name": "GLISTEN",
+      "name": "GLISTEN"
+    },
+    {
+      "id": "FACTORY-3-0",
+      "category": 3,
+      "selector": 0,
+      "original_name": "PLUCK",
+      "name": "PLUCK"
+    },
+    {
+      "id": "KEYS01",
+      "category": 3,
+      "selector": 1,
+      "original_name": "FELT TINES",
+      "name": "FELT"
+    },
+    {
+      "id": "KEYS02",
+      "category": 3,
+      "selector": 2,
+      "original_name": "PAPER KEYS",
+      "name": "PAPERKEY"
+    },
+    {
+      "id": "KEYS05",
+      "category": 3,
+      "selector": 3,
+      "original_name": "REED CABINET",
+      "name": "REEDCAB"
+    },
+    {
+      "id": "KEYS09",
+      "category": 3,
+      "selector": 4,
+      "original_name": "RUBBER TINES",
+      "name": "RUBBER"
+    },
+    {
+      "id": "KEYS11",
+      "category": 3,
+      "selector": 5,
+      "original_name": "SINE MALLET",
+      "name": "MALLET"
+    },
+    {
+      "id": "KEYS17",
+      "category": 3,
+      "selector": 6,
+      "original_name": "EMBER ELECTRIC",
+      "name": "EMBERKEY"
+    },
+    {
+      "id": "KEYS19",
+      "category": 3,
+      "selector": 7,
+      "original_name": "SOFT SAW KEYS",
+      "name": "SAWKEY"
+    },
+    {
+      "id": "KEYS21",
+      "category": 3,
+      "selector": 8,
+      "original_name": "THUMB KEY",
+      "name": "THUMBKEY"
+    },
+    {
+      "id": "KEYS24",
+      "category": 3,
+      "selector": 9,
+      "original_name": "COPPER PULSE",
+      "name": "COPPER"
+    },
+    {
+      "id": "KEYS27",
+      "category": 3,
+      "selector": 10,
+      "original_name": "BLOOM KEYBOARD",
+      "name": "BLOOMKEY"
+    },
+    {
+      "id": "M220-KEYS10",
+      "category": 3,
+      "selector": 11,
+      "original_name": "PAPER ELECTRIC",
+      "name": "PAPER EP"
+    },
+    {
+      "id": "M220-KEYS12",
+      "category": 3,
+      "selector": 12,
+      "original_name": "BRASS REGISTER",
+      "name": "REGISTER"
+    },
+    {
+      "id": "M220-KEYS16",
+      "category": 3,
+      "selector": 13,
+      "original_name": "REVERSE SWITCH",
+      "name": "REVERSE"
+    },
+    {
+      "id": "M220-KEYS17",
+      "category": 3,
+      "selector": 14,
+      "original_name": "DUST CAPACITOR",
+      "name": "DUSTCAP"
+    },
+    {
+      "id": "W10-KEYS01",
+      "category": 3,
+      "selector": 15,
+      "original_name": "VELVET 200",
+      "name": "VELVET"
+    },
+    {
+      "id": "W10-KEYS03",
+      "category": 3,
+      "selector": 16,
+      "original_name": "HAMMER NOSE",
+      "name": "HAMMER"
+    },
+    {
+      "id": "W10-KEYS09",
+      "category": 3,
+      "selector": 17,
+      "original_name": "GENTLE PULSE",
+      "name": "GENTLE"
+    },
+    {
+      "id": "FACTORY-3-18",
+      "category": 3,
+      "selector": 18,
+      "original_name": "PARLOR",
+      "name": "PARLOR"
+    },
+    {
+      "id": "FACTORY-3-19",
+      "category": 3,
+      "selector": 19,
+      "original_name": "CHAPEL",
+      "name": "CHAPEL"
+    },
+    {
+      "id": "FACTORY-3-20",
+      "category": 3,
+      "selector": 20,
+      "original_name": "ODDSTAB",
+      "name": "ODDSTAB"
+    },
+    {
+      "id": "FACTORY-3-21",
+      "category": 3,
+      "selector": 21,
+      "original_name": "PULSEKEY",
+      "name": "PULSEKEY"
+    },
+    {
+      "id": "FACTORY-3-22",
+      "category": 3,
+      "selector": 22,
+      "original_name": "BRASSTAB",
+      "name": "BRASSTAB"
+    },
+    {
+      "id": "FACTORY-3-23",
+      "category": 3,
+      "selector": 23,
+      "original_name": "PIZZ",
+      "name": "PIZZ"
+    },
+    {
+      "id": "DD-KICK",
+      "category": 4,
+      "selector": 0,
+      "original_name": "KICK",
+      "name": "KICK"
+    },
+    {
+      "id": "DD-SNARE",
+      "category": 4,
+      "selector": 1,
+      "original_name": "SNARE",
+      "name": "SNARE"
+    },
+    {
+      "id": "DD-CLAP",
+      "category": 4,
+      "selector": 2,
+      "original_name": "CLAP",
+      "name": "CLAP"
+    },
+    {
+      "id": "DD-HAT",
+      "category": 4,
+      "selector": 3,
+      "original_name": "HAT",
+      "name": "HAT"
+    },
+    {
+      "id": "FACTORY-5-0",
+      "category": 5,
+      "selector": 0,
+      "original_name": "DUST BED",
+      "name": "DUST BED"
+    },
+    {
+      "id": "ATMO01",
+      "category": 5,
+      "selector": 1,
+      "original_name": "SHELF DUST",
+      "name": "SHELF"
+    },
+    {
+      "id": "ATMO02",
+      "category": 5,
+      "selector": 2,
+      "original_name": "WINDOW VEIL",
+      "name": "VEIL"
+    },
+    {
+      "id": "ATMO03",
+      "category": 5,
+      "selector": 3,
+      "original_name": "WOOL DRAG",
+      "name": "WOOLDRAG"
+    },
+    {
+      "id": "ATMO04",
+      "category": 5,
+      "selector": 4,
+      "original_name": "VELVET MOTH",
+      "name": "VMOTH"
+    },
+    {
+      "id": "ATMO05",
+      "category": 5,
+      "selector": 5,
+      "original_name": "PAPER FOG",
+      "name": "PAPERFOG"
+    },
+    {
+      "id": "ATMO06",
+      "category": 5,
+      "selector": 6,
+      "original_name": "DEEP FELT",
+      "name": "DEEPFELT"
+    },
+    {
+      "id": "ATMO10",
+      "category": 5,
+      "selector": 7,
+      "original_name": "NEEDLE HAZE",
+      "name": "HAZE"
+    },
+    {
+      "id": "ATMO11",
+      "category": 5,
+      "selector": 8,
+      "original_name": "ASH GATHER",
+      "name": "ASH"
+    },
+    {
+      "id": "ATMO12",
+      "category": 5,
+      "selector": 9,
+      "original_name": "COARSE MUSLIN",
+      "name": "MUSLIN"
+    },
+    {
+      "id": "ATMO13",
+      "category": 5,
+      "selector": 10,
+      "original_name": "SOFT EDDY",
+      "name": "EDDY"
+    },
+    {
+      "id": "ATMO15",
+      "category": 5,
+      "selector": 11,
+      "original_name": "DUST MEMORY",
+      "name": "MEMDUST"
+    },
+    {
+      "id": "ATMO20",
+      "category": 5,
+      "selector": 12,
+      "original_name": "DRY PETALS",
+      "name": "DRYPETAL"
+    },
+    {
+      "id": "ATMO22",
+      "category": 5,
+      "selector": 13,
+      "original_name": "SPINDLE DUST",
+      "name": "SPINDLE"
+    },
+    {
+      "id": "ATMO23",
+      "category": 5,
+      "selector": 14,
+      "original_name": "THICK VELLUM",
+      "name": "VELLUM"
+    },
+    {
+      "id": "ATMO24",
+      "category": 5,
+      "selector": 15,
+      "original_name": "FAINT FLUTTER",
+      "name": "FLUTTER"
+    },
+    {
+      "id": "ATMO26",
+      "category": 5,
+      "selector": 16,
+      "original_name": "FELT RUB",
+      "name": "FELTRUB"
+    },
+    {
+      "id": "M220-ATMO01",
+      "category": 5,
+      "selector": 17,
+      "original_name": "EDGE AIR",
+      "name": "EDGE AIR"
+    },
+    {
+      "id": "M220-ATMO02",
+      "category": 5,
+      "selector": 18,
+      "original_name": "GLASS ROOM",
+      "name": "ROOM"
+    },
+    {
+      "id": "M220-ATMO03",
+      "category": 5,
+      "selector": 19,
+      "original_name": "TENSION FILM",
+      "name": "FILM"
+    },
+    {
+      "id": "M220-ATMO04",
+      "category": 5,
+      "selector": 20,
+      "original_name": "SILK CURRENT",
+      "name": "SILKFLOW"
+    },
+    {
+      "id": "M220-ATMO05",
+      "category": 5,
+      "selector": 21,
+      "original_name": "ARC MIST",
+      "name": "ARC MIST"
+    },
+    {
+      "id": "M220-ATMO06",
+      "category": 5,
+      "selector": 22,
+      "original_name": "FLOOR VAPOR",
+      "name": "VAPOR"
+    },
+    {
+      "id": "M220-ATMO09",
+      "category": 5,
+      "selector": 23,
+      "original_name": "CAPACITOR",
+      "name": "CAP FILM"
+    },
+    {
+      "id": "M220-ATMO14",
+      "category": 5,
+      "selector": 24,
+      "original_name": "STATE DUST",
+      "name": "STATE"
+    },
+    {
+      "id": "FACTORY-6-0",
+      "category": 6,
+      "selector": 0,
+      "original_name": "SOFTBIT",
+      "name": "SOFTBIT"
+    },
+    {
+      "id": "FACTORY-6-1",
+      "category": 6,
+      "selector": 1,
+      "original_name": "RUST",
+      "name": "RUST"
+    },
+    {
+      "id": "FACTORY-6-2",
+      "category": 6,
+      "selector": 2,
+      "original_name": "PIXEL",
+      "name": "PIXEL"
+    },
+    {
+      "id": "FACTORY-6-3",
+      "category": 6,
+      "selector": 3,
+      "original_name": "TAPE",
+      "name": "TAPE"
+    },
+    {
+      "id": "CHIP02",
+      "category": 6,
+      "selector": 4,
+      "original_name": "PIN PULSE",
+      "name": "PINPULSE"
+    },
+    {
+      "id": "CHIP03",
+      "category": 6,
+      "selector": 5,
+      "original_name": "TINY TRIANGLE",
+      "name": "TINYTRI"
+    },
+    {
+      "id": "CHIP04",
+      "category": 6,
+      "selector": 6,
+      "original_name": "DUST BYTE",
+      "name": "DUSTBYTE"
+    },
+    {
+      "id": "CHIP05",
+      "category": 6,
+      "selector": 7,
+      "original_name": "GLASS PIXEL",
+      "name": "GLASSPX"
+    },
+    {
+      "id": "CHIP07",
+      "category": 6,
+      "selector": 8,
+      "original_name": "SAW SPRITE",
+      "name": "SPRITE"
+    },
+    {
+      "id": "CHIP08",
+      "category": 6,
+      "selector": 9,
+      "original_name": "HOLLOW CART",
+      "name": "CART"
+    },
+    {
+      "id": "CHIP11",
+      "category": 6,
+      "selector": 10,
+      "original_name": "SINE DOT",
+      "name": "SINE DOT"
+    },
+    {
+      "id": "CHIP12",
+      "category": 6,
+      "selector": 11,
+      "original_name": "BUZZ GRID",
+      "name": "BUZZGRID"
+    },
+    {
+      "id": "CHIP13",
+      "category": 6,
+      "selector": 12,
+      "original_name": "PLASTIC HARP",
+      "name": "HARP"
+    },
+    {
+      "id": "CHIP14",
+      "category": 6,
+      "selector": 13,
+      "original_name": "SPARSE BOOT",
+      "name": "BOOT"
+    },
+    {
+      "id": "CHIP18",
+      "category": 6,
+      "selector": 14,
+      "original_name": "PAPER LATCH",
+      "name": "LATCH"
+    },
+    {
+      "id": "CHIP19",
+      "category": 6,
+      "selector": 15,
+      "original_name": "DOWNSAMPLE REED",
+      "name": "LO RATE"
+    },
+    {
+      "id": "CHIP20",
+      "category": 6,
+      "selector": 16,
+      "original_name": "WAVERING COMB",
+      "name": "COMB"
+    },
+    {
+      "id": "CHIP22",
+      "category": 6,
+      "selector": 17,
+      "original_name": "SOFT CLIPPER",
+      "name": "CLIPPER"
+    },
+    {
+      "id": "CHIP23",
+      "category": 6,
+      "selector": 18,
+      "original_name": "VOWEL SCREEN",
+      "name": "SCREEN"
+    },
+    {
+      "id": "CHIP30",
+      "category": 6,
+      "selector": 19,
+      "original_name": "FADING CARTRIDGE",
+      "name": "FADING"
+    },
+    {
+      "id": "M220-CHIP04",
+      "category": 6,
+      "selector": 20,
+      "original_name": "CLEAN BIT",
+      "name": "CLEANBIT"
+    },
+    {
+      "id": "M220-CHIP06",
+      "category": 6,
+      "selector": 21,
+      "original_name": "SQUARE PACKET",
+      "name": "PACKET"
+    },
+    {
+      "id": "M220-CHIP08",
+      "category": 6,
+      "selector": 22,
+      "original_name": "TIN DIGIT",
+      "name": "TINDIGIT"
+    },
+    {
+      "id": "M220-CHIP18",
+      "category": 6,
+      "selector": 23,
+      "original_name": "UPLINK TONE",
+      "name": "UPLINK"
+    },
+    {
+      "id": "FACTORY-7-0",
+      "category": 7,
+      "selector": 0,
+      "original_name": "PRISM",
+      "name": "PRISM"
+    },
+    {
+      "id": "BELL03",
+      "category": 7,
+      "selector": 1,
+      "original_name": "ROUND DING",
+      "name": "DING"
+    },
+    {
+      "id": "BELL04",
+      "category": 7,
+      "selector": 2,
+      "original_name": "WIND WIRE",
+      "name": "WINDWIRE"
+    },
+    {
+      "id": "BELL05",
+      "category": 7,
+      "selector": 3,
+      "original_name": "WOODEN CHIME",
+      "name": "CHIME"
+    },
+    {
+      "id": "BELL11",
+      "category": 7,
+      "selector": 4,
+      "original_name": "TINY ICE",
+      "name": "TINY ICE"
+    },
+    {
+      "id": "BELL15",
+      "category": 7,
+      "selector": 5,
+      "original_name": "CLAY DROP",
+      "name": "CLAYDROP"
+    },
+    {
+      "id": "BELL16",
+      "category": 7,
+      "selector": 6,
+      "original_name": "SILVER THREAD",
+      "name": "SILVER"
+    },
+    {
+      "id": "M220-BELL02",
+      "category": 7,
+      "selector": 7,
+      "original_name": "GLASS GRID",
+      "name": "GLASSGRD"
+    },
+    {
+      "id": "M220-BELL03",
+      "category": 7,
+      "selector": 8,
+      "original_name": "LOW ALLOY",
+      "name": "LOWALLOY"
+    },
+    {
+      "id": "M220-BELL04",
+      "category": 7,
+      "selector": 9,
+      "original_name": "BROKEN PRISM",
+      "name": "BROKEN"
+    },
+    {
+      "id": "M220-BELL08",
+      "category": 7,
+      "selector": 10,
+      "original_name": "OCTAL ORBIT",
+      "name": "OCTAL"
+    },
+    {
+      "id": "M220-BELL09",
+      "category": 7,
+      "selector": 11,
+      "original_name": "ROUND PING",
+      "name": "PING"
+    },
+    {
+      "id": "FACTORY-8-0",
+      "category": 8,
+      "selector": 0,
+      "original_name": "PURE",
+      "name": "PURE"
+    },
+    {
+      "id": "M220-BASIC01",
+      "category": 8,
+      "selector": 1,
+      "original_name": "SUB ZERO",
+      "name": "SUB ZERO"
+    },
+    {
+      "id": "FACTORY-8-2",
+      "category": 8,
+      "selector": 2,
+      "original_name": "SINE",
+      "name": "SINE"
+    },
+    {
+      "id": "FACTORY-8-3",
+      "category": 8,
+      "selector": 3,
+      "original_name": "TRIANGLE",
+      "name": "TRIANGLE"
+    },
+    {
+      "id": "FACTORY-8-4",
+      "category": 8,
+      "selector": 4,
+      "original_name": "SAW",
+      "name": "SAW"
+    },
+    {
+      "id": "FACTORY-8-5",
+      "category": 8,
+      "selector": 5,
+      "original_name": "SQUARE",
+      "name": "SQUARE"
+    },
+    {
+      "id": "FACTORY-9-0",
+      "category": 9,
+      "selector": 0,
+      "original_name": "WOODTAP",
+      "name": "WOODTAP"
+    },
+    {
+      "id": "PERC05",
+      "category": 9,
+      "selector": 1,
+      "original_name": "FELT BLOCK",
+      "name": "FELTBLK"
+    },
+    {
+      "id": "PERC11",
+      "category": 9,
+      "selector": 2,
+      "original_name": "TIN TAP",
+      "name": "TIN TAP"
+    },
+    {
+      "id": "PERC14",
+      "category": 9,
+      "selector": 3,
+      "original_name": "PAPYRUS TICK",
+      "name": "PAPYRUS"
+    },
+    {
+      "id": "PERC26",
+      "category": 9,
+      "selector": 4,
+      "original_name": "WIRE BLOCK",
+      "name": "WIREBLK"
+    },
+    {
+      "id": "PERC29",
+      "category": 9,
+      "selector": 5,
+      "original_name": "FELT THUD",
+      "name": "THUD"
+    },
+    {
+      "id": "M220-PERC01",
+      "category": 9,
+      "selector": 6,
+      "original_name": "SUB PUNCH",
+      "name": "SUBPUNCH"
+    },
+    {
+      "id": "M220-PERC03",
+      "category": 9,
+      "selector": 7,
+      "original_name": "PAPER CLAPLET",
+      "name": "CLAPLET"
+    },
+    {
+      "id": "M220-PERC04",
+      "category": 9,
+      "selector": 8,
+      "original_name": "WIRE RIM",
+      "name": "RIM"
+    },
+    {
+      "id": "M220-PERC05",
+      "category": 9,
+      "selector": 9,
+      "original_name": "RUBBER TOM",
+      "name": "RUB TOM"
+    },
+    {
+      "id": "M220-PERC06",
+      "category": 9,
+      "selector": 10,
+      "original_name": "BIT TAP",
+      "name": "BIT TAP"
+    },
+    {
+      "id": "M220-PERC07",
+      "category": 9,
+      "selector": 11,
+      "original_name": "METAL WOOD",
+      "name": "METWOOD"
+    },
+    {
+      "id": "M220-PERC08",
+      "category": 9,
+      "selector": 12,
+      "original_name": "FOAM SNAP",
+      "name": "FOAMSNAP"
+    },
+    {
+      "id": "M220-PERC10",
+      "category": 9,
+      "selector": 13,
+      "original_name": "GRAIN SHAKER",
+      "name": "SHAKER"
+    },
+    {
+      "id": "M220-PERC13",
+      "category": 9,
+      "selector": 14,
+      "original_name": "BUZZ STICK",
+      "name": "STICK"
+    },
+    {
+      "id": "FACTORY-10-0",
+      "category": 10,
+      "selector": 0,
+      "original_name": "SHIMMER",
+      "name": "SHIMMER"
+    },
+    {
+      "id": "METAL02",
+      "category": 10,
+      "selector": 1,
+      "original_name": "TIN HAT",
+      "name": "TIN HAT"
+    },
+    {
+      "id": "M220-METAL01",
+      "category": 10,
+      "selector": 2,
+      "original_name": "TIN BLADE",
+      "name": "TINBLADE"
+    },
+    {
+      "id": "M220-METAL06",
+      "category": 10,
+      "selector": 3,
+      "original_name": "BIT HAT",
+      "name": "BIT HAT"
+    },
+    {
+      "id": "M220-METAL09",
+      "category": 10,
+      "selector": 4,
+      "original_name": "SQUARE COIN",
+      "name": "COIN"
+    }
+  ]
+}

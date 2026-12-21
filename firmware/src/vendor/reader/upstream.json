@@ -1,0 +1,12 @@
+{
+  "reader_repo": "https://github.com/charlesvestal/fm1-reader",
+  "reader_commit": "173041423e7056115a4961bfd26353e95fb91f25",
+  "base_repo": "https://github.com/charlesvestal/fm1-base",
+  "base_commit": "b7b25a495cc9b0408d4d9d96934d8f571c7b1728",
+  "files": {
+    "firmware/src/announce.c": "9feb09842e91eed85eb0f3621f53080d3ed6472e706a29ed6bd20ffae13fab6b",
+    "tools/gen_words.py": "5e28af75e561efb95c73909b2cea8418fae9e11fc80a9c5b95b16419731330d9"
+  },
+  "license": "MPL-2.0",
+  "words_delivery": "manual file; no published URL"
+}

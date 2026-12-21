@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "upstreams": {
+    "elixir": "0443a659a3e98c62e6b55a84223cca3a3412f965",
+    "melodee": "165d177a425944f3d30b0b669255a6ed0050c3a5"
+  },
+  "inputs": {
+    "melodee/firmware/src/drum_808.c": "63a8b72c19bc0a7472b28665df80c7aed70975ef308af3ff711087cc7a653924",
+    "melodee/firmware/src/x0x/drum909.c": "508faef89acae1e97c0fb839cb6e17baf6438cd09155097be8531ed1f3742b10",
+    "melodee/firmware/src/x0x/drum909.h": "22dd2ec2955a5f3813e7cdb8f7b6eed484bde71ccb0f586c48df76fb74066a2e",
+    "melodee/firmware/src/x0x/drum909_dsp.h": "96a7d72e931b11fb641a74a449c43ddc4c353d8461b735925c6d5c8f16e653d5",
+    "melodee/firmware/src/x0x/fastmath.h": "a25aff7e264c2a7bb9110ee5f5eb7c6fce66d4f7f29751ba07b35d2fd2aab47a",
+    "melodee/firmware/src/x0x/x0x_param.h": "08b016a9985c9dfcd6baf08e719908f393780cf80c096089f6c6bdde62a90500",
+    "melodee/firmware/src/x0x/README.md": "33b811699f04ab40272c86dd68ccedd0ca1cec1369af6bfff937df5df4093dd4",
+    "melodee/tools/gen_909_tables.py": "3d2194868fceaa06520690f9151c4921526c09aa1b6e9600a97405bfab3141ff",
+    "elixir/firmware/src/dsp.c": "67c7496565a7dd172ed3c8aafea4628f0fc8464212a4ade801ec75c99002949e",
+    "elixir/firmware/src/voices.c": "a444e63076ed766a5e5ee6f74107b58dbc9bb11c4e6a9ea3ffc51f93a1d3466e",
+    "elixir/tools/gen_tables.py": "3df6f17963aa19cb4363696a82320c7362a1f68eb93271f36ba96a4b09038687",
+    "elixir/firmware/src/lxr_tables.h": "31fe406a44570e5b4b90364fa37726e76f987cb3a396f3ce36e719036db766b8",
+    "elixir/firmware/src/rings_tables.h": "f4c6049746374188a88a5bcce37b9a692a95e325c78e1c4be8cf2e7bd4a3d099",
+    "elixir/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "melodee/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "elixir/NOTICE.md": "12766a6b678c2be8500e302f0f978d81b3d493de2d482ff953aa8b38b765e94b",
+    "elixir/LICENSES/MIT-Rings.txt": "4961348168c845563466f0b6f00a86c3fcca2d2135429dd07c3ee4f624ad6b16"
+  },
+  "outputs": {
+    "melodee/drum_808.c": "78604898eb5e8a7cb1de3524de98eebe48c06a0c81a371736ab96ffe753e6d36",
+    "melodee/x0x/drum909.c": "e7da78bed435498354b178d4aa05dc16d256ce872f11b6daa81238307406a3fa",
+    "melodee/x0x/drum909.h": "f459895569a97e38c8c95214c2687c55565983bee517d52da7bd6c65eaa85a8e",
+    "melodee/x0x/drum909_dsp.h": "5f19e8ca45a86234c4ade52b2ab7d2bd46e64d0405ff8849619c3ce0de40d9a2",
+    "melodee/x0x/fastmath.h": "a25aff7e264c2a7bb9110ee5f5eb7c6fce66d4f7f29751ba07b35d2fd2aab47a",
+    "melodee/x0x/x0x_param.h": "08b016a9985c9dfcd6baf08e719908f393780cf80c096089f6c6bdde62a90500",
+    "melodee/x0x/README.md": "33b811699f04ab40272c86dd68ccedd0ca1cec1369af6bfff937df5df4093dd4",
+    "melodee/x0x/x0x_drum_tables.h": "6ba5f3fff18f88eb4d0b9bcff5d02f095d1fb0a35b545502fe4cb2ff4aaee5b5",
+    "elixir/core.h": "73f3b2432966111911758db3207087d6f280556d8cda20b476bd3345e24cca80",
+    "elixir/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "melodee/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "elixir/NOTICE.md": "12766a6b678c2be8500e302f0f978d81b3d493de2d482ff953aa8b38b765e94b",
+    "elixir/MIT-Rings.txt": "4961348168c845563466f0b6f00a86c3fcca2d2135429dd07c3ee4f624ad6b16"
+  },
+  "factory_kits": false
+}

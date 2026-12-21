@@ -1,0 +1,6 @@
+# Standard frequency unit; proper upstream instrument names.
+kilohertz
+Melodee
+Elixir
+wavetable
+pixel

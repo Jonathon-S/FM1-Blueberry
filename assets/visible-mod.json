@@ -1,0 +1,645 @@
+{
+ "rule": "No factory preset carries modulation without a knob",
+ "changes": [
+  {
+   "category": 0,
+   "selector": 5,
+   "name": "V PULSE",
+   "hidden": "LD_AMP",
+   "value": 5,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 5
+  },
+  {
+   "category": 0,
+   "selector": 6,
+   "name": "LANTERN",
+   "hidden": "LD_SHP",
+   "value": 7,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 0,
+   "selector": 13,
+   "name": "THUMBS",
+   "hidden": "ED_PIT",
+   "value": 5,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 0,
+   "selector": 18,
+   "name": "UNDERCUT",
+   "hidden": "LD_FLT",
+   "value": 36,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 0,
+   "selector": 23,
+   "name": "MEMDENT",
+   "hidden": "LD_SHP",
+   "value": 23,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 0,
+   "selector": 24,
+   "name": "ALIEN",
+   "hidden": "LD_FLT",
+   "value": 47,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 0,
+   "selector": 25,
+   "name": "NEG TINE",
+   "hidden": "LD_SHP",
+   "value": 18,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 0,
+   "selector": 26,
+   "name": "DARKCURR",
+   "hidden": "LD_AMP",
+   "value": 65,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 65
+  },
+  {
+   "category": 0,
+   "selector": 27,
+   "name": "RADAR",
+   "hidden": "LD_SHP",
+   "value": 56,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 0,
+   "selector": 28,
+   "name": "TELEPORT",
+   "hidden": "LD_FLT",
+   "value": 58,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 1,
+   "selector": 4,
+   "name": "CURTAIN",
+   "hidden": "LD_AMP",
+   "value": 7,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 7
+  },
+  {
+   "category": 1,
+   "selector": 5,
+   "name": "LANTERNS",
+   "hidden": "LD_SHP",
+   "value": 14,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 8,
+   "name": "WINDOW",
+   "hidden": "LD_AMP",
+   "value": 4,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 4
+  },
+  {
+   "category": 1,
+   "selector": 9,
+   "name": "CLOUD",
+   "hidden": "LD_SHP",
+   "value": 12,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 10,
+   "name": "HALO",
+   "hidden": "LD_SHP",
+   "value": 15,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 11,
+   "name": "PETALS",
+   "hidden": "LD_SHP",
+   "value": 11,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 18,
+   "name": "TIDE",
+   "hidden": "LD_AMP",
+   "value": 6,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 6
+  },
+  {
+   "category": 1,
+   "selector": 18,
+   "name": "TIDE",
+   "hidden": "LD_SHP",
+   "value": 24,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 19,
+   "name": "NEST",
+   "hidden": "LD_SHP",
+   "value": 9,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 21,
+   "name": "ORGAN",
+   "hidden": "LD_AMP",
+   "value": 4,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 4
+  },
+  {
+   "category": 1,
+   "selector": 23,
+   "name": "VACANT",
+   "hidden": "LD_SHP",
+   "value": 49,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 24,
+   "name": "SHARDS",
+   "hidden": "LD_SHP",
+   "value": 58,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 25,
+   "name": "DARKRECT",
+   "hidden": "LD_FLT",
+   "value": 55,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 1,
+   "selector": 29,
+   "name": "MIRAGE",
+   "hidden": "LD_SHP",
+   "value": 61,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 30,
+   "name": "BLOOM",
+   "hidden": "LD_AMP",
+   "value": 54,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 54
+  },
+  {
+   "category": 1,
+   "selector": 32,
+   "name": "VACUUM",
+   "hidden": "LD_FLT",
+   "value": 46,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 1,
+   "selector": 33,
+   "name": "ICE TAPE",
+   "hidden": "LD_SHP",
+   "value": 34,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 34,
+   "name": "SATURN",
+   "hidden": "LD_FLT",
+   "value": 28,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 112
+  },
+  {
+   "category": 1,
+   "selector": 36,
+   "name": "SIGNAL",
+   "hidden": "LD_AMP",
+   "value": 41,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 41
+  },
+  {
+   "category": 1,
+   "selector": 37,
+   "name": "RADIANT",
+   "hidden": "LD_SHP",
+   "value": 46,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 38,
+   "name": "GARDEN",
+   "hidden": "LD_SHP",
+   "value": 38,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 39,
+   "name": "ORBIT",
+   "hidden": "LD_AMP",
+   "value": 58,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 58
+  },
+  {
+   "category": 1,
+   "selector": 41,
+   "name": "SKYBUS",
+   "hidden": "LD_FLT",
+   "value": 41,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 1,
+   "selector": 42,
+   "name": "LATTICE",
+   "hidden": "LD_SHP",
+   "value": 55,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 1,
+   "selector": 43,
+   "name": "CATHEDRA",
+   "hidden": "LD_SHP",
+   "value": 39,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 6,
+   "name": "RIBBON",
+   "hidden": "LD_SHP",
+   "value": 12,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 18,
+   "name": "WOVEN",
+   "hidden": "LD_FLT",
+   "value": 6,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 24
+  },
+  {
+   "category": 2,
+   "selector": 29,
+   "name": "SHRINK",
+   "hidden": "ED_PIT",
+   "value": -19,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 30,
+   "name": "BROKENCH",
+   "hidden": "LD_SHP",
+   "value": 54,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 31,
+   "name": "SAWFLOW",
+   "hidden": "LD_SHP",
+   "value": 61,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 33,
+   "name": "SERRATE",
+   "hidden": "LD_AMP",
+   "value": 55,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 55
+  },
+  {
+   "category": 2,
+   "selector": 34,
+   "name": "DIGIOBOE",
+   "hidden": "LD_SHP",
+   "value": 36,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 35,
+   "name": "PRISMPIN",
+   "hidden": "LD_SHP",
+   "value": 33,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 36,
+   "name": "FRACTURE",
+   "hidden": "LD_FLT",
+   "value": 41,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 2,
+   "selector": 38,
+   "name": "ION",
+   "hidden": "LD_SHP",
+   "value": 33,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 39,
+   "name": "SIREN",
+   "hidden": "LD_SHP",
+   "value": 54,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 41,
+   "name": "BARK",
+   "hidden": "LD_FLT",
+   "value": 16,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 64
+  },
+  {
+   "category": 2,
+   "selector": 42,
+   "name": "POLAR",
+   "hidden": "LD_SHP",
+   "value": 46,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 2,
+   "selector": 43,
+   "name": "MELTTONE",
+   "hidden": "LD_AMP",
+   "value": 72,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 72
+  },
+  {
+   "category": 2,
+   "selector": 45,
+   "name": "AFTER",
+   "hidden": "LD_FLT",
+   "value": 49,
+   "now": "FDEP",
+   "rate": 60,
+   "depth": 127
+  },
+  {
+   "category": 3,
+   "selector": 3,
+   "name": "REEDCAB",
+   "hidden": "LD_AMP",
+   "value": 5,
+   "now": "TREM",
+   "rate": 60,
+   "depth": 5
+  },
+  {
+   "category": 3,
+   "selector": 8,
+   "name": "THUMBKEY",
+   "hidden": "ED_PIT",
+   "value": 4,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 1,
+   "name": "RUST",
+   "hidden": "ED_PIT",
+   "value": 15,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 2,
+   "name": "PIXEL",
+   "hidden": "ED_PIT",
+   "value": 34,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 3,
+   "name": "TAPE",
+   "hidden": "LD_PIT",
+   "value": 3,
+   "now": "VIB",
+   "rate": 44,
+   "depth": 8
+  },
+  {
+   "category": 6,
+   "selector": 6,
+   "name": "DUSTBYTE",
+   "hidden": "ED_PIT",
+   "value": 23,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 9,
+   "name": "CART",
+   "hidden": "LD_PIT",
+   "value": 2,
+   "now": "VIB",
+   "rate": 70,
+   "depth": 7
+  },
+  {
+   "category": 6,
+   "selector": 13,
+   "name": "BOOT",
+   "hidden": "ED_PIT",
+   "value": -44,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 17,
+   "name": "CLIPPER",
+   "hidden": "ED_PIT",
+   "value": 8,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 19,
+   "name": "FADING",
+   "hidden": "LD_PIT",
+   "value": 4,
+   "now": "VIB",
+   "rate": 38,
+   "depth": 11
+  },
+  {
+   "category": 6,
+   "selector": 21,
+   "name": "PACKET",
+   "hidden": "ED_PIT",
+   "value": 48,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 22,
+   "name": "TINDIGIT",
+   "hidden": "ED_PIT",
+   "value": -25,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  },
+  {
+   "category": 6,
+   "selector": 23,
+   "name": "UPLINK",
+   "hidden": "LD_PIT",
+   "value": 3,
+   "now": "VIB",
+   "rate": 62,
+   "depth": 12
+  },
+  {
+   "category": 7,
+   "selector": 6,
+   "name": "SILVER",
+   "hidden": "LD_SHP",
+   "value": 8,
+   "now": "removed",
+   "rate": null,
+   "depth": null
+  }
+ ]
+}
