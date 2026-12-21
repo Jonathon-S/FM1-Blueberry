@@ -11,6 +11,7 @@
  */
 #pragma once
 #include <stdint.h>
+#include "fm1_flash_chip.h"
 #include "fm1_xip.h"
 
 #ifdef FM1_FLASH_HOST_TEST
@@ -224,7 +225,7 @@ RAMINL int fl_finish_write(int rc, uint32_t off, uint32_t n, uint32_t max_us, ui
 
 /* ---- entry points: IRQs OFF, args/buffers in RAM ---- */
 
-static RAMFN uint32_t fl_jedec_ram(void)                 /* expect 0x856014 */
+static RAMFN uint32_t fl_jedec_ram(void)
 {
     fl_saved_t s; uint8_t a, b, c; int rc;
     if (fl_enter(&s)) return 0;
@@ -270,11 +271,13 @@ static RAMFN int fl_erase4k_ram(uint32_t off, uint32_t *took_us)
  * for slice_us (the LED hook keeps the keys right meanwhile), then is suspended, so the caller can give the CPU back to
  * XIP (the input tick, the audio) before the next slice: a 40 ms erase never freezes the unit. Returns 0 when the erase
  * finished, 1 when it is suspended (call again with resume 1), <0 on an error. A chip that ignores 75h simply finishes
- * in the first slice's wait: as fl_erase4k_ram, no worse. */
+ * in the first slice's wait: as fl_erase4k_ram, no worse.
+ * A zero slice waits for completion with XIP off, without using suspend. */
 static RAMFN int fl_erase4k_slice_ram(uint32_t off, int resume, uint32_t slice_us)
 {
     fl_saved_t s; int rc; uint8_t sr; uint32_t took, t0;
     if (!FL_RANGE_OK(off, 0x1000u) || (off & 0xFFFu)) return -1;
+    if (!slice_us && resume) return -1;
     if (fl_enter(&s)) return -2;
     if (resume) {
         fl_cs(0); rc = fl_tx(0x7A); fl_cs(1);
@@ -283,6 +286,11 @@ static RAMFN int fl_erase4k_slice_ram(uint32_t off, int resume, uint32_t slice_u
         if (!rc) rc = fl_rdsr(0x05, &sr);
         if (!rc && !(sr & 2u)) rc = -3;
         if (!rc) { fl_cs(0); rc = fl_tx(0x20); if (!rc) rc = fl_addr(off); fl_cs(1); }
+    }
+    if (!slice_us) {
+        rc = fl_finish_write(rc, off, 4096u, 500000u, &took);
+        fl_exit(&s);
+        return rc;
     }
     t0 = T4_CNT;
     while (!rc) {

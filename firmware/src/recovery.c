@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+#include "../hal/fm1_flash_chip.h"
 /* Application-level recovery, not a second firmware bank. The intact app's
  * startup, RAM flash driver and USB stack are still required. TIMER5, audio,
  * settings, samples, projects, editor and normal UI are never started here. */
@@ -50,7 +51,7 @@ static void recovery_main(void)
     fm1_time_advance(recovery_usb_last);
     fm1_ms = 0;
     /* No persist_boot or OTA cleanup: no flash write just for entering rescue. */
-    flash_ok = FL_FAR(fl_jedec_ram)() == 0x856014u;
+    flash_ok = fl_chip_kind(FL_FAR(fl_jedec_ram)());
     lcd_init();
     lcd_fill(0, 0, 240, 240, C_BLACK);
     draw_text_box(0, 64, 240, &FONT_M, "SLOOP USB RESCUE", C_WHITE, 1);

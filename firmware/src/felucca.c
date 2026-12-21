@@ -75,7 +75,8 @@ static uint8_t rec_tempo, rec_count, rec_quant_off;
 #define FL_SLICED_ERASE_ONLY 1
 #include "fm1_led_hold.h"   /* the LED multiplex while the flash is busy (fl_led_begin/step/end) */
 #include "fm1_flash.h"
-static uint8_t flash_ok;                 /* JEDEC id matched at boot (persist_boot) */
+static uint8_t flash_ok;                 /* FL_CHIP_UNKNOWN or the recognized chip kind */
+#define MINI_STORE_UNSLICED_ERASE (flash_ok == FL_CHIP_UCUN)
 static int st_read(uint32_t off, void *dst, uint32_t n)   /* 256-byte IRQ-off windows: audio keeps up */
 {
     uint8_t *d = dst;
@@ -93,7 +94,7 @@ static int st_read(uint32_t off, void *dst, uint32_t n)   /* 256-byte IRQ-off wi
 }
 static int st_erase(uint32_t off)
 {
-    if (!FL_STORE_OK(off, 0x1000u))
+    if (!flash_ok || !FL_STORE_OK(off, 0x1000u))
         return -8;
     /* ~1 ms slices (fm1_flash.h fl_erase4k_slice_ram, erase suspend/resume); between them XIP runs and the interrupts
      * are on for ~1 ms, so the input tick (keys, LEDs), the audio and the UI keep going: the erase never freezes the
@@ -103,7 +104,9 @@ static int st_erase(uint32_t off)
     for (uint32_t n = 0; n < 400u; n++) {
         uint32_t f = irq_save();
         fl_led_begin();
-        int rc = FL_FAR(fl_erase4k_slice_ram)(off, resume, song.playing ? 300u : 1000u);   /* (shorter if PLAY came meanwhile) */
+        /* UCUN waits for completion. Automatic callers wait for quiet; explicit writes fade the output. */
+        uint32_t slice = MINI_STORE_UNSLICED_ERASE ? 0u : song.playing ? 300u : 1000u;
+        int rc = FL_FAR(fl_erase4k_slice_ram)(off, resume, slice);
         fl_led_end();
         irq_restore(f);
         if (rc < 0) return rc;
@@ -115,7 +118,7 @@ static int st_erase(uint32_t off)
                 for (uint32_t j = 0; j < sizeof b; j++) if (b[j] != 255u) { blank = 0; break; }
             }
             if (blank) return 0;
-            if (resume > 1) return -9;                        /* resumed once already and still not blank */
+            if (!slice || resume > 1) return -9;
             resume = 2;                                       /* (a missed suspend: resume it) */
             continue;
         }
@@ -126,7 +129,7 @@ static int st_erase(uint32_t off)
 }
 static int st_prog(uint32_t off, const void *src, uint32_t n)
 {
-    if (!FL_STORE_OK(off, n))
+    if (!flash_ok || !FL_STORE_OK(off, n))
         return -8;
     /* 64-byte pieces, each with the interrupts off for well under a millisecond (release tails keep playing). */
     for (const uint8_t *s = src; n; ) {

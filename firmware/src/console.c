@@ -4,6 +4,9 @@
  * diagnostics. Runs in the main loop (cdc_task); usb_poll moves the bytes.
  * The baud rate is ignored. Nothing here writes memory or flash; `uboot`
  * does what the SysEx soft key does. */
+#if FELUCCA_FLASH
+#include "fm1_flash_chip.h"
+#endif
 #define CON_LINE 64u
 
 static struct {
@@ -223,7 +226,7 @@ static void con_status(void)
     con_kv("midi_rx_pkts", (int32_t)usb.rx_pkts);
     con_kv("midi_tx_pkts", (int32_t)usb.tx_pkts);
 #if FELUCCA_FLASH
-    con_kv("flash", flash_ok);
+    con_kv("flash", flash_ok != FL_CHIP_UNKNOWN);
 #endif
 }
 

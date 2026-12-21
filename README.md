@@ -4,9 +4,13 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 ## Download and install
 
+**Flash chip compatibility:** Blueberry 0.1.1 supports the original Puya chip and adds support for the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+
 1. Download `FM1-Blueberry.fwsc` from the assets on the [FM1 Blueberry Releases page](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
 3. In M-Flasher, use **FLASH FIRMWARE** (FIRMWARE mode), choose `FM1-Blueberry.fwsc`, and follow the prompts.
+
+Keep that backup if switching from another firmware. Blueberry can reclaim space occupied by save data it cannot use.
 
 ## Features
 

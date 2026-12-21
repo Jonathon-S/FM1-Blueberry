@@ -66,21 +66,31 @@ static int mini_user_body(uint32_t bank,uint32_t copy,const mini_header_t *h)
     }
     return 1;
 }
-/* A committed survivor owns BOTH initially checked sectors, including a torn replacement. */
+/* A committed survivor normally owns both sectors. Return 1 for a readable
+ * copy beside an incompatible record, which must not be overwritten. */
 static int mini_user_open(uint32_t bank,int *current,mini_header_t *header)
 {
     if(!flash_ok)return -2;
     mini_header_t h[2];int valid[2]={mini_user_header(bank,0,&h[0]),mini_user_header(bank,1,&h[1])};
-    if(valid[0]<0||valid[1]<0)return valid[0]==-2||valid[1]==-2?-2:-1;
-    uint32_t first=valid[1]&&(!valid[0]||mini_generation_after(h[1].seq,h[0].seq))?1u:0u;
+    if(valid[0]==-1||valid[1]==-1)return -1;  /* A transport error takes precedence over an incompatible copy. */
+    uint32_t first=valid[1]>0&&(valid[0]<=0||mini_generation_after(h[1].seq,h[0].seq))?1u:0u;
     for(uint32_t i=0;i<2u;i++) {
-        uint32_t copy=first^i;if(!valid[copy])continue;
+        uint32_t copy=first^i;if(valid[copy]<=0)continue;
         int rc=mini_user_body(bank,copy,&h[copy]);if(rc<0)return -1;
-        if(rc){*current=(int)copy;*header=h[copy];return 0;}
+        if(rc){*current=(int)copy;*header=h[copy];return valid[copy^1u]==-2;}
     }
     int rc=mini_user_erased(bank);if(rc)return rc;
     memset(main_scratch.st,0,MINI_USER_BYTES);memset(header,0,sizeof *header);*current=-1;return 0;
 }
+static void mini_user_refresh_labels(uint32_t bank)
+{
+    for(uint32_t i=0;i<MINI_USER_BANK_SLOTS;i++) {
+        mini_user_label_t *l=&mini_user_labels[bank*MINI_USER_BANK_SLOTS+i];
+        str_cpy(l->name,mini_user_bank[i].name,MINI_USER_NAME);
+        l->engine=mini_user_bank[i].engine;
+    }
+}
+
 /* Each bank refreshes on its own: an unreadable bank hides only its slots. Returns the first error. */
 static int mini_user_refresh(void)
 {
@@ -88,11 +98,9 @@ static int mini_user_refresh(void)
     int result=0;
     for(uint32_t bank=0;bank<MINI_USER_BANKS;bank++) {
         int current;mini_header_t header;int rc=mini_user_open(bank,&current,&header);
-        if(rc){if(!result)result=rc;continue;}
-        for(uint32_t i=0;i<MINI_USER_BANK_SLOTS;i++) {
-            mini_user_label_t *l=&mini_user_labels[bank*MINI_USER_BANK_SLOTS+i];
-            str_cpy(l->name,mini_user_bank[i].name,MINI_USER_NAME);l->engine=mini_user_bank[i].engine;
-        }
+        if(rc && !result)result=rc>0?-2:rc;
+        if(rc<0)continue;
+        mini_user_refresh_labels(bank);
     }
     return result;
 }
@@ -102,7 +110,7 @@ static int mini_user_save(uint32_t slot,const char *name,int overwrite)
     /* Names are unique across all banks: the labels hold every committed name. */
     for(uint32_t i=0;i<MINI_USER_SLOTS;i++)if(i!=slot&&str_eq(name,mini_user_labels[i].name))return -4;
     uint32_t bank=slot/MINI_USER_BANK_SLOTS,index=slot%MINI_USER_BANK_SLOTS;
-    int current;mini_header_t header;int rc=mini_user_open(bank,&current,&header);if(rc)return rc;
+    int current;mini_header_t header;int rc=mini_user_open(bank,&current,&header);if(rc)return rc>0?-2:rc;
     if(mini_user_bank[index].name[0]&&!overwrite)return -6;
     for(uint32_t i=0;i<MINI_USER_BANK_SLOTS;i++)if(i!=index&&str_eq(name,mini_user_bank[i].name))return -4;
     mini_user_sound_t sound={0};str_cpy(sound.name,name,sizeof sound.name);
@@ -128,8 +136,11 @@ static int mini_user_save(uint32_t slot,const char *name,int overwrite)
     mini_header_t check;
     if(!rc)rc=st_prog(base,&header,sizeof header)||mini_user_header(bank,copy,&check)!=1||memcmp(&header,&check,sizeof header)||mini_user_body(bank,copy,&check)!=1?-1:0;
     audio_resume();
-    int refreshed=mini_user_refresh();if(!rc)rc=refreshed;
-    if(!rc){TSEL->user=(uint8_t)(slot+1u);ui.force=1;}
+    if(!rc) {
+        mini_user_refresh_labels(bank); /* The verified bank is still in scratch. */
+        TSEL->user=(uint8_t)(slot+1u);
+        ui.force=1;
+    } else (void)mini_user_refresh();
     return rc;
 }
 static int mini_user_session_param(uint32_t k)
@@ -139,7 +150,7 @@ static int mini_user_session_param(uint32_t k)
 static int mini_user_recall(track_t *t,uint32_t slot)
 {
     if(slot>=MINI_USER_SLOTS||!flash_ok)return -4;
-    int current;mini_header_t header;int rc=mini_user_open(slot/MINI_USER_BANK_SLOTS,&current,&header);if(rc)return rc;
+    int current;mini_header_t header;int rc=mini_user_open(slot/MINI_USER_BANK_SLOTS,&current,&header);if(rc<0)return rc;
     mini_user_sound_t s=mini_user_bank[slot%MINI_USER_BANK_SLOTS];if(!s.name[0])return -1;
     uint32_t track=(uint32_t)(t-trk);
     fm1_irq_off();

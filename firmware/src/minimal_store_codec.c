@@ -1,9 +1,12 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Persist active events only: 53 bits per note, 46 per track lock, with lossless timing. */
 static int (*mini_decode_read)(uint32_t off, void *dst, uint32_t n);
+static uint8_t mini_decode_io_failed;
 static int mini_payload_read(uint32_t off, void *dst, uint32_t n)
 {
-    return mini_decode_read ? mini_decode_read(off,dst,n) : st_read(off,dst,n);
+    int rc = mini_decode_read ? mini_decode_read(off,dst,n) : st_read(off,dst,n);
+    if (rc) mini_decode_io_failed = 1;
+    return rc;
 }
 typedef struct { uint32_t acc,bits,index,field,count; } mini_store_encoder_t;
 static uint32_t mini_store_size(uint32_t *count)
@@ -90,6 +93,7 @@ static int mini_store_bits(mini_store_reader_t *s, uint32_t width, uint32_t *val
 
 static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
 {
+    mini_decode_io_failed = 0;
     if(!mini_store_format(version,size))return -1;
     uint32_t meta=MINI_STORE_META_BYTES,count;
     memset(&ms,0,sizeof ms);memset(mini_timing,0,sizeof mini_timing);

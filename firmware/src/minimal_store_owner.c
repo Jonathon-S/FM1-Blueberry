@@ -6,8 +6,9 @@ _Static_assert(MINI_WITNESS_OFF + 28u <= MINI_PAYLOAD, "ownership witness stays 
 static int mini_owner_valid_at(uint32_t off, int current)
 {
     uint32_t token[4], magic;
-    if (st_read(off, &magic, sizeof magic) || magic == 0x504D5346u ||
-        st_read(off + MINI_OWNER_OFF, token, sizeof token)) return 0;
+    if (st_read(off, &magic, sizeof magic)) return -1;
+    if (magic == 0x504D5346u) return 0;
+    if (st_read(off + MINI_OWNER_OFF, token, sizeof token)) return -1;
     (void)current;int owned=mini_store_format(token[1],token[2]);
     return token[0] == MINI_OWNER_MAGIC && owned && token[3] == st_crc32(token, sizeof token - 4u);
 }
@@ -20,7 +21,7 @@ __attribute__((noinline)) static int mini_witness_source(uint32_t i, uint32_t ds
     uint32_t off = mini_witness_sources[i].off, bytes = mini_witness_sources[i].bytes;
     int current = mini_witness_sources[i].current;
     return (off + bytes <= dst || off >= dst + MINI_BANK_BYTES) &&
-           mini_owner_valid_at(off, current) && mini_bank_valid_at(off, bytes, h) &&
+           mini_owner_valid_at(off, current) > 0 && mini_bank_valid_at(off, bytes, h) > 0 &&
            h->version==MINI_STORE_VERSION;
 }
 static void mini_witness_record(uint32_t record[7], uint32_t dst, const mini_header_t *h)
@@ -45,8 +46,11 @@ static int mini_store_available(uint32_t bank)
 {
     uint8_t block[256];
     uint32_t off = mini_bank_offset(bank), magic;
-    if (st_read(off, &magic, sizeof magic) || magic == 0x504D5346u) return 0;
-    if (mini_owner_valid_at(off, 1) || mini_store_has_witness(off)) return 1;
+    /* A failed boot read can hide a newer, or the only, committed bank. */
+    if (mini_store_read_uncertain || st_read(off, &magic, sizeof magic) || magic == 0x504D5346u) return 0;
+    int owner = mini_owner_valid_at(off, 1);
+    if (owner < 0) return 0;
+    if (owner || mini_store_has_witness(off)) return 1;
     for (uint32_t i = 0; i < MINI_BANK_BYTES; i += sizeof block) {
         uint32_t pos = off + i;
         if (st_read(pos, block, sizeof block)) return 0;

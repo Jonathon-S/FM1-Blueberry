@@ -31,8 +31,8 @@ DOCKER_IMAGE = os.environ.get("JIELI_DOCKER_IMAGE", "debian:bookworm-slim")
 CFLAGS = ["-Os", "-ffunction-sections", "-fno-builtin", "-Wall", "-Wno-unused-function", "-DSAMPLE_BLOB=1", "-DADDITIVE_BANK_BLOB=1"]
 LINE = re.compile(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2} )+)\s*\t(.*)$")
 
-PRODUCT = "FM-1_902"
-VERSION = "0.1"
+PRODUCT = "FM-1_25830001"
+VERSION = "0.1.1"
 
 
 def toolchain():

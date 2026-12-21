@@ -38,12 +38,12 @@ static uint32_t MINI_LATE_CODE mini_cleanup_banks(void)
 {
     uint32_t erased = 0;
     for (uint32_t bank = 0; bank < 2u; bank++) {
-        uint32_t off = mini_bank_offset(bank), magic;
+        uint32_t off = mini_bank_offset(bank);
         mini_header_t h;
-        if (st_read(off, &magic, sizeof magic)) continue;
-        int ours = magic != 0x504D5346u && mini_owner_valid_at(off, 1) &&
-                   mini_bank_valid_at(off, MINI_BANK_BYTES, &h) && h.version == MINI_STORE_VERSION;
-        if (!ours) erased += mini_cleanup_erase(off, MINI_BANK_BYTES);
+        int owner = mini_owner_valid_at(off, 1);
+        int record = mini_bank_valid_at(off, MINI_BANK_BYTES, &h);
+        if (owner < 0 || record != 0) continue; /* Protect a valid record even if its owner token is damaged. */
+        erased += mini_cleanup_erase(off, MINI_BANK_BYTES);
     }
     return erased;
 }

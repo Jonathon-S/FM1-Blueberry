@@ -28,7 +28,7 @@ static int project_erased(uint32_t off)
 {
     uint8_t b[256];
     for(uint32_t i=0;i<ST_SECTOR;i+=sizeof b) {
-        if(st_read(off+i,b,sizeof b))return 0;
+        if(st_read(off+i,b,sizeof b))return -1;
         for(uint32_t j=0;j<sizeof b;j++)if(b[j]!=255u)return 0;
         fm1_wdt_feed();
     }
@@ -81,7 +81,9 @@ static int project_open(void)
     }
     project_copy=-1;project_generation=0;
     /* No trusted survivor: ambiguous first-claim bytes remain protected. */
-    if(!project_erased(project_sector(0))||!project_erased(project_sector(1)))return -2;
+    int blank0=project_erased(project_sector(0)),blank1=project_erased(project_sector(1));
+    if(blank0<0||blank1<0)return -1;
+    if(!blank0||!blank1)return -2;
     memset(&project_dir,0,sizeof project_dir);project_dir.next_id=1;return 0;
 }
 static int project_commit(void)
@@ -90,7 +92,7 @@ static int project_commit(void)
     uint32_t copy=project_copy==0?1u:0u,base=project_sector(copy),magic;
     mini_header_t old;
     if(project_copy<0) {
-        if(!project_erased(project_sector(0))||!project_erased(project_sector(1)))return -2;
+        if(project_erased(project_sector(0))!=1||project_erased(project_sector(1))!=1)return -2;
     } else if(project_directory_valid((uint32_t)project_copy,&old)!=1||old.seq!=project_generation)return -1;
     if(st_read(base,&magic,sizeof magic)||magic==0x504D5346u)return -2;
     fm1_wdt_feed();
@@ -129,7 +131,7 @@ static int project_free(uint8_t *blocks)
     }
     for(uint32_t i=0;i<PROJECT_BLOCKS;i++) {
         uint32_t bit=1u<<(i%32u),word=i/32u;
-        if(!(used[word]&bit)&&((project_dir.owned[word]&bit)||project_erased(project_sector(i+2u))))blocks[n++]=(uint8_t)i;
+        if(!(used[word]&bit)&&((project_dir.owned[word]&bit)||project_erased(project_sector(i+2u))==1))blocks[n++]=(uint8_t)i;
     }
     return (int)n;
 }

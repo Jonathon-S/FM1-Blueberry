@@ -18,21 +18,24 @@ typedef struct { uint32_t magic, version, size, seq, crc, reserved[2], hcrc; } m
 enum { MINI_BANK_EMPTY = -1 };
 static int8_t mini_bank = MINI_BANK_EMPTY;
 static uint32_t mini_generation;
+static uint8_t mini_store_read_uncertain;
 #define MINI_OWNER_OFF 64u
 #define MINI_OWNER_MAGIC 0x314F4E4Du
 static uint32_t mini_store_meta(uint32_t version){(void)version;return MINI_STORE_META_BYTES;}
 static int mini_store_format(uint32_t version,uint32_t size)
 {return version==MINI_STORE_VERSION && size>=MINI_STORE_META_BYTES+2u && size<=MINI_STORE_MAX_BYTES;}
 static uint32_t mini_bank_offset(uint32_t bank) { return bank ? MINI_BANK1 : MINI_BANK0; }
+/* Positive for a valid record, zero for invalid data, negative for unreadable data. */
 static int mini_bank_valid_at(uint32_t off, uint32_t bytes, mini_header_t *h)
 {
     uint8_t block[256];
     uint32_t i, crc = 0xFFFFFFFFu;
-    if (st_read(off, h, sizeof *h) || h->magic != MINI_MAGIC || h->size > bytes - MINI_PAYLOAD || !mini_store_format(h->version, h->size) || h->hcrc != st_crc32(h, sizeof *h - 4u)) return 0;
+    if (st_read(off, h, sizeof *h)) return -1;
+    if (h->magic != MINI_MAGIC || h->size > bytes - MINI_PAYLOAD || !mini_store_format(h->version, h->size) || h->hcrc != st_crc32(h, sizeof *h - 4u)) return 0;
     for (i = 0; i < h->size; i += sizeof block) {
         uint32_t n = h->size - i;
         if (n > sizeof block) n = sizeof block;
-        if (st_read(off + MINI_PAYLOAD + i, block, n)) return 0;
+        if (st_read(off + MINI_PAYLOAD + i, block, n)) return -1;
         crc = st_crc_update(crc, block, n);
         fm1_wdt_feed();
     }
@@ -40,7 +43,7 @@ static int mini_bank_valid_at(uint32_t off, uint32_t bytes, mini_header_t *h)
 }
 static int mini_bank_valid(uint32_t bank, mini_header_t *h)
 {
-    return mini_bank_valid_at(mini_bank_offset(bank), MINI_BANK_BYTES, h) && h->version == MINI_STORE_VERSION;
+    return mini_bank_valid_at(mini_bank_offset(bank), MINI_BANK_BYTES, h) > 0;
 }
 #include "minimal_store_owner.c"
 #include "minimal_store_codec.c"
@@ -55,15 +58,18 @@ static int mini_store_load_pair(uint32_t first_off, uint32_t second_off, uint32_
     mini_header_t h[2];
     uint32_t off[2] = {first_off, second_off};
     int valid[2] = {mini_bank_valid_at(off[0], bytes, &h[0]), mini_bank_valid_at(off[1], bytes, &h[1])};
-    uint32_t first = valid[1] && (!valid[0] || mini_generation_after(h[1].seq, h[0].seq)) ? 1u : 0u;
+    mini_store_read_uncertain = valid[0] < 0 || valid[1] < 0;
+    uint32_t first = valid[1] > 0 && (valid[0] <= 0 || mini_generation_after(h[1].seq, h[0].seq)) ? 1u : 0u;
     for (uint32_t i = 0; i < 2u; i++) {
         uint32_t bank = first ^ i;
-        if (valid[bank] && !mini_store_decode(off[bank] + MINI_PAYLOAD, h[bank].size, h[bank].version)) {
+        if (valid[bank] <= 0) continue;
+        if (!mini_store_decode(off[bank] + MINI_PAYLOAD, h[bank].size, h[bank].version)) {
             mini_bank = (int8_t)bank; mini_generation = h[bank].seq;
             mini_project_id = h[bank].reserved[0];
             mini_manual_dirty = h[bank].reserved[1] != 0;
             return 0;
         }
+        if (mini_decode_io_failed) mini_store_read_uncertain = 1;
     }
     return -1;
 }

@@ -123,7 +123,9 @@ static void mini_project_input(uint32_t pressed)
         else if(project_ui.index==3u) {
             mini_project_navigate(mini_manual_dirty?PJ_NEW:PJ_CONFIRM_NEW);
         } else if(project_ui.index==2u) {
-            int rc=mini_user_refresh();if(rc){mini_project_result(rc);break;}
+            /* A protected mixed pair can still expose readable presets. The selected bank is
+             * checked again at save time, so another healthy pair remains available. */
+            int rc=mini_user_refresh();if(rc&&!mini_user_count()){mini_project_result(rc);break;}
             mini_project_navigate(PJ_USER_SLOT);
             for(uint32_t i=0;i<MINI_USER_SLOTS;i++)if(!mini_user_labels[i].name[0]){project_ui.index=(uint8_t)i;break;}
         } else if(project_ui.index==1u)mini_project_navigate(PJ_LOAD);
