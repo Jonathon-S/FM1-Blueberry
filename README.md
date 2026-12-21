@@ -10,23 +10,44 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 ## Screenshots
 
+The buttons are listed left to right across the top row, then the bottom row.
+
+### FX
+
+Tap to open the effects pages and tap again to cycle through them. Hold FX for Punch In FX.
+
 <table>
   <tr>
-    <td><strong>Synth home</strong><br>
-    <img src="assets/screenshots/synth.png" width="160" alt="Synth home firmware screen"><br>
-    See the live waveform and adjust tone, wave, drive and volume.</td>
-    <td><strong>Sequencer</strong><br>
-    <img src="assets/screenshots/sequencer.png" width="160" alt="Sequencer firmware screen"><br>
-    Edit sections, bars and track timing.</td>
+    <td><strong>Track sends</strong><br>
+    <img src="assets/screenshots/fx-sends.png" width="160" alt="Track sends firmware screen"><br>
+    Send the selected track to reverb, delay, chorus and bit crush.</td>
+    <td><strong>Reverb</strong><br>
+    <img src="assets/screenshots/reverb.png" width="160" alt="Reverb firmware screen"><br>
+    Adjust room size, damping, tone and return level.</td>
   </tr>
   <tr>
+    <td><strong>Delay</strong><br>
+    <img src="assets/screenshots/delay.png" width="160" alt="Delay firmware screen"><br>
+    Set delay time, feedback, colour and mix.</td>
+    <td><strong>Chorus</strong><br>
+    <img src="assets/screenshots/chorus.png" width="160" alt="Chorus firmware screen"><br>
+    Set modulation rate, depth and mix.</td>
+  </tr>
+  <tr>
+    <td><strong>Bit crush</strong><br>
+    <img src="assets/screenshots/bit-crush.png" width="160" alt="Bit crush firmware screen"><br>
+    Set bit depth, downsampling rate, low-pass filter and mix.</td>
     <td><strong>Punch In FX</strong><br>
     <img src="assets/screenshots/punch-in-fx.png" width="160" alt="Punch In FX firmware screen"><br>
-    Hold FX and play the keys to apply temporary effects.</td>
-    <td><strong>Oscilloscopes</strong><br>
-    <img src="assets/screenshots/oscilloscopes.png" width="160" alt="Eight distinct live waveforms on the Oscilloscopes screen"><br>
-    See the live waveform for each of the eight tracks playing together.</td>
+    Play the white keys to apply temporary effects.</td>
   </tr>
+</table>
+
+### SEL
+
+Tap for the track mixer, then tap again for the master compressor. Hold SEL for the eight-track oscilloscope.
+
+<table>
   <tr>
     <td><strong>Track mixer</strong><br>
     <img src="assets/screenshots/mixer.png" width="160" alt="Track mixer firmware screen"><br>
@@ -36,61 +57,69 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
     Set threshold, ratio, release and makeup gain.</td>
   </tr>
   <tr>
-    <td><strong>Performance controls</strong><br>
-    <img src="assets/screenshots/home-performance.png" width="160" alt="Performance controls firmware screen"><br>
-    Adjust pitch, pan, drift and analog variation.</td>
-    <td><strong>Arpeggiator</strong><br>
-    <img src="assets/screenshots/arp.png" width="160" alt="Arpeggiator firmware screen"><br>
-    Set the rate, octave range, gate and direction.</td>
+    <td><strong>Oscilloscopes</strong><br>
+    <img src="assets/screenshots/oscilloscopes.png" width="160" alt="Eight distinct live waveforms on the Oscilloscopes screen"><br>
+    See the live waveform for each of the eight tracks playing together.</td>
+    <td></td>
   </tr>
+</table>
+
+### ENV
+
+Tap for the amp envelope, then tap again for the filter envelope.
+
+<table>
+  <tr>
+    <td><strong>Amp envelope</strong><br>
+    <img src="assets/screenshots/amp-envelope.png" width="160" alt="Amp envelope firmware screen"><br>
+    Shape the attack, decay, sustain and release.</td>
+    <td><strong>Filter envelope</strong><br>
+    <img src="assets/screenshots/filter-envelope.png" width="160" alt="Filter envelope firmware screen"><br>
+    Shape the cutoff movement over each note.</td>
+  </tr>
+</table>
+
+### LFO
+
+Tap to reopen the last LFO page, then tap again to switch pages.
+
+<table>
+  <tr>
+    <td><strong>Tremolo and vibrato</strong><br>
+    <img src="assets/screenshots/pitch-lfo.png" width="160" alt="Tremolo and vibrato firmware screen"><br>
+    Set separate rates and depths for volume and pitch.</td>
+    <td><strong>Filter LFO</strong><br>
+    <img src="assets/screenshots/filter-lfo.png" width="160" alt="Filter LFO firmware screen"><br>
+    Modulate the filter and adjust ducking.</td>
+  </tr>
+</table>
+
+### EDIT
+
+Tap for the wavetable editor or the sound controls, depending on the preset. Tap again for Voice where available.
+
+<table>
   <tr>
     <td><strong>Wavetable editor</strong><br>
     <img src="assets/screenshots/wave-edit.png" width="160" alt="Wavetable editor firmware screen"><br>
     Choose two waves and adjust the movement between them.</td>
-    <td><strong>Voice</strong><br>
-    <img src="assets/screenshots/voice.png" width="160" alt="Voice firmware screen"><br>
-    Choose a voice mode and set glide.</td>
-  </tr>
-  <tr>
     <td><strong>Kit sound</strong><br>
     <img src="assets/screenshots/sound.png" width="160" alt="Kit sound firmware screen"><br>
     Adjust the chance of playing a kit hit in reverse.</td>
-    <td><strong>Amp envelope</strong><br>
-    <img src="assets/screenshots/amp-envelope.png" width="160" alt="Amp envelope firmware screen"><br>
-    Shape the attack, decay, sustain and release.</td>
   </tr>
   <tr>
-    <td><strong>Filter envelope</strong><br>
-    <img src="assets/screenshots/filter-envelope.png" width="160" alt="Filter envelope firmware screen"><br>
-    Shape the cutoff movement over each note.</td>
-    <td><strong>Tremolo and vibrato</strong><br>
-    <img src="assets/screenshots/pitch-lfo.png" width="160" alt="Tremolo and vibrato firmware screen"><br>
-    Set separate rates and depths for volume and pitch.</td>
+    <td><strong>Voice</strong><br>
+    <img src="assets/screenshots/voice.png" width="160" alt="Voice firmware screen"><br>
+    Choose a voice mode and set glide.</td>
+    <td></td>
   </tr>
-  <tr>
-    <td><strong>Filter LFO</strong><br>
-    <img src="assets/screenshots/filter-lfo.png" width="160" alt="Filter LFO firmware screen"><br>
-    Modulate the filter and adjust ducking.</td>
-    <td><strong>Track sends</strong><br>
-    <img src="assets/screenshots/fx-sends.png" width="160" alt="Track sends firmware screen"><br>
-    Send the selected track to reverb, delay, chorus and bit crush.</td>
-  </tr>
-  <tr>
-    <td><strong>Reverb</strong><br>
-    <img src="assets/screenshots/reverb.png" width="160" alt="Reverb firmware screen"><br>
-    Adjust room size, damping, tone and return level.</td>
-    <td><strong>Delay</strong><br>
-    <img src="assets/screenshots/delay.png" width="160" alt="Delay firmware screen"><br>
-    Set delay time, feedback, colour and mix.</td>
-  </tr>
-  <tr>
-    <td><strong>Chorus</strong><br>
-    <img src="assets/screenshots/chorus.png" width="160" alt="Chorus firmware screen"><br>
-    Set modulation rate, depth and mix.</td>
-    <td><strong>Bit crush</strong><br>
-    <img src="assets/screenshots/bit-crush.png" width="160" alt="Bit crush firmware screen"><br>
-    Set bit depth, downsampling rate, low-pass filter and mix.</td>
-  </tr>
+</table>
+
+### GLO
+
+Tap to cycle through tempo, track performance and count-in. Hold GLO for Settings, then turn SELECT to browse.
+
+<table>
   <tr>
     <td><strong>Tempo and timing</strong><br>
     <img src="assets/screenshots/global-tempo.png" width="160" alt="Tempo and timing firmware screen"><br>
@@ -107,13 +136,64 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
     <img src="assets/screenshots/settings.png" width="160" alt="Settings firmware screen"><br>
     Adjust control sensitivity, velocity and playing preferences.</td>
   </tr>
+</table>
+
+### HOME
+
+Tap to return to the synth display. Tap again for the performance controls.
+
+<table>
+  <tr>
+    <td><strong>Synth home</strong><br>
+    <img src="assets/screenshots/synth.png" width="160" alt="Synth home firmware screen"><br>
+    See the live waveform and adjust tone, wave, drive and volume.</td>
+    <td><strong>Performance controls</strong><br>
+    <img src="assets/screenshots/home-performance.png" width="160" alt="Performance controls firmware screen"><br>
+    Adjust pitch, pan, drift and analog variation.</td>
+  </tr>
+</table>
+
+### SAVE
+
+<table>
   <tr>
     <td><strong>Projects and presets</strong><br>
     <img src="assets/screenshots/projects.png" width="160" alt="Projects and presets firmware screen"><br>
     Save or load projects and save individual sounds.</td>
-    <td></td>
   </tr>
 </table>
+
+### ARP
+
+Tap to toggle the arpeggiator and open its controls.
+
+<table>
+  <tr>
+    <td><strong>Arpeggiator</strong><br>
+    <img src="assets/screenshots/arp.png" width="160" alt="Arpeggiator firmware screen"><br>
+    Set the rate, octave range, gate and direction.</td>
+  </tr>
+</table>
+
+### SEQ
+
+Tap for the sequencer editor. Hold SEQ to open the section overview.
+
+<table>
+  <tr>
+    <td><strong>Sequencer</strong><br>
+    <img src="assets/screenshots/sequencer.png" width="160" alt="Sequencer firmware screen"><br>
+    Edit sections, bars and track timing.</td>
+  </tr>
+</table>
+
+### PLAY / STOP
+
+Start or stop sequencer playback.
+
+### REC
+
+Start or stop recording. Recording from a stopped state also starts playback. Set the [count-in under GLO](#glo).
 
 ## Credits and licence
 
