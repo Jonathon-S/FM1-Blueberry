@@ -144,7 +144,7 @@ Tap for the wavetable editor or the sound controls, depending on the preset. Tap
     Choose two waves and adjust the movement between them.</td>
     <td><strong>Kit sound</strong><br>
     <img src="assets/screenshots/sound.png" width="160" alt="Kit sound firmware screen"><br>
-    Adjust the chance of playing a kit hit in reverse.</td>
+    Set the chance of reverse playback. Fully right is 100% forward, fully left is 100% reverse, and the centre is about 50/50.</td>
   </tr>
   <tr>
     <td><strong>Voice</strong><br>
@@ -216,7 +216,7 @@ Tap to toggle the arpeggiator and open its controls.
 
 ### SEQ
 
-Tap for the sequencer editor. Hold SEQ to open the section overview.
+Tap for the sequencer editor. In SONG mode, hold SEQ and tap a black key to turn its section on or off.
 
 <table>
   <tr>
@@ -232,118 +232,82 @@ Start or stop sequencer playback.
 
 ### REC
 
-Start or stop recording. Recording from a stopped state also starts playback. Set the [count-in under GLO](#glo).
+Start or stop recording. Set the [count-in under GLO](#glo).
 
 ## Shortcuts
 
 ### Recording, clearing and undo
 
-Clear shortcuts take effect after about **0.9 seconds** of continuous hold. Release early to cancel. A short tap of **REC** alone toggles recording.
-
 | Shortcut | Action |
 | --- | --- |
-| Tap **REC** | Start or stop recording. Starting from stopped also starts playback. |
-| Hold **REC** | Clear the selected track's notes and track-owned locks, including its recorded repeat-rate locks. Other tracks and shared locks are preserved. |
-| Hold one black kit key, then hold **REC** | Clear only that hit's notes, leaving locks intact. Hold exactly one black kit key before pressing REC and keep it held. Use this on a kit track outside the SEQ editor and mixer. |
-| Hold **REC + PLAY** | Clear only the selected track's locks, including its repeat-rate locks. Notes and other tracks' locks are preserved. |
-| Hold **REC + SEQ** | Clear every track's notes and locks throughout the edited section, or the current playback section if the editor is closed. Includes disabled and hidden bars and ignores any bar loop. |
-| Hold **REC + GLO** | Clear all tracks' notes and locks across enabled sections, including hidden and disabled bars, while preserving disabled sections. If a bar loop is set, clear only its inclusive bar range in the current section, including disabled bars inside it. This scope applies even when stopped. |
-| Hold **REC + PLAY + GLO** | Clear all parameter locks across the project, including global locks and locks in disabled sections and bars. Notes are preserved. |
-| Hold **GLO**, tap **OCT−** or **OCT+** | Undo or redo the most recent supported edit. Release playing keys first. Recording, individual event edits, HALF and the all-locks clear are covered. Other clears, COPY and DOUBLE reset the undo history. |
-
-**REC** alone, kit-hit clearing, and **REC + PLAY** affect only enabled bars in the displayed or edited section. If a bar loop is set, they affect only enabled bars inside that loop in the current playback section, even when stopped.
+| Hold **REC** | Clear the selected track’s notes and parameter locks. |
+| On a **KIT** track, hold one black key, then hold **REC** | Clear that hit’s notes only. |
+| Hold **REC + PLAY** | Clear only the selected track’s parameter locks. |
+| Hold **REC + SEQ** | Clear all tracks’ notes and parameter locks in the current section. |
+| Hold **REC + GLO** | Clear notes and parameter locks on all tracks in all enabled sections, or in the current loop. |
+| Hold **REC + PLAY + GLO** | Clear all project parameter locks. Keep all notes. |
+| Hold **GLO** and tap **OCT−** | Undo. |
+| Hold **GLO** and tap **OCT+** | Redo. |
 
 ### Live performance
 
 | Shortcut | Action |
 | --- | --- |
-| Hold **OCT− + OCT+** | Use Control All. Turn a supported knob to change compatible tracks or a global setting temporarily. Tap **ARP** while holding both to toggle it across applicable tracks. Release either octave button to restore the underlying values. |
-| Hold **FX** | Open Punch In FX. Press one or more white keys to apply effects while held. Tap **FX** again to close the overlay. |
-| Hold **EDIT** | Randomise the selected sound after about 0.9 seconds. Settings → Controls → Hold Edit Randomises chooses whether to vary the current sound's parameters or also select a different category and preset. |
-| Hold **SEL** | Open the eight-channel oscilloscope. |
-| Hold **GLO** | Open Settings after about 0.9 seconds. Turn **SELECT** to browse pages. |
-| Tap **ARP** | Toggle the selected track's arpeggiator and open its controls. |
-| Tap **HOME** again | Alternate between the synth and performance displays. |
+| Hold **OCT− + OCT+** for Control All | Turn knobs to affect all tracks. Release to restore. |
+| Hold **FX** | Open Punch In FX. |
+| Hold **EDIT** | Randomise the sound of the current track. |
+| Hold **SEL** | Open the eight-track oscilloscope. |
+| Hold **GLO** | Open Settings. |
 
-### Punch In FX key map
-
-Read each group from top to bottom on the FX screen. The left column maps to white keys 1–8 and the right column to keys 9–16, counted left to right on the keyboard.
-
-| White key | Left screen column | White key | Right screen column |
-| --- | --- | --- | --- |
-| 1 | Tremolo 1/4 | 9 | Downsample |
-| 2 | Tremolo 1/8 | 10 | Octave up |
-| 3 | Tremolo 1/16 | 11 | Octave down |
-| 4 | Tremolo 1/32 | 12 | Freeze |
-| 5 | Low-pass filter | 13 | Reverb |
-| 6 | High-pass filter | 14 | Delay |
-| 7 | Band-pass filter | 15 | Chorus |
-| 8 | Bitcrusher | 16 | Drive |
-
-Enable pressure response under **GLO** (hold) → **Controls** → **Punch FX Pressure**. The octave effects use a fixed shift and cancel each other when held together.
-
-### Mixer and scope controls
+### Mixer keys
 
 | Shortcut | Action |
 | --- | --- |
-| Tap **SEL** | Open the mixer. Tap again to switch to the master compressor. |
-| Mixer **white keys 1–8** | Toggle individual track mutes. Set their scope under Settings → Playback → Mute. |
-| Mixer **black keys** | Select a section in SONG or jump to it in PERFORM. |
-| Mixer **SELECT**, then **K1–K4** | Select a track and its bank of four. The four knobs adjust the volumes in that bank. |
-| Hold **SEL**, then turn **K1** or **K2** | Adjust the oscilloscope's horizontal time scale or vertical trace height. |
+| Mixer **white keys 1–8** | Toggle track mutes. |
+| Mixer **black keys** | Select a section in SONG mode or jump to it in PERFORM mode. |
 
-### Sections, bars and loops
+### Sections and bars
 
 | Shortcut | Action |
 | --- | --- |
-| Hold **SEQ** | Show the section controls. Black keys follow the displayed section order. |
-| Hold **SEQ** + a **black** or **white** key in SONG | Toggle a section with a black key or a bar with a white key. Turning either off preserves its notes. Keep at least one section and one bar enabled. |
-| Hold **SEQ** + a **black** or **white** key in PERFORM | Jump to a section or an existing bar. Press a queued target again to cancel it, or choose another target to replace it. |
-| Hold **PLAY** + one or two enabled **white** bar keys | Tap one white key to loop a bar. Tap a second during the same hold to set the opposite end of the range. Do this outside the mixer. |
-| Clear a bar loop | In SONG, open the **SEL** mixer and tap the black key for the current enabled section. In PERFORM, hold **SEQ** and tap the current section's black key. Stopping playback normally retains the loop. |
+| Hold **SEQ** and press a **black** or **white** key in SONG mode | Toggle a section with a black key or a bar with a white key. Notes stay intact. |
+| Hold **SEQ** and press a **black** or **white** key in PERFORM mode | Jump to a section with a black key or an existing bar with a white key. |
 
-Choose **SONG** or **PERFORM** under **GLO** (hold) → **Playback** → **Play Mode**. SONG follows the section order. PERFORM repeats the current section until you jump. **Section Change** sets jumps to instant (preserving musical position), bar end or section end.
+#### To choose SONG or PERFORM mode
 
-### Sequencer edit commands
+Hold **GLO**, turn **SELECT** to **Playback**, then turn **K1** to set **Play Mode**.
+
+SONG plays sections in order. PERFORM loops the current section. In PERFORM, set Section Change to jump immediately, at the end of a bar or at the end of a section.
+
+### Sequencer edit shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| Tap **SEQ**, turn **K1** | Open the editor and choose Edit, Copy, Section Move or Clear. |
-| **Edit** | Turn **K2** to select a section or tap its black key. Turn **K3** to set its length, or tap white keys to toggle individual bars. |
-| **Edit + OCT− / OCT+** | HALF keeps the first half of the section. DOUBLE repeats the notes and locks to fill the new half, up to 16 bars. |
-| **Copy** | Tap a source and destination of the same key colour. Use black for sections or white for bars in the displayed section. Tap the source again or press **OCT−** to cancel. Copy skips muted tracks. |
-| **Section Move** | Select a section with **K2** and move it in the playback order with **K3**. |
-| **Clear** | Turn **SELECT** or **K2** for track or ALL, **K3** for section or ALL, and **K4** for bar or ALL. Release REC and any playing keys, then tap **OCT+** to confirm or **OCT−** to cancel. |
+| In **Edit**, tap **OCT−** | Halve the section and keep the first half. |
+| In **Edit**, tap **OCT+** | Double the section by repeating its notes and locks, up to 16 bars. |
+| In **Copy**, tap two keys of the same colour | Copy from source to destination. Black keys copy sections. White keys copy bars in the displayed section. Copy skips muted tracks. Tap the source again or press **OCT−** to cancel. |
 
 ### Kit step sequencing
 
-Hold **GLO** and set **Sequencer 2 → Kit Seq** to **Lanes** or **Shared**. The drum grid opens automatically on a kit track. Return to **HOME** to use it without the arranger or mixer taking over the keys.
+Set **Kit Seq** under **Settings → Sequencer 2**, then select a kit track.
 
-| Shortcut | Action |
+- **LANES:** White keys show the steps for the selected hit.
+- **SHARED:** White keys show steps for all hits.
+- In **SHARED**, tap a lit white key on its own to clear all hits on that step.
+
+| Shortcut in LANES mode | Action |
 | --- | --- |
-| Tap a **black** key | Play a kit hit. In Lanes, it also selects the hit shown on the white steps. |
-| Tap a **white** key | In Lanes, toggle the selected hit on that step. In Shared, tapping a lit step without holding a black key clears all hits at that step. |
-| Hold a **black** key, then tap a **white** key | Add that hit to the step in Lanes. Toggle that hit on the step in Shared. |
-| Hold one or more **white** keys, then tap a **black** key | Place that hit on the held steps in either mode. |
-| Tap **OCT− / OCT+** | Browse bars of the current section while using the kit grid. |
-
-### Saving and loading
-
-| Shortcut | Action |
-| --- | --- |
-| Tap **SAVE** | Open the project and preset menu. Tap again to close it. |
-| Turn **SELECT**, tap **OCT+ / OCT−** | Browse menu entries or slots. **OCT+** selects or confirms and **OCT−** goes back. |
-| **Save Preset** | Choose a user slot and name, then confirm. To recall one, use **ALGORITHM** to select **USER** and **PRESETS** to browse. |
-| Name editor **K1 / K2 / K3** | Move the cursor, change the character, or delete at the cursor. |
+| Hold a **black** key, then tap a **white** key | Add that hit to the step. |
+| Hold **white** keys, then tap a **black** key | Add that hit to the held steps. |
+| Tap **OCT− / OCT+** on the kit grid | Browse bars in the current section. |
 
 ### System shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| Hold **GLO** | Open Settings. |
-| While stopped, hold **OCT− + OCT+**, then add **GLO** for about **5 seconds** | Enter firmware download mode. Release a button before the countdown finishes to cancel. |
-| Power on holding **OCT− + OCT+** | Open button and knob calibration. |
-| Power on holding physical **OCT−** alone | Open USB Rescue with audio off. |
+| While stopped, hold **OCT− + OCT+**, then add **GLO** for about **5 seconds** | Enter firmware download mode. |
+| Power on while holding **OCT− + OCT+** | Teach Blueberry the panel controls. Follow the prompts to press each button and turn each knob clockwise. Blueberry saves the assignments and turn directions. |
+| Power on while holding physical **OCT−** alone | Open USB Rescue with audio off. |
 
 ## Credits and licence
 
