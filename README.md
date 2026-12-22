@@ -36,7 +36,7 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 ### Sound
 
 - Morphing between two selectable single-cycle waveforms, with adjustable depth and speed
-- 59 drum kits with 11 sounds each, drawn from 127 shared hits
+- 59 drum kits with 11 sounds each, with 127 HIT choices drawn from 125 stored sounds
 - 54 individual drum and percussion presets
 - Per-track vibrato, tremolo and filter modulation
 
@@ -293,7 +293,7 @@ SONG plays sections in order. PERFORM loops the current section. In PERFORM, set
 
 ### Drum kits
 
-The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits. Open hats, rides and crashes fade through overlapping slices of the original hit. The decay follows the tempo when the tail starts and is capped at 840 ms. Reversed hits play once. A closed or pedal hat still cuts off an open hat on its own track.
+The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits. Open hats keep their tempo-dependent overlap, capped at 840 ms. Acoustic rides and crashes use 240 and 300 ms recordings. The strike plays once, then the player crossfades between later parts of the same hit. At 120 BPM the release after the first crossfade lasts 900 ms on rides and 1,260 ms on crashes. The two Dry cymbal variants have a third less release time. Reversed hits play once. A closed or pedal hat still cuts off an open hat on its own track.
 
 Back up older songs before switching banks. The new bank replaces the seven kits after 808 and 909, moves the individual presets and reassigns some HIT numbers. Older songs may play different sounds.
 

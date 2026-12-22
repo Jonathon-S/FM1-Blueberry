@@ -57,4 +57,6 @@ Cinder, Lagoon, Knuckles, Vector and Lattice denote original synthesized hits ma
 
 The acoustic hits were selected from the Ultimate Synth libraries. Changes across the bank include microphone mixing, trimming, mono conversion, retuning, filtering, saturation, fades, level balancing and conversion to 22.05 kHz 4-bit IMA ADPCM. Round, Deep, Tape, Cut, Air, Snap, Dry and Box denote processed variations. Forward open hats, rides and crashes use overlapping slices of the same recording during playback.
 
+Acoustic rides come from Big Rusty Drums and FreePats. Acoustic crashes come from MuldjordKit and FreePats. These longer excerpts have a level-adjusted tail and a short end fade. RUSTY Dry on the ride and MULDJORD Dry on the crash reuse the respective recording with a shorter playback envelope. The 808 and 909 use their existing stored cymbals. The [per-key source table](assets/kit-sources.csv) includes the shared articulations.
+
 Keep this notice, the source table and the licence links with copies. Sample licences apply to the identified recordings. The firmware code has its own [licence](LICENSE).

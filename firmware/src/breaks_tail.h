@@ -3,11 +3,16 @@
  * ATMO/Glass scratch for the second interpolator. random bits 16..23 hold
  * its step index + 1 (zero outside overlaps), 24..31 the slice number.
  * env packs the fade duration and remaining output frames. No extra voice. */
-static uint32_t brk_tail_frames(uint32_t slot)
+static uint32_t brk_tail_frames(uint32_t hit)
 {
-    const uint32_t hundredths=slot==7u?68u:slot==8u?93u:156u;
+    uint32_t slot=BRK_HITS[hit].slot;
+    const uint32_t hundredths=slot==7u?68u:slot==8u?180u:252u;
     uint32_t frames=hundredths*(FS*60u/100u)/(uint32_t)clamp(control_global(G_BPM),20,300);
-    return frames>FS*84u/100u?FS*84u/100u:frames;
+    if(slot==7u)return frames>FS*84u/100u?FS*84u/100u:frames;
+    /* Bound the cubic release at both tempo extremes. The packed counters
+     * hold at most 65535 frames. Dry articulations share recorded data. */
+    frames=(uint32_t)clamp((int32_t)frames,FS*7/10,FS*14/10);
+    return hit==BRK_DRY_RIDE || hit==BRK_DRY_CRASH?frames*2u/3u:frames;
 }
 
 /* Gain proportional to sin(pi*x/2), approximated by a quadratic in Q14.
@@ -21,6 +26,13 @@ static __attribute__((noinline)) void brk_overlap(a_voice_t *s,brk_play_t *b,int
     uint32_t len=h->samples,width=len/5u;
     if(width>832u)width=832u;   /* up to 38 ms at the original pitch */
     uint32_t join=len*7u/10u,seq=s->random>>24,idx=(s->random>>16)&255u;
+    if(h->slot!=7u) {
+        /* Let the strike and wash develop. Keep the final block clear of
+         * the baked fade even at +36. Electronic hits have longer fades. */
+        join=b->hit<22u?len*9u/10u:len-384u;
+        width=len/4u;
+        if(width>2048u)width=2048u;
+    }
     /* End each slice slightly earlier or later to break up cyclic accents.
      * Leave the recorded attack alone and stay ahead of the baked fade. */
     uint32_t jitter=seq?((seq*157u&255u)*width)>>10:0;
@@ -50,7 +62,7 @@ static __attribute__((noinline)) void brk_overlap(a_voice_t *s,brk_play_t *b,int
     }
     if(end>=width) {
         *b=q;s->random=(seq+1u)<<24;
-        if(!s->env)s->env=brk_tail_frames(h->slot)*65537u;
+        if(!s->env)s->env=brk_tail_frames(b->hit)*65537u;
     } else {
         state->bp=(int32_t)((q.pos<<16)|q.frac);
         state->lp=(int32_t)(((uint32_t)q.cur<<16)|(uint16_t)q.prev);

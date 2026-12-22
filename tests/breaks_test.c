@@ -24,7 +24,21 @@ static void lists(void)
         for(uint32_t i=0;i<BRK_KIT_COUNT;i++)assert(mini_preset_position(MINI_CAT_BREAKS,mini_preset_at(MINI_CAT_BREAKS,i))==i);}
     ms.preset_order=0;
     /* The pool: kits' hits only, every kit key in range, the data where the table says. */
-    uint32_t bytes=0;for(uint32_t h=0;h<BRK_POOL;h++){assert(BRK_HITS[h].off==bytes && BRK_HITS[h].samples>200u && BRK_HITS[h].idx0<=88u);bytes+=(BRK_HITS[h].samples+1u)/2u;}
+    uint32_t bytes=0,checkpoints=0;
+    for(uint32_t h=0;h<BRK_POOL;h++) {
+        const brk_hit_t *hit=&BRK_HITS[h];
+        if(h==BRK_DRY_RIDE || h==BRK_DRY_CRASH) {
+            unsigned original=BRK_KIT_HIT[2][h==BRK_DRY_RIDE?8:9];
+            assert(!memcmp(hit,&BRK_HITS[original],sizeof *hit));
+            continue;
+        }
+        assert(hit->off==bytes && hit->samples>200u && hit->idx0<=88u && hit->chk==checkpoints);
+        if(hit->slot==8)assert(hit->samples>=5292);
+        if(hit->slot==9)assert(hit->samples>=6615);
+        bytes+=(hit->samples+1u)/2u;
+        checkpoints+=(hit->samples+BRK_CHK_SPACING-1u)/BRK_CHK_SPACING;
+    }
+    assert(checkpoints==sizeof BRK_CHK_IDX && checkpoints==sizeof BRK_CHK_PRED/sizeof(int16_t));
     assert(bytes==sizeof BRK_ADPCM);
     for(uint32_t k=0;k<BRK_KIT_COUNT;k++)for(uint32_t j=0;j<BRK_KEYS;j++)assert(BRK_KIT_HIT[k][j]<BRK_POOL && BRK_KIT_GAIN[k][j]);
 }
@@ -276,6 +290,8 @@ static void tails(void)
                 brk_render(t,&v,s,y,CTL,&m);
                 assert(s->age<FS*7u && s->mip<=88u);
                 if(!rev)assert(s->motion<=hit->samples+1u);
+                if(!mode && !overlaps && (s->random&0xff0000u) && hit->slot>=8u)
+                    assert(s->age>=hit->samples); /* First half plays straight through. */
                 overlaps+=!!(s->random&0xff0000u);
                 swaps+=s->motion<old && !rev;
                 post+=s->age>hit->samples*2u && v.peak>0;
@@ -287,8 +303,11 @@ static void tails(void)
         }
     }
     song.g[G_BPM]=120;
-    assert(brk_tail_frames(7)==14994u && brk_tail_frames(9)==34398u);
-    song.g[G_BPM]=20;assert(brk_tail_frames(9)==37044u);
+    assert(brk_tail_frames(7)==14994u && brk_tail_frames(9)==55566u);
+    assert(brk_tail_frames(BRK_DRY_CRASH)==37044u && brk_tail_frames(BRK_DRY_RIDE)==26460u);
+    song.g[G_BPM]=20;assert(brk_tail_frames(7)==37044u && brk_tail_frames(9)==61740u);
+    song.g[G_BPM]=300;assert(brk_tail_frames(8)==30870u);
+    song.g[G_BPM]=120;
 }
 static void clear_hit_prompt(void)
 {

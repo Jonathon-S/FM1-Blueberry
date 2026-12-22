@@ -27,6 +27,9 @@ def test_kit_sources():
         assert row == [str(i), name.removesuffix(" KIT"), *(pool[h] for h in hits)]
     assert kits[2][2:] == ["MULDJORD"] * 8 + ["RUSTY", "MULDJORD", "MULDJORD"]
     assert kits[3][2:] == ["FREEPATS"] * 11
+    assert pool[52] == "MULDJORD Dry" and pool[62] == "RUSTY Dry"
+    assert {row[10] for row in kits} == {"808", "909", "RUSTY", "RUSTY Dry", "FREEPATS"}
+    assert {row[11] for row in kits} == {"808", "909", "MULDJORD", "MULDJORD Dry", "FREEPATS"}
     notice = (ROOT / "SAMPLES-NOTICE.md").read_text().upper()
     for label in pool:
         assert all(word.upper() in notice for word in label.split()), label
