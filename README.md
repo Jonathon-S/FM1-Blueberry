@@ -6,6 +6,10 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 [![Download the latest FM1 Blueberry firmware](assets/download-firmware.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc)
 
+https://github.com/user-attachments/assets/175aff4d-00f2-447b-ae8d-f65b044b22d6
+
+The 63-second demo shows Blueberry 0.1.6 running in the FM-1 emulator. Drum samples provided by DrumGizmo.org. [Sample credits and licences](SAMPLES-NOTICE.md)
+
 **Flash chip compatibility:** Blueberry 0.1.6 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
 
 1. [Download `FM1-Blueberry.fwsc`](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc). See [release notes and previous versions](https://github.com/Jonathon-S/FM1-Blueberry/releases).
