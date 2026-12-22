@@ -89,7 +89,18 @@ static void play(void)
     for(uint32_t k=0;k<BRK_KIT_COUNT;k++) {
         apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,k));render(16);
         for(uint32_t key=0;key<BRK_KEYS;key++) {
-            trk_note_on(TSEL,(uint8_t)(48+key),127);double loud=energy(120);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
+            trk_note_on(TSEL,(uint8_t)(48+key),127);
+            unsigned matched=0;
+            for(unsigned i=0;i<NVOICE;i++){
+                const a_voice_t *a=a_voice_at(song.sel,i);
+                if(a->live && !a->age && (a->pad[0]&BRK_ON)){
+                    assert(a->previous_mip==BRK_KIT_HIT[k][key]);
+                    assert(a->velocity==128+BRK_KIT_TUNE[k][key]);
+                    matched++;
+                }
+            }
+            assert(matched==1);
+            double loud=energy(120);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
             trk_note_on(TSEL,(uint8_t)(48+key),40);double soft=energy(120);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
             if(!(loud>soft*0.99))printf("kit %u key %u loud %.3g soft %.3g\n",k,key,loud,soft);
             assert(loud>0 && soft>0 && loud>soft*0.99);   /* the output (the master limits the loudest at LEVEL 127) */

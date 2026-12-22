@@ -185,18 +185,22 @@ static void brk_note_on(track_t *t,voice_t *v,a_voice_t *s,uint32_t code)
     s->previous_mip=(uint8_t)hit;s->pad[0]=(uint8_t)(BRK_ON|(rev?BRK_REV:0u)|key);s->stage=1;
     if(!one)brk_flash[(t-trk)%NTRK][key]=fm1_ms+1u;
     s->home_colour=MINI_FAR(brk_level)(kit,key,hit,v->vel);
-    s->velocity=(uint16_t)(one?(int32_t)v->note-60+128:128);   /* the single hit's key, semitones from its root (C4) */
+    /* Store pitch at note-on. HIT swaps and single sounds retain their own
+     * root. The default key keeps its tuning throughout the voice. */
+    int32_t pitch=one?(int32_t)v->note-60:
+        hit==BRK_KIT_HIT[kit][key]?BRK_KIT_TUNE[kit][key]:0;
+    s->velocity=(uint16_t)(128+pitch);
 }
 static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t *s,int32_t *out,uint32_t n,const vmod_t *m)
 {
     brk_play_t b={s->motion,s->phase,s->morph,(int16_t)(s->random&0xFFFFu),s->morph,s->mip,s->previous_mip};
     int32_t y[CTL];
     uint32_t step=brk_step(t->p[P_TRANS]+(int32_t)s->velocity-128);
-    uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):brk_stream(&b,step,y,n);
+    uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):MINI_FAR(brk_stream)(&b,step,y,n);
     /* The six acoustic cymbals play their full recorded decay exactly once. */
     uint32_t slot=BRK_HITS[b.hit].slot;
     if(!(s->pad[0]&BRK_REV) && (slot==7u || (b.hit<22u && slot>=8u && slot<=9u)))
-        brk_overlap(s,&b,y,step,n);
+        MINI_FAR(brk_overlap)(s,&b,y,step,n);
     s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(s->random&0xffff0000u)|(uint16_t)b.prev;s->mip=b.idx;
     static tsvf_t lp0;if(!lp0.a1)tsvf_coef(&lp0,BRK_CUT,40);   /* the anti-image low-pass, fully open: computed once */
     /* FLTENV CUT, its envelope (AMT) and the filter LFO move the same low-pass, never above BRK_CUT: per block, as the

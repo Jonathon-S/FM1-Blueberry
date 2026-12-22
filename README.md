@@ -198,6 +198,8 @@ Tap to return to the synth display. Tap again for the performance controls.
 
 ### SAVE
 
+Background saves wait for live playing and effect tails to finish. After editing or playing by hand, leave a few seconds of silence before switching off. Use SAVE to keep a named copy.
+
 <table>
   <tr>
     <td><strong>Projects and presets</strong><br>
@@ -295,7 +297,9 @@ SONG plays sections in order. PERFORM loops the current section. In PERFORM, set
 
 The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits.
 
-Select a key and turn **HIT** to assign any of the 135 sounds. HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
+Each of the 11 keys has a different combination of source and tuning across the 59 kits. The 808, 909, MULDJORD and FREEPATS keep their original tuning. Neighboring kits in fixed order use different ride and crash recordings. Songs that use kit defaults will pick up the new tunings and cymbal choices.
+
+Select a key and turn **HIT** to assign any of the 135 sounds. Choosing a different hit uses its original tuning. Returning to the default restores the kit tuning. HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
 
 The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–780 ms and the crashes run 590–1,080 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms. Forward open hats and the electronic 808 and 909 cymbals retain tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
 

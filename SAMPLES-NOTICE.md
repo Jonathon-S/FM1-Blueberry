@@ -57,6 +57,8 @@ Cinder, Lagoon, Knuckles, Vector and Lattice denote original synthesized hits ma
 
 The acoustic hits were selected from the Ultimate Synth libraries. Changes across the bank include microphone mixing, trimming, mono conversion, retuning, filtering, saturation, fades, level balancing and conversion to 22.05 kHz 4-bit IMA ADPCM. Round, Deep, Tape, Cut, Air, Snap, Dry and Box denote processed variations.
 
+The kit defaults reuse these recordings with pitch changes of up to six semitones. The BRK_KIT_TUNE table in [breaks_data.h](firmware/src/breaks_data.h) gives the offsets in the same order as the kit source table. Some hybrid kits pair a ride and crash from different sources.
+
 ### Recordings in version 0.1.3
 
 - HIT 128 and 129 are Aasimonster and Gogodze Phu snares. HIT 130 and 131 are VCSL and Gogodze Phu closed hats. HIT 132 and 133 are Aasimonster and VCSL pedal hats. HIT 134 is an Aasimonster rim and HIT 135 is a VCSL snare ghost note.

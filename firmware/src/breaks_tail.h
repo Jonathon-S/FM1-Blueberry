@@ -60,7 +60,11 @@ static __attribute__((noinline)) void brk_overlap(a_voice_t *s,brk_play_t *b,int
         y[i]=clamp((y[i]*(a>>8)+next[i]*(c>>8))>>14,-32768,32767);
     }
     if(end>=width) {
-        *b=q;s->random=(seq+1u)<<24;
+        /* The hit stays the same. Copy the new decoder state explicitly so
+         * this RAM routine never branches to the flash memcpy helper. */
+        b->pos=q.pos;b->frac=q.frac;b->idx=q.idx;
+        b->pred=q.pred;b->prev=q.prev;b->cur=q.cur;
+        s->random=(seq+1u)<<24;
         if(!s->env)s->env=brk_tail_frames(b->hit)*65537u;
     } else {
         state->bp=(int32_t)((q.pos<<16)|q.frac);

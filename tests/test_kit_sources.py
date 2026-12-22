@@ -15,6 +15,15 @@ def test_kit_sources():
     names = re.findall(r'X\(\d+,"([^"]+)"\)', data.split("#define BRK_KITS_X")[1].splitlines()[0])
     keys = json.loads(data.split("BRK_KIT_HIT[")[1].split("=")[1].split(";")[0]
                       .replace("{", "[").replace("}", "]"))
+    tuning = [[int(v) for v in row.split(",")] for row in
+              re.findall(r"\{ ([0-9,-]+)\},", data.split("BRK_KIT_TUNE[")[1].split("};")[0])]
+    assert len(tuning) == len(keys) and all(len(row) == 11 for row in tuning)
+    assert all(-6 <= v <= 6 for row in tuning for v in row)
+    assert tuning[:4] == [[0]*11]*4
+    for j in range(11):
+        assert len({(k[j], t[j]) for k, t in zip(keys, tuning)}) == 59
+    for j in (8, 9):
+        assert all(k[j] != keys[i-1][j] for i, k in enumerate(keys))
     pool = ["808"] * 11 + ["909"] * 11
     for index, source, role, shape in re.findall(r"/\* (\d+) (\w+) key (\d+)( \w+)? \*/", data):
         assert int(index) == len(pool) + 1

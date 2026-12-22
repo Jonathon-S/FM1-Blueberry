@@ -41,9 +41,13 @@ static int mini_save_now(void)
 }
 static void autosave_tick(void)
 {
-    /* UCUN erase and page-program timing is unverified on-device. Keep both off the live audio path.
-     * Puya retains its fast program-only saves after STOP and its background sliced erase. */
-    if (MINI_STORE_UNSLICED_ERASE && !song.playing && !transport_req && mini_save_audio_live()) return;
+    /* Power-on shuffle queues a save even without edits. Flash work blocks
+     * foreground LCD/scope updates, including Puya's program-only writes.
+     * Wait through live keys and FX gaps. Keep Puya's explicit STOP path. */
+    if (!song.playing && !transport_req &&
+        (MINI_STORE_UNSLICED_ERASE || (MINI_STORE_PREERASE &&
+         !mini_save_stop_pending && (mini_dirty || mini_spare_blank != 1))) &&
+        mini_save_audio_live()) return;
     if (MINI_STORE_PREERASE && mini_dirty && flash_ok && !song.playing && !transport_req) {
         if (mini_spare_blank < 0) (void)mini_store_prepare(0);
         /* Prepare one sector at a time once the chip's erase path is safe for audio. */

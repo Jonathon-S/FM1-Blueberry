@@ -7,6 +7,7 @@
 #include "minimal_test.c"
 #undef main
 static uint8_t nor[1u<<20],before[1u<<20];
+static unsigned flash_reads;
 static int read_failure;
 static uint32_t fail_off, fail_size, fail_skip, fail_hits;
 static uint8_t flash_ok=1;
@@ -17,6 +18,7 @@ static void audio_hold(void) { assert(!audio_held);audio_held=1; }
 static void audio_resume(void) { assert(audio_held);audio_held=0; }
 static int st_read(uint32_t off,void *dst,uint32_t n)
 {
+    flash_reads++;
     assert(off<=sizeof nor&&n<=sizeof nor-off);
     if(read_failure)return -1;
     if(fail_size && off==fail_off && n==fail_size) {
@@ -248,8 +250,53 @@ static void ucun_defers_background_writes_until_quiet(void)
     assert(!mini_dirty && !audio_held && memcmp(before,nor,sizeof nor));
 }
 
+/* A shuffle boot queues a save. The second-last black key in KIT SEQ
+ * should finish its crash without the one-off flash stall at ~1 second. */
+static void first_crash(unsigned kit, int chip)
+{
+    fm1_ms=audio_last_signal_ms=mini_save_ms=mini_save_revision=0;
+    fresh();
+    mini_power_on();
+    unsliced=check_write_pause=chip;
+    mini_save_stop_pending=0;
+    mini_spare_blank=-1;
+    song.sel=0;go_home();
+    ms.beta_brk_seq=1;ms.velocity_sensitivity=0;
+    apply_preset_selected(TSEL,MINI_REF(ENGI_PERC,A_PRESET_COUNT_9+kit));render(16);
+    assert(mini_dirty && brk_track_kit(TSEL)==kit+1u);
+    unsigned k=0,c=0;
+    for(;k<27;k++)if(mini_white(k)<0 && c++==9u)break;
+    assert(k<27);
+    unsigned start=fm1_ms,initial=flash_reads;
+    for(unsigned b=0;b<5200;b++){
+        fm1_ms=start+b*CTL*1000/FS;
+        if(b==96 || b==3200)key(k,1);
+        if(b==160 || b==3264)key(k,0);
+        mix_block(audio,CTL);
+        if(b%21u==0){ui_input();ui_draw();autosave_tick();}
+        if(b==126 || b==3234)assert(!audio_quiet() && brk_hand_key(0,kit)==9u);
+        if(b==1500 && kit==55u)assert(!audio_quiet());
+    }
+    assert(flash_reads==initial && !mini_generation && mini_dirty);
+    /* A gap before a possible echo is still live, including spare preparation. */
+    render(5000);assert(audio_quiet());
+    audio_last_signal_ms=fm1_ms;fm1_ms+=1999;autosave_tick();assert(flash_reads==initial);
+    fm1_ms++;autosave_tick();fm1_ms+=1001;autosave_tick();
+    assert(mini_generation==1 && !mini_dirty && !audio_held);
+    if(!chip){
+        mini_spare_blank=-1;audio_last_signal_ms=fm1_ms;initial=flash_reads;
+        fm1_ms+=500;autosave_tick();assert(initial==flash_reads);
+        mini_changed();mini_save_stop_pending=1;autosave_tick();
+        assert(mini_generation==2 && !mini_dirty);
+    }
+}
+
 int main(void)
 {
+    for(int chip=0;chip<=1;chip++){
+        first_crash(55,chip);   /* BIRCH */
+        first_crash(2,chip);    /* MULDJORD */
+    }
     keeps_own_data();
     erases_foreign_data();
     erases_old_format();

@@ -28,7 +28,10 @@ SECTIONS
     .ram_text : AT(_etext) { _rt_start = .; KEEP(*(.ram_text*)) . = ALIGN(4); } > RAMTEXT
     _rt_load = LOADADDR(.ram_text);
     /* Before .text so the named hot functions land here, not in flash; load addresses keep the flash order. */
-    .c1_text : AT(_etext + SIZEOF(.ram_text)) { _c1_start = .; KEEP(*(.c1_text*)) *(.text.lal_drive_run) *(.text.mini_master_process) *(.text.dd_run_held) *(.text.mix_part_legacy) *(.text.fx_buses) *(.text.fx_reverb) *(.text.fx_chorus) *(.text.env_coef) *(.text.mini_scope_silence) *(.text.fx_begin_rev) *(.text.trk_note_on_ready) *(.text.mono_play) *(.text.voice_oldest_of) *(.text.brk_level) *(.text.voice_start_admitted) *(.text.additive_note_on) *(.text.voice_shared_fits) *(.text.voice_shared_used) *(.text.voice_shared_active) *(.text.voice_steal_find_for) *(.text.voice_steal_retire) *(.text.analog_voice_refresh) . = ALIGN(4); . = MAX(., _c1_start + 16000); /* keeps RAMTEXT/lowram where hot_layout.ld was tuned (drum AHR removal shrank it) */ _c1_end = .; } > RAMTEXT
+    .c1_text : AT(_etext + SIZEOF(.ram_text)) { _c1_start = .; KEEP(*(.c1_text*)) *(.text.lal_drive_run) *(.text.mini_master_process) *(.text.dd_run_held) *(.text.mix_part_legacy) *(.text.fx_buses) *(.text.fx_reverb) *(.text.fx_chorus) *(.text.env_coef) *(.text.mini_scope_silence) *(.text.fx_begin_rev) *(.text.trk_note_on_ready) *(.text.mono_play) *(.text.voice_oldest_of) *(.text.brk_level) *(.text.voice_start_admitted) *(.text.additive_note_on) *(.text.voice_shared_fits) *(.text.voice_shared_used) *(.text.voice_shared_active) *(.text.voice_steal_find_for) *(.text.voice_steal_retire) *(.text.analog_voice_refresh)
+        /* Keep both ADPCM readers out of the shared flash cache during pitched kit playback. */
+        *(.text.brk_stream) *(.text.brk_overlap)
+        . = ALIGN(4); . = MAX(., _c1_start + 16000); /* keeps RAMTEXT/lowram where hot_layout.ld was tuned (drum AHR removal shrank it) */ _c1_end = .; } > RAMTEXT
     _c1_load = LOADADDR(.c1_text);
     .text : { KEEP(*(.text.crt0))
 INCLUDE firmware/hot_layout.ld
