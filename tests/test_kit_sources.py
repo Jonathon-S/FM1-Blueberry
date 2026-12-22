@@ -20,58 +20,64 @@ def test_kit_sources():
     assert len(tuning) == len(keys) and all(len(row) == 11 for row in tuning)
     assert all(-6 <= v <= 6 for row in tuning for v in row)
     assert tuning[:4] == [[0]*11]*4
+    # SLATE deliberately shares the unpitched Muldjord crash.
+    assert keys[2][9] == keys[3][9] == 31
+    assert keys[0][8] == 135
     for j in range(11):
-        assert len({(k[j], t[j]) for k, t in zip(keys, tuning)}) == 59
+        assert len({(k[j], t[j]) for k, t in zip(keys, tuning)}) == (58 if j == 9 else 59)
     for j in (8, 9):
-        assert all(k[j] != keys[i-1][j] for i, k in enumerate(keys))
+        assert all(k[j] != keys[i-1][j] for i, k in enumerate(keys) if (i,j)!=(3,9))
     pool = ["808"] * 11 + ["909"] * 11
     for index, source, role, shape in re.findall(r"/\* (\d+) (\w+) key (\d+)( \w+)? \*/", data):
         assert int(index) == len(pool) + 1
         assert not (source == "MULDJORD" and role == "9")
         pool.append(source + shape)
     assert len(kits) == len(names) == len(keys) == 59
-    assert len(pool) == 135 and {h for row in keys for h in row} == set(range(135))
+    assert len(pool) == 136 and {h for row in keys for h in row} == set(range(136))
     for i, (row, name, hits) in enumerate(zip(kits, names, keys), 1):
         assert len(hits) == 11
         assert row == [str(i), name, *(pool[h] for h in hits)]
     assert kits[2][2:] == ["MULDJORD"] * 8 + ["RUSTY", "MULDJORD", "MULDJORD"]
-    assert kits[3][2:] == ["FREEPATS"] * 11
-    assert pool[127:] == ["MONSTER","PHU","VCSL","PHU","MONSTER","VCSL","MONSTER","VCSL"]
+    assert kits[3][1:] == "SLATE MONSTER MONSTER VCSL VCSL MONSTER MONSTER PHU PHU FREEPATS MULDJORD MONSTER".split()
+    assert pool[42] == "UNRULY" and pool[135] == "808"
+    assert pool[127:135] == ["MONSTER","PHU","VCSL","PHU","MONSTER","VCSL","MONSTER","VCSL"]
     entries = re.findall(r"^    \{([\d,]+)\},", data, re.M)
     audio = bytes(map(int, re.findall(r"\d+", data.split("BRK_ADPCM[")[1].split("{")[1])))
     # HIT numbers are one based. A loop cannot substitute for the recorded length.
-    lengths_ms = {6: 110, 7: 40, 8: 240, 9: 900, 10: 1600,
-                  17: 150, 18: 310, 19: 550, 20: 1150, 21: 1000,
-                  31: 780, 32: 1080, 42: 520, 43: 690, 53: 590, 63: 415,
-                  128: 300, 129: 260, 130: 190, 131: 175, 132: 95, 133: 135}
+    selected = {8:5292, 9:19845, 10:18103, 19:12128, 20:14068, 21:9393, 30:18897,
+                31:22116, 32:27144, 41:14200, 42:16363, 43:19582, 52:15391, 53:13144, 63:17023}
+    lengths_ms = {6:110, 7:40, 17:150, 18:310,
+                  128:300, 129:260, 130:190, 131:175, 132:95, 133:135}
     import hashlib
     provenance = json.loads((ROOT / 'assets/fischer808/provenance.json').read_text())
     size = int(entries[11].split(',')[0])
     assert size == provenance['adpcm_bytes']
     assert hashlib.sha256(audio[:size]).hexdigest() == provenance['adpcm_sha256']
     fine = list(map(int, data.split("BRK_HIT_TUNE[")[1].split("{")[1].split("}")[0].split(",")))
-    assert len(fine) == 135 and sum(bool(delta) for delta in fine) == 8
+    assert len(fine) == 136 and sum(bool(delta) for delta in fine) == 7
     samples = set()
     hits = []
     for i, entry in enumerate(entries):
         off, n, _, _, slot, _ = map(int, entry.split(","))
         if i+1 in lengths_ms:
             assert abs(n*1000 - lengths_ms[i+1]*22050) <= 500
+        if i+1 in selected:
+            assert n == selected[i+1]
         if fine[i]:
-            assert slot == 7 and pool[i] in ("MULDJORD", "FREEPATS")
-            assert entry == entries[29 if pool[i]=="MULDJORD" else 40]
-        if slot == 7 and i >= 22:
-            assert n == (20948 if pool[i]=="MULDJORD" else 28886)
+            assert slot == 7
+            assert entry == entries[{"MULDJORD":29, "PHU":40, "RUSTY":51}[pool[i]]]
+        if i == 135:
+            assert entry == entries[8]
         sample = audio[off:off+(n+1)//2]
         assert len(sample) == (n+1)//2
         samples.add(sample)
-        hits.append((sample,fine[i]))
+        hits.append((sample,fine[i],i==135))
         assert all(row[slot] == i for row in keys if i in row)
-    assert len(samples) == 127
+    assert len(samples) == 128
     assert len(set(hits)) == len(entries) == len(pool)
     assert len({(hits[k[7]][0], fine[k[7]] + 16*t[7]) for k,t in zip(keys,tuning)}) == 59
     assert {row[10] for row in kits} == {"808", "909", "RUSTY", "CLUB", "FREEPATS"}
-    assert {row[11] for row in kits} == {"808", "909", "MULDJORD", "RUSTY", "FREEPATS"}
+    assert {row[11] for row in kits} == {"808", "909", "MULDJORD", "RUSTY", "UNRULY"}
     notice = (ROOT / "SAMPLES-NOTICE.md").read_text().upper()
     for label in pool:
         assert all(word.upper() in notice for word in label.split()), label

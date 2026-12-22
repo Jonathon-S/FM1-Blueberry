@@ -275,7 +275,8 @@ static void first_crash(unsigned kit, int chip)
         mix_block(audio,CTL);
         if(b%21u==0){ui_input();ui_draw();autosave_tick();}
         if(b==126 || b==3234)assert(!audio_quiet() && brk_hand_key(0,kit)==9u);
-        if(b==1500 && kit==55u)assert(!audio_quiet());
+        /* BIRCH has an 821 ms source. RUST plays the longer 1231 ms crash down six semitones. */
+        if((b==800 && kit==55u) || (b==1500 && kit==32u))assert(!audio_quiet());
     }
     assert(flash_reads==initial && !mini_generation && mini_dirty);
     /* A gap before a possible echo is still live, including spare preparation. */
@@ -295,6 +296,7 @@ int main(void)
 {
     for(int chip=0;chip<=1;chip++){
         first_crash(55,chip);   /* BIRCH */
+        first_crash(32,chip);   /* RUST, still playing after the one-second save deadline */
         first_crash(2,chip);    /* MULDJORD */
     }
     keeps_own_data();

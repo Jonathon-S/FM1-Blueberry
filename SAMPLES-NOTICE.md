@@ -59,12 +59,12 @@ The acoustic hits were selected from the Ultimate Synth libraries. Changes acros
 
 The kit defaults reuse these recordings with pitch changes of up to six semitones. The BRK_KIT_TUNE table in [breaks_data.h](firmware/src/breaks_data.h) gives the offsets in the same order as the kit source table. Some hybrid kits pair a ride and crash from different sources.
 
-### Recordings in version 0.1.5
+### Recordings in version 0.1.6
 
 - HIT 128 and 129 are Aasimonster and Gogodze Phu snares. HIT 130 and 131 are VCSL and Gogodze Phu closed hats. HIT 132 and 133 are Aasimonster and VCSL pedal hats. HIT 134 is an Aasimonster rim and HIT 135 is a VCSL snare ghost note.
-- The acoustic rides use Big Rusty Drums, FreePats and Virtuosity Drums. The crashes use MuldjordKit, FreePats and Big Rusty Drums. The acoustic cymbals use longer excerpts with a final fade and no loop.
-- The additional acoustic hits were high-pass filtered, converted to mono, cropped, faded, levelled and encoded as above. Some existing hits have quiet ends shortened and faded.
-- The 808 and 909 use the same credited sources. The hat and cymbal edits retain more of the original decays with a final fade. The Fischer CY0050 crash uses 1.60 seconds including a 240 ms fade. The synthesized 909 crash has a longer render. The 808 kit plays Fischer’s CY0000 recording in reverse by default. All sampled drums now play once without overlapping slices or loops.
-- The ten open hat choices outside the 808 and 909 use two complete recordings from the Muldjord and FreePats sources credited above. We converted the recordings to mono, high-pass filtered, resampled, levelled and ADPCM encoded them. Eight pitch variations reuse the same audio. HIT 30, 62, 81, 99 and 124 use Muldjord. HIT 41, 52, 72, 90 and 123 use FreePats.
+- The SLATE kit replaces the earlier FreePats kit. HIT 34, 35, 38, 39 and 44 use Aasimonster. HIT 36 and 37 use VCSL. HIT 40 and 41 use Gogodze Phu Vol II. HIT 42 retains the FreePats ride. SLATE shares the MuldjordKit crash (HIT 32) with MULDJORD. HIT 43 now uses the Unruly Drums crash.
+- The acoustic rides use Big Rusty Drums, FreePats and Virtuosity Drums. Crashes use MuldjordKit, Unruly Drums and Big Rusty Drums. The acoustic open hats use MuldjordKit (HIT 30, 62, 81 and 99), Gogodze Phu (41, 72 and 123) and Big Rusty Drums (52, 90 and 124).
+- The new acoustic recordings were high-pass filtered, converted to mono, resampled, trimmed, faded, levelled and ADPCM encoded. Each cymbal has an individual fade. All drum recordings play once without loops or overlapping slices.
+- The 808 and 909 use the credited sources above with revised lengths and fades. Fischer’s CY0000 plays forwards as HIT 9 and backwards as HIT 136. The 808 kit defaults to 136. The CY0050 crash lasts 821 ms including a 766 ms fade. The synthesized 909 crash lasts 426 ms.
 
 Keep this notice, the source table and the licence links with copies. Sample licences apply to the identified recordings. The firmware code has its own [licence](LICENSE).

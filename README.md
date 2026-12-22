@@ -6,7 +6,7 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 [![Download the latest FM1 Blueberry firmware](assets/download-firmware.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc)
 
-**Flash chip compatibility:** Blueberry 0.1.5 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+**Flash chip compatibility:** Blueberry 0.1.6 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
 
 1. [Download `FM1-Blueberry.fwsc`](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc). See [release notes and previous versions](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
@@ -38,7 +38,7 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 ### Sound
 
 - Morphing between two selectable single-cycle waveforms, with adjustable depth and speed
-- 59 drum kits with 11 sounds each, with 135 HIT choices from 127 stored sounds
+- 59 drum kits with 11 sounds each, with 136 HIT choices from 128 stored sounds
 - 54 individual drum and percussion presets
 - Per-track vibrato, tremolo and filter modulation
 
@@ -300,7 +300,7 @@ SONG plays sections in order. PERFORM loops the current section. In PERFORM, set
 
 The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits.
 
-Each of the 11 keys has a different combination of source and tuning across the 59 kits. The 808, 909, MULDJORD and FREEPATS keep their original tuning. Neighboring kits in fixed order use different ride and crash recordings. Songs that use kit defaults will pick up the new tunings and cymbal choices.
+SLATE takes the fourth kit slot. Its kicks, ghost note, closed hat and tom come from Aasimonster. The snare and rim come from VCSL, and the pedal and open hats come from Gogodze Phu. It pairs the FreePats ride with the same crash as MULDJORD. Turn HIT on the crash key to try the darker Unruly crash (HIT 43).
 
 Play a drum key and turn **HIT** (HOME K2). Each click steps through one matching sound, wrapping in both directions. Both kick keys browse all kicks. Snares and ghost notes share a list, as do closed and pedal hats. Rims, claps, open hats, rides, crashes and toms each have their own list. The number shown is the bank’s HIT number, so it can skip numbers.
 
@@ -308,13 +308,14 @@ The key remembers your selection when you switch to another key. Select its orig
 
 HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
 
-The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–780 ms and the crashes run 590–1,080 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms.
+The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 742–1,003 ms and the crashes run 596–1,231 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms.
 
-Each drum hit plays once. No drum tail loops or uses a crossfade. The acoustic open hats use two complete recordings, Muldjord (950 ms) and FreePats (1,310 ms), with different tunings. A closed or pedal hat still chokes an open hat on the same track.
+Each drum hit plays once. No drum tail loops or uses a crossfade. The acoustic open hats use Muldjord (857 ms), Gogodze Phu (644 ms) and Big Rusty (698 ms) with different tunings. A closed or pedal hat still chokes an open hat on the same track.
 
-On the 808, the third black key from the right plays a 900 ms reverse cymbal swell in Kit Seq. The next key plays the 1.60-second crash forward. REV flips the swell back to forward playback. Other kits and standalone sounds keep their normal direction.
+In the 808 kit, the third black key from the right in Kit Seq plays a 900 ms reverse swell (HIT 136). Play that key and turn **HIT** one click clockwise for the forward 808 ride (HIT 9). One click back restores the swell. Both directions share one recording. REV flips the direction of the selected sound. The next black key plays the 821 ms crash forward.
 
-Back up songs before updating. Version 0.1.5 preserves the kit order, 54 individual presets and HIT numbers from 0.1.4. Existing assignments and locks still load, including those outside the new browse lists. Patterns using the replaced hats or 808 swell will sound different.
+Back up songs before updating. Version 0.1.6 preserves the positions of all 59 kits, 54 individual presets and the existing HIT numbers. Songs using the former FreePats kit or its individual sounds now recall the replacement sounds. Saved HIT 9 locks always play the forward ride at zero REV. The default 808 ride key still plays backwards.
+
 
 ### Kit step sequencing
 

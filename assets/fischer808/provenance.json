@@ -12,7 +12,7 @@
     "cy8/CY0050.WAV": "f356c7741b0c8afa158d94d2492473a45d05597e11629fe8e5d463ec2df30fdb",
     "lt8/LT50.WAV": "d3720682985a9621c4a67749dfd5336fa4f25564ef7ea2e633ac8ff5fdd64eda"
   },
-  "adpcm_sha256": "c168e05edba32cfefe5de3ed549bb59aeba804d341b4650e04fb6d24dd3099cc",
-  "adpcm_bytes": 50057,
-  "app_sha256": "8de067566a2056d82524dfda717aaf02dc1cd9e522ff7f17149a9fc3ecbf82cf"
+  "adpcm_sha256": "0d8c99ab8c568c0c3eb296638aa2c3482c7f446915719b2c9455de0fe7b3051a",
+  "adpcm_bytes": 41469,
+  "app_sha256": "8463b20aaa7cefe1416a147fbb404b1d0e23d0cce219d0493305649a14a5157b"
 }

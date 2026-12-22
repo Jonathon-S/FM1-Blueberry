@@ -9,7 +9,7 @@
  * Single hits (a_brk_single): selected hits also have their own presets (KICK / SNARE / HAT / CLAP / PERC categories,
  * BRK_SINGLE_ROLE), played chromatically from note 60 at its own pitch; POLY rings over, MONO chokes the last one.
  * REV (P_E2, read at note on, lockable): the hit plays backwards. ADPCM only decodes forwards, so each block decodes
- * the few samples it needs from the nearest decoder checkpoint below them (BRK_CHK_*, every 512 samples, 128 for the 808 swell).
+ * the few samples it needs from the nearest decoder checkpoint below them (BRK_CHK_*, every 512 samples, 128 for rides and crashes).
  * HOME K2 HIT swaps the hit of the key last played by hand for another hit in its family (ms.brk_hit, saved with the song).
  * Hits: 4-bit IMA ADPCM at 22.05 kHz read straight from flash (breaks_data.h, see SAMPLES-NOTICE.md), linear
  * interpolation, then a 2-pole low-pass: 10 kHz against the interpolation images, lower as FLTENV CUT / AMT / the filter LFO
@@ -39,6 +39,7 @@ static uint32_t brk_group(uint32_t key){return key<2u?1u:key>=5u && key<=7u?3u:0
 /* A hit's level in a kit (Q14): the key's own, else the first kit and key that hold it (a swap, a single hit keep its balance). */
 static uint32_t brk_key_gain(uint32_t kit,uint32_t key,uint32_t hit)
 {
+    if(kit==0u && key==8u && hit==8u)return BRK_KIT_GAIN[0][8];
     if(kit<BRK_KIT_COUNT && key<BRK_KEYS && BRK_KIT_HIT[kit][key]==hit)return BRK_KIT_GAIN[kit][key];
     for(uint32_t k=0;k<BRK_KIT_COUNT;k++)for(uint32_t j=0;j<BRK_KEYS;j++)if(BRK_KIT_HIT[k][j]==hit)return BRK_KIT_GAIN[k][j];
     return 16384u;
@@ -100,8 +101,8 @@ static uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n
     if(hi>=h->samples)hi=h->samples-1u;
     if(hi-lo>=BRK_REV_WINDOW)lo=hi-BRK_REV_WINDOW+1u;
     int16_t w[BRK_REV_WINDOW];brk_play_t d;
-    /* Bound the repeated ADPCM work for the default reversed 808 cymbal. */
-    unsigned shift=b->hit==8u?7u:9u;
+    /* Bound the repeated ADPCM work for long rides and crashes. */
+    unsigned shift=(h->slot==8u || h->slot==9u)?7u:9u;
     uint32_t cp=lo>>shift,k=cp<<shift;
     d.pred=BRK_CHK_PRED[h->chk+cp];d.idx=BRK_CHK_IDX[h->chk+cp];
     for(;k<=hi;k++){int32_t v=brk_adpcm(&d,(codes[k>>1]>>((k&1u)*4u))&15u);if(k>=lo)w[k-lo]=(int16_t)v;}
@@ -204,9 +205,8 @@ static void brk_note_on(track_t *t,voice_t *v,a_voice_t *s,uint32_t code)
     brk_play_t b;brk_start(&b,hit);
     static uint32_t rng=0x9E3779B9u;rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;   /* REV: each hit reversed with the knob's share */
     uint32_t share=(uint32_t)clamp(t->p[P_E2],0,127),rev=share && (rng>>8)%127u<share && BRK_HITS[hit].samples>2u;
-    /* Reverse only the short cymbal in its own 808 slot. REV toggles
-     * the default direction. Shared sources, swaps and singles stay forward. */
-    if(kit==0u && key==8u && hit==BRK_KIT_HIT[0][8])rev^=1u;
+    /* HIT 136 shares the forward 808 ride's samples and reverses its default direction. */
+    if(hit==BRK_808_SWELL)rev^=1u;
     if(rev)b.pos=(uint32_t)(BRK_HITS[hit].samples-1u)<<16;
     s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=0;s->mip=b.idx;
     s->previous_mip=(uint8_t)hit;s->pad[0]=(uint8_t)(BRK_ON|(rev?BRK_REV:0u)|key);s->stage=1;
