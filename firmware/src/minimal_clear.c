@@ -381,7 +381,7 @@ static void mini_rec_draw(void)
         mini_header_home();
         char section_prompt[] = "HOLD TO CLEAR SECTION A";
         section_prompt[sizeof section_prompt - 2u] += mini_rec_section;
-        mini_text_wrap(8,60,224,&FONT_M,mini_rec_locks >= 3u ? "HOLD TO CLEAR ALL LOCKS" : mini_rec_locks ? "HOLD TO CLEAR TRACK LOCKS" : mini_rec_hit_key ? "HOLD TO CLEAR THIS HIT" : mini_rec_section < MINI_SECTIONS ? section_prompt :
+        mini_text_wrap(8,60,224,&FONT_M,mini_rec_locks >= 3u ? "HOLD TO CLEAR ALL LOCKS" : mini_rec_locks ? "HOLD TO CLEAR TRACK LOCKS" : mini_rec_hit_key ? "HOLD TO CLEAR\nTHIS HIT" : mini_rec_section < MINI_SECTIONS ? section_prompt :
                        mini_rec_all ? "HOLD TO CLEAR\nALL TRACKS" : "HOLD TO CLEAR CURRENT TRACK",C_WHITE,2);
         mini_rec_progress = 0xFFFFFFFFu;
     }

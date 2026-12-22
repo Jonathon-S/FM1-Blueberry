@@ -290,10 +290,27 @@ static void tails(void)
     assert(brk_tail_frames(7)==14994u && brk_tail_frames(9)==34398u);
     song.g[G_BPM]=20;assert(brk_tail_frames(9)==37044u);
 }
+static void clear_hit_prompt(void)
+{
+    go_home();apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,0));render(16);
+    uint32_t k=black_key(2);
+    key(k,1);button(B_REC,1);
+    assert(mini_rec_hit_key==k+1u);
+    fm1_ms=mini_rec_since+MINI_REC_PROMPT_MS+100u;
+    ui_input();ui.force=1;ui_draw();
+    assert(mini_clear_draw_mode==2u);
+    /* Compare the actual LCD to two explicitly drawn lines. */
+    uint16_t prompt[240*48];
+    memcpy(prompt,screen+60*240,sizeof prompt);
+    draw_text_box(8,60,224,&FONT_M,"HOLD TO CLEAR",C_WHITE,0);
+    draw_text_box(8,60+FONT_M.h,224,&FONT_M,"THIS HIT",C_WHITE,0);
+    assert(!memcmp(prompt,screen+60*240,sizeof prompt));
+    button(B_REC,0);key(k,0);
+}
 int main(void)
 {
     panel_init();settings_init();mini_init();ms.preset_order=0;
-    lists();decoder();reverse();play();hit_locks();key_seq();singles();kit_filter();kick_notes();rev_direction();categories();tails();
+    lists();decoder();reverse();play();hit_locks();key_seq();singles();kit_filter();kick_notes();rev_direction();categories();clear_hit_prompt();tails();
     printf("PASS breaks: %u kits of 11 keys, %u pool hits, %u B ADPCM; keys, velocity, chokes, HIT swaps and step locks, KEY SEQ, single hits, REV, VOICE chokes, save, ALGORITHM, RANDOM, STARTUP\n",(unsigned)BRK_KIT_COUNT,
            (unsigned)BRK_POOL,(unsigned)sizeof BRK_ADPCM);
     return 0;
