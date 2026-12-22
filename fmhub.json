@@ -2,6 +2,6 @@
   "what": "An eight-track groovebox for the M-VAVE FM-1 with wavetable and Glass instruments, sampled drum kits, an 11-section sequencer, parameter locks, live section jumps and Punch In FX. Monitor all eight tracks on the oscilloscope.",
   "kinds": ["groove"],
   "image": "assets/screenshots/synth.png",
-  "sounds": "licensed: Michael Fischer's TR-808 Sound Sample Set via TidalCycles, CC0 1.0. The remaining kit and one-shot source recordings are the maker's own and cleared for redistribution.",
+  "sounds": "licensed: Michael Fischer's TR-808 via TidalCycles (CC0 1.0). Ten TR-909 JGB recordings by Janne G:son Berg, edited by altemark (CC BY 4.0), modified for Blueberry. Synthesized crash. See SAMPLES-NOTICE.md. Other break recordings await rights review before distribution.",
   "verify": "hub-cc9f97e1"
 }
