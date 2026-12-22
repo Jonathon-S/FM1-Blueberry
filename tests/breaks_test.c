@@ -298,11 +298,18 @@ static void tails(void)
             *s=(a_voice_t){.live=1,.stage=1,.velocity=128,.home_colour=32767,.mip=b.idx,
                 .pad={BRK_ON|(rev?BRK_REV:0u)},.previous_mip=h,.morph=b.pred,
                 .motion=rev?(hit->samples-1u)<<16:b.pos};
+            /* A natural crash at -36 can exceed eight seconds. Check its exact
+             * pitched length, including the final partial render block. */
+            unsigned natural=cymbal && hit->slot!=7u && h>=22u;
+            uint32_t step=brk_step(t->p[P_TRANS]);
+            uint32_t frames=(((uint32_t)hit->samples<<16)+step-1u)/step;
             unsigned overlaps=0,swaps=0,post=0;
             while(s->live) {
                 int32_t y[CTL]={0};unsigned old=s->motion;
                 brk_render(t,&v,s,y,CTL,&m);
-                assert(s->age<FS*7u && s->mip<=88u);
+                assert(s->mip<=88u);
+                if(natural && !rev)assert(s->age<frames+CTL);
+                else assert(s->age<FS*7u);
                 if(!rev)assert(s->motion<=hit->samples+1u);
                 if(!mode && !overlaps && (s->random&0xff0000u) && hit->slot>=8u)
                     assert(s->age>=hit->samples); /* First half plays straight through. */
@@ -310,9 +317,9 @@ static void tails(void)
                 swaps+=s->motion<old && !rev;
                 post+=s->age>hit->samples*2u && v.peak>0;
             }
-            if(cymbal && hit->slot!=7u && h>=22u) {
+            if(natural) {
                 assert(!overlaps && !swaps && !s->env);
-                if(!mode)assert(s->age>=hit->samples*2u && s->age<=hit->samples*2u+CTL);
+                if(!rev)assert(s->age>=frames);
             } else if(cymbal && !rev) {
                 assert(overlaps && swaps && s->env && !(uint16_t)s->env);
                 if(!mode)assert(post && s->last_gain==0);

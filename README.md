@@ -297,7 +297,7 @@ The [kit list](assets/kit-sources.csv) shows the source of each key, including t
 
 Select a key and turn **HIT** to assign any of the 135 sounds. HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
 
-The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–575 ms and the crashes run 590–770 ms. Forward open hats and the electronic 808 and 909 cymbals retain tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
+The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–780 ms and the crashes run 590–1,080 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms. Forward open hats and the electronic 808 and 909 cymbals retain tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
 
 Back up songs before updating. Version 0.1.3 preserves the kit order, the 54 individual presets and the original HIT lock numbers from 0.1.2. Some kits have new default sounds and earlier recordings have different tails. Earlier versions do not know the new HIT numbers.
 

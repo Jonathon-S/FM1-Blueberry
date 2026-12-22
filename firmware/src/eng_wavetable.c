@@ -5,18 +5,16 @@
 #endif
 #include "additive_filter.h"
 static int wt_endpoints_available(uint32_t engine){return engine<NENGINES && engine!=4u && engine!=5u;}
-typedef struct {uint32_t ratio;int16_t detune;uint16_t level;uint8_t wave,duty;} a_va_t;
+/* Flash-only factory table. Songs and voices store recipe indices. The
+ * wavetable generator does not emit additive oscillator or partial rows. */
 typedef struct {
-    uint32_t drive,noise_decay,noise_release; /* Neutral drive field is retained only for authored-data fingerprints. */
-    a_va_t va[3];
-    uint16_t first,noise;int16_t transient;
-    uint16_t transient_level,gain,noise_sustain;
-    a_band_t noise_band,va_band;
+    uint32_t drive,noise_decay,noise_release;
+    uint16_t gain,noise_sustain;
+    a_band_t noise_band;
     uint8_t count,vcount,kind,tone,res,filter;int8_t noise_color;
     uint8_t rate,root,compact;
 } a_recipe_t;
-_Static_assert(sizeof(a_recipe_t)==80 && __builtin_offsetof(a_recipe_t,first)==48 &&
-               __builtin_offsetof(a_recipe_t,count)==68,"recipe layout");
+_Static_assert(sizeof(a_recipe_t)==32,"factory recipe flash budget");
 
 #include "additive_presets.h"
 #include "additive_percussion.h"

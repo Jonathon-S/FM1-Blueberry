@@ -30,9 +30,14 @@ def test_kit_sources():
     assert pool[127:] == ["MONSTER","PHU","VCSL","PHU","MONSTER","VCSL","MONSTER","VCSL"]
     entries = re.findall(r"^    \{([\d,]+)\},", data, re.M)
     audio = bytes(map(int, re.findall(r"\d+", data.split("BRK_ADPCM[")[1].split("{")[1])))
+    # HIT numbers are one based. A loop cannot substitute for the recorded length.
+    lengths_ms = {31: 780, 32: 1080, 42: 520, 43: 690, 53: 590, 63: 415,
+                  128: 300, 129: 260, 130: 190, 131: 175, 132: 95, 133: 135}
     samples = set()
     for i, entry in enumerate(entries):
         off, n, _, _, slot, _ = map(int, entry.split(","))
+        if i+1 in lengths_ms:
+            assert abs(n*1000 - lengths_ms[i+1]*22050) <= 500
         samples.add(audio[off:off+(n+1)//2])
         assert all(row[slot] == i for row in keys if i in row)
     assert len(samples) == len(entries) == len(pool)
