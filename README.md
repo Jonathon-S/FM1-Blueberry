@@ -6,7 +6,7 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 [![Download the latest FM1 Blueberry firmware](assets/download-firmware.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc)
 
-**Flash chip compatibility:** Blueberry 0.1.4 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+**Flash chip compatibility:** Blueberry 0.1.5 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
 
 1. [Download `FM1-Blueberry.fwsc`](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc). See [release notes and previous versions](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
@@ -38,7 +38,7 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 ### Sound
 
 - Morphing between two selectable single-cycle waveforms, with adjustable depth and speed
-- 59 drum kits with 11 sounds each, drawn from 135 distinct hits
+- 59 drum kits with 11 sounds each, with 135 HIT choices from 127 stored sounds
 - 54 individual drum and percussion presets
 - Per-track vibrato, tremolo and filter modulation
 
@@ -57,180 +57,181 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 
 The buttons are listed left to right across the top row, then the bottom row.
 
-### FX
-
-Tap to open the effects pages and tap again to cycle through them. Hold FX for Punch In FX.
-
 <table>
   <tr>
-    <td><strong>Track sends</strong><br>
-    <img src="assets/screenshots/fx-sends.png" width="160" alt="Track sends firmware screen"><br>
+    <td colspan="2"><h3>FX</h3>Tap to open the effects pages and tap again to cycle through them. Hold FX for Punch In FX.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Track sends</strong></td>
+    <td width="50%" valign="top"><strong>Reverb</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/fx-sends.png" width="160" alt="Track sends firmware screen"><br>
     Send the selected track to reverb, delay, chorus and bit crush.</td>
-    <td><strong>Reverb</strong><br>
-    <img src="assets/screenshots/reverb.png" width="160" alt="Reverb firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/reverb.png" width="160" alt="Reverb firmware screen"><br>
     Adjust room size, damping, tone and return level.</td>
   </tr>
   <tr>
-    <td><strong>Delay</strong><br>
-    <img src="assets/screenshots/delay.png" width="160" alt="Delay firmware screen"><br>
+    <td width="50%" valign="top"><strong>Delay</strong></td>
+    <td width="50%" valign="top"><strong>Chorus</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/delay.png" width="160" alt="Delay firmware screen"><br>
     Set delay time, feedback, colour and mix.</td>
-    <td><strong>Chorus</strong><br>
-    <img src="assets/screenshots/chorus.png" width="160" alt="Chorus firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/chorus.png" width="160" alt="Chorus firmware screen"><br>
     Set modulation rate, depth and mix.</td>
   </tr>
   <tr>
-    <td><strong>Bit crush</strong><br>
-    <img src="assets/screenshots/bit-crush.png" width="160" alt="Bit crush firmware screen"><br>
+    <td width="50%" valign="top"><strong>Bit crush</strong></td>
+    <td width="50%" valign="top"><strong>Punch In FX</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/bit-crush.png" width="160" alt="Bit crush firmware screen"><br>
     Set bit depth, downsampling rate, low-pass filter and mix.</td>
-    <td><strong>Punch In FX</strong><br>
-    <img src="assets/screenshots/punch-in-fx.png" width="160" alt="Punch In FX firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/punch-in-fx.png" width="160" alt="Punch In FX firmware screen"><br>
     Play the white keys to apply temporary effects.</td>
   </tr>
-</table>
-
-### SEL
-
-Tap for the track mixer, then tap again for the master compressor. Hold SEL for the eight-track oscilloscope.
-
-<table>
   <tr>
-    <td><strong>Track mixer</strong><br>
-    <img src="assets/screenshots/mixer.png" width="160" alt="Track mixer firmware screen"><br>
+    <td colspan="2"><h3>SEL</h3>Tap for the track mixer, then tap again for the master compressor. Hold SEL for the eight-track oscilloscope.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Track mixer</strong></td>
+    <td width="50%" valign="top"><strong>Master compressor</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/mixer.png" width="160" alt="Track mixer firmware screen"><br>
     Read track levels and mute tracks.</td>
-    <td><strong>Master compressor</strong><br>
-    <img src="assets/screenshots/master.png" width="160" alt="Master compressor firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/master.png" width="160" alt="Master compressor firmware screen"><br>
     Set threshold, ratio, release and makeup gain.</td>
   </tr>
   <tr>
-    <td><strong>Oscilloscopes</strong><br>
-    <img src="assets/screenshots/oscilloscopes.png" width="160" alt="Eight distinct live waveforms on the Oscilloscopes screen"><br>
-    See the live waveform for each of the eight tracks playing together.</td>
-    <td></td>
+    <td width="50%" valign="top"><strong>Oscilloscopes</strong></td>
+    <td width="50%" valign="top"></td>
   </tr>
-</table>
-
-### ENV
-
-Tap for the amp envelope, then tap again for the filter envelope.
-
-<table>
   <tr>
-    <td><strong>Amp envelope</strong><br>
-    <img src="assets/screenshots/amp-envelope.png" width="160" alt="Amp envelope firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/oscilloscopes.png" width="160" alt="Eight distinct live waveforms on the Oscilloscopes screen"><br>
+    See the live waveform for each of the eight tracks playing together.</td>
+    <td width="50%" valign="top"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><h3>ENV</h3>Tap for the amp envelope, then tap again for the filter envelope.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Amp envelope</strong></td>
+    <td width="50%" valign="top"><strong>Filter envelope</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/amp-envelope.png" width="160" alt="Amp envelope firmware screen"><br>
     Shape the attack, decay, sustain and release.</td>
-    <td><strong>Filter envelope</strong><br>
-    <img src="assets/screenshots/filter-envelope.png" width="160" alt="Filter envelope firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/filter-envelope.png" width="160" alt="Filter envelope firmware screen"><br>
     Shape the cutoff movement over each note.</td>
   </tr>
-</table>
-
-### LFO
-
-Tap to reopen the last LFO page, then tap again to switch pages.
-
-<table>
   <tr>
-    <td><strong>Tremolo and vibrato</strong><br>
-    <img src="assets/screenshots/pitch-lfo.png" width="160" alt="Tremolo and vibrato firmware screen"><br>
+    <td colspan="2"><h3>LFO</h3>Tap to reopen the last LFO page, then tap again to switch pages.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Tremolo and vibrato</strong></td>
+    <td width="50%" valign="top"><strong>Filter LFO</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/pitch-lfo.png" width="160" alt="Tremolo and vibrato firmware screen"><br>
     Set separate rates and depths for volume and pitch.</td>
-    <td><strong>Filter LFO</strong><br>
-    <img src="assets/screenshots/filter-lfo.png" width="160" alt="Filter LFO firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/filter-lfo.png" width="160" alt="Filter LFO firmware screen"><br>
     Modulate the filter and adjust ducking.</td>
   </tr>
-</table>
-
-### EDIT
-
-Tap for the wavetable editor or the sound controls, depending on the preset. Tap again for Voice where available.
-
-<table>
   <tr>
-    <td><strong>Wavetable editor</strong><br>
-    <img src="assets/screenshots/wave-edit.png" width="160" alt="Wavetable editor firmware screen"><br>
+    <td colspan="2"><h3>EDIT</h3>Tap for the wavetable editor or the sound controls, depending on the preset. Tap again for Voice where available.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Wavetable editor</strong></td>
+    <td width="50%" valign="top"><strong>Kit sound</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/wave-edit.png" width="160" alt="Wavetable editor firmware screen"><br>
     Choose two waves and adjust the movement between them.</td>
-    <td><strong>Kit sound</strong><br>
-    <img src="assets/screenshots/sound.png" width="160" alt="Kit sound firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/sound.png" width="160" alt="Kit sound firmware screen"><br>
     Set the chance of reverse playback. Fully right is 100% forward, fully left is 100% reverse, and the centre is about 50/50.</td>
   </tr>
   <tr>
-    <td><strong>Voice</strong><br>
-    <img src="assets/screenshots/voice.png" width="160" alt="Voice firmware screen"><br>
-    Choose a voice mode and set glide.</td>
-    <td></td>
+    <td width="50%" valign="top"><strong>Voice</strong></td>
+    <td width="50%" valign="top"></td>
   </tr>
-</table>
-
-### GLO
-
-Tap to cycle through tempo, track performance and count-in. Hold GLO for Settings, then turn SELECT to browse.
-
-<table>
   <tr>
-    <td><strong>Tempo and timing</strong><br>
-    <img src="assets/screenshots/global-tempo.png" width="160" alt="Tempo and timing firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/voice.png" width="160" alt="Voice firmware screen"><br>
+    Choose a voice mode and set glide.</td>
+    <td width="50%" valign="top"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><h3>GLO</h3>Tap to cycle through tempo, track performance and count-in. Hold GLO for Settings, then turn SELECT to browse.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Tempo and timing</strong></td>
+    <td width="50%" valign="top"><strong>Track performance</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/global-tempo.png" width="160" alt="Tempo and timing firmware screen"><br>
     Set tempo, shuffle, quantise and metronome.</td>
-    <td><strong>Track performance</strong><br>
-    <img src="assets/screenshots/global-track.png" width="160" alt="Track performance firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/global-track.png" width="160" alt="Track performance firmware screen"><br>
     Set probability, velocity and note repeat.</td>
   </tr>
   <tr>
-    <td><strong>Count-in</strong><br>
-    <img src="assets/screenshots/global-record.png" width="160" alt="Count-in firmware screen"><br>
+    <td width="50%" valign="top"><strong>Count-in</strong></td>
+    <td width="50%" valign="top"><strong>Settings</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/global-record.png" width="160" alt="Count-in firmware screen"><br>
     Set the recording count-in.</td>
-    <td><strong>Settings</strong><br>
-    <img src="assets/screenshots/settings.png" width="160" alt="Settings firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/settings.png" width="160" alt="Settings firmware screen"><br>
     Adjust control sensitivity, velocity and playing preferences.</td>
   </tr>
-</table>
-
-### HOME
-
-Tap to return to the synth display. Tap again for the performance controls.
-
-<table>
   <tr>
-    <td><strong>Synth home</strong><br>
-    <img src="assets/screenshots/synth.png" width="160" alt="Synth home firmware screen"><br>
+    <td colspan="2"><h3>HOME</h3>Tap to return to the synth display. Tap again for the performance controls.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Synth home</strong></td>
+    <td width="50%" valign="top"><strong>Performance controls</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/synth.png" width="160" alt="Synth home firmware screen"><br>
     See the live waveform and adjust tone, wave, drive and volume.</td>
-    <td><strong>Performance controls</strong><br>
-    <img src="assets/screenshots/home-performance.png" width="160" alt="Performance controls firmware screen"><br>
+    <td width="50%" valign="top"><img src="assets/screenshots/home-performance.png" width="160" alt="Performance controls firmware screen"><br>
     Adjust pitch, pan, drift and analog variation.</td>
   </tr>
-</table>
-
-### SAVE
-
-Background saves wait for live playing and effect tails to finish. After editing or playing by hand, leave a few seconds of silence before switching off. Use SAVE to keep a named copy.
-
-<table>
   <tr>
-    <td><strong>Projects and presets</strong><br>
-    <img src="assets/screenshots/projects.png" width="160" alt="Projects and presets firmware screen"><br>
+    <td colspan="2"><h3>SAVE</h3>Background saves wait for live playing and effect tails to finish. After editing or playing by hand, leave a few seconds of silence before switching off. Use SAVE to keep a named copy.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Projects and presets</strong></td>
+    <td width="50%" valign="top"></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/projects.png" width="160" alt="Projects and presets firmware screen"><br>
     Save or load projects and save individual sounds.</td>
+    <td width="50%" valign="top"></td>
   </tr>
-</table>
-
-### ARP
-
-Tap to toggle the arpeggiator and open its controls.
-
-<table>
   <tr>
-    <td><strong>Arpeggiator</strong><br>
-    <img src="assets/screenshots/arp.png" width="160" alt="Arpeggiator firmware screen"><br>
+    <td colspan="2"><h3>ARP</h3>Tap to toggle the arpeggiator and open its controls.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Arpeggiator</strong></td>
+    <td width="50%" valign="top"></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/arp.png" width="160" alt="Arpeggiator firmware screen"><br>
     Set the rate, octave range, gate and direction.</td>
+    <td width="50%" valign="top"></td>
   </tr>
-</table>
-
-### SEQ
-
-Tap for the sequencer editor. In SONG mode, hold SEQ and tap a black key to turn its section on or off.
-
-<table>
   <tr>
-    <td><strong>Sequencer</strong><br>
-    <img src="assets/screenshots/sequencer.png" width="160" alt="Sequencer firmware screen"><br>
+    <td colspan="2"><h3>SEQ</h3>Tap for the sequencer editor. In SONG mode, hold SEQ and tap a black key to turn its section on or off.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Sequencer</strong></td>
+    <td width="50%" valign="top"></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/screenshots/sequencer.png" width="160" alt="Sequencer firmware screen"><br>
     Edit sections, bars and track timing.</td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -301,13 +302,19 @@ The [kit list](assets/kit-sources.csv) shows the source of each key, including t
 
 Each of the 11 keys has a different combination of source and tuning across the 59 kits. The 808, 909, MULDJORD and FREEPATS keep their original tuning. Neighboring kits in fixed order use different ride and crash recordings. Songs that use kit defaults will pick up the new tunings and cymbal choices.
 
-Select a key and turn **HIT** to assign any of the 135 sounds. Choosing a different hit uses its original tuning. Returning to the default restores the kit tuning. HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
+Play a drum key and turn **HIT** (HOME K2). Each click steps through one matching sound, wrapping in both directions. Both kick keys browse all kicks. Snares and ghost notes share a list, as do closed and pedal hats. Rims, claps, open hats, rides, crashes and toms each have their own list. The number shown is the bank’s HIT number, so it can skip numbers.
+
+The key remembers your selection when you switch to another key. Select its original HIT to restore the kit tuning. While recording, a turn writes a step lock for the selected key. Save your song to keep your choices. Recalling a different kit resets the key assignments.
+
+HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
 
 The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–780 ms and the crashes run 590–1,080 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms.
 
-The 808 and 909 hats, rides and crashes now play once at their original tuning, including when you assign the same hits to another kit at zero transposition. The 808 crash fades over its final 240 ms and lasts 1.60 seconds. The 909 ride lasts 1.15 seconds and its synthesized crash lasts 1 second. Only the other kits’ short open hat recordings use tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
+Each drum hit plays once. No drum tail loops or uses a crossfade. The acoustic open hats use two complete recordings, Muldjord (950 ms) and FreePats (1,310 ms), with different tunings. A closed or pedal hat still chokes an open hat on the same track.
 
-Back up songs before updating. Version 0.1.4 preserves the kit order, all 54 individual presets and the HIT numbers from 0.1.3. Songs using kit defaults can sound different because of the new decays, tuning and cymbal choices.
+On the 808, the third black key from the right plays a 900 ms reverse cymbal swell in Kit Seq. The next key plays the 1.60-second crash forward. REV flips the swell back to forward playback. Other kits and standalone sounds keep their normal direction.
+
+Back up songs before updating. Version 0.1.5 preserves the kit order, 54 individual presets and HIT numbers from 0.1.4. Existing assignments and locks still load, including those outside the new browse lists. Patterns using the replaced hats or 808 swell will sound different.
 
 ### Kit step sequencing
 

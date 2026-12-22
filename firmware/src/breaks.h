@@ -9,13 +9,13 @@
  * Single hits (a_brk_single): selected hits also have their own presets (KICK / SNARE / HAT / CLAP / PERC categories,
  * BRK_SINGLE_ROLE), played chromatically from note 60 at its own pitch; POLY rings over, MONO chokes the last one.
  * REV (P_E2, read at note on, lockable): the hit plays backwards. ADPCM only decodes forwards, so each block decodes
- * the few samples it needs from the nearest decoder checkpoint below them (BRK_CHK_*, every 512 samples).
- * HOME K2 HIT swaps the hit of the key last played by hand for any hit of the pool (ms.brk_hit, saved with the song).
+ * the few samples it needs from the nearest decoder checkpoint below them (BRK_CHK_*, every 512 samples, 128 for the 808 swell).
+ * HOME K2 HIT swaps the hit of the key last played by hand for another hit in its family (ms.brk_hit, saved with the song).
  * Hits: 4-bit IMA ADPCM at 22.05 kHz read straight from flash (breaks_data.h, see SAMPLES-NOTICE.md), linear
  * interpolation, then a 2-pole low-pass: 10 kHz against the interpolation images, lower as FLTENV CUT / AMT / the filter LFO
  * close it. HOME TONE is the track's DJ filter.
  * Voice state reuses a_voice_t fields: motion = next code, phase = Q16 fraction, morph = predictor, random = previous
- * sample (low 16) and overlap state (high 16), mip = ADPCM step index, previous_mip = hit, pad[0] = BRK_ON | key,
+ * sample (low 16), mip = ADPCM step index, previous_mip = hit, pad[0] = BRK_ON | key,
  * home_colour = level (Q15, up to x2), last_gain = the previous block's gain, stage 4 = choked (fades out over the next block). */
 #include "breaks_data.h"
 _Static_assert(BRK_POOL<=255u && BRK_SINGLES_IN_DATA==BRK_SINGLE_COUNT && BRK_KEYS==11u && BRK_KITS_IN_DATA==BRK_KIT_COUNT && FS==44100,"BREAKS tables (one-based HIT swaps fit in a byte)");
@@ -90,7 +90,6 @@ static __attribute__((noinline)) uint32_t brk_stream(brk_play_t *b,uint32_t step
     }
     return b->pos<=len;
 }
-#include "breaks_tail.h"
 /* Backwards: b->pos is the read position (Q16 source samples), falling by step per output sample. The block's samples
  * come from the checkpoint at or below the lowest one it needs; returns 0 once it reaches the hit's start. */
 #define BRK_REV_WINDOW 136u   /* source samples a block can need: 32 at +36 semitones (step x4) and the interpolation */
@@ -101,7 +100,10 @@ static uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n
     if(hi>=h->samples)hi=h->samples-1u;
     if(hi-lo>=BRK_REV_WINDOW)lo=hi-BRK_REV_WINDOW+1u;
     int16_t w[BRK_REV_WINDOW];brk_play_t d;
-    uint32_t k=lo/BRK_CHK_SPACING*BRK_CHK_SPACING;d.pred=BRK_CHK_PRED[h->chk+lo/BRK_CHK_SPACING];d.idx=BRK_CHK_IDX[h->chk+lo/BRK_CHK_SPACING];
+    /* Bound the repeated ADPCM work for the default reversed 808 cymbal. */
+    unsigned shift=b->hit==8u?7u:9u;
+    uint32_t cp=lo>>shift,k=cp<<shift;
+    d.pred=BRK_CHK_PRED[h->chk+cp];d.idx=BRK_CHK_IDX[h->chk+cp];
     for(;k<=hi;k++){int32_t v=brk_adpcm(&d,(codes[k>>1]>>((k&1u)*4u))&15u);if(k>=lo)w[k-lo]=(int16_t)v;}
     uint32_t more=1;
     for(uint32_t i=0;i<n;i++) {
@@ -113,11 +115,11 @@ static uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n
     }
     b->pos=r;return more && r>=step;
 }
-/* PITCH (HOME2 K1) and a single hit's key, in semitones, as a read step; 22.05 kHz at 44.1 kHz is 0.5. */
-static uint32_t brk_step(int32_t semitones)
+/* PITCH (HOME2 K1) and a single hit's key, in sixteenths of a semitone, as a read step; 22.05 kHz at 44.1 kHz is 0.5. */
+static uint32_t brk_step(int32_t pitch16)
 {
-    if(!semitones)return 32768u;
-    return (uint32_t)(((uint64_t)32768u*pitch_inc((uint32_t)(1024+clamp(semitones,-36,36)*16)))/pitch_inc(1024u));
+    if(!pitch16)return 32768u;
+    return (uint32_t)(((uint64_t)32768u*pitch_inc((uint32_t)(1024+clamp(pitch16,-36*16,36*16))))/pitch_inc(1024u));
 }
 #ifndef BRK_CORE_ONLY
 #define BRK_PRESET(k,name) {name,{64,64,0,0,0,64,0,(int8_t)(BRK_FIRST_SELECTOR+(k))},{0,127,127,64},0,0,FX(0,0,0,0),ARP(0,2,1,70),.x={P_ED_FX+1,BRK_LEVEL_TRIM}}
@@ -150,6 +152,28 @@ static uint32_t brk_hit_at(uint32_t track,uint32_t kit,uint32_t key,int32_t lock
     return lock>0 && l>>7==key && hit<BRK_POOL?hit:brk_hit_of(track,kit,key);
 }
 static int16_t brk_hit_value(uint32_t track,uint32_t kit,int32_t lock){return (int16_t)(1u+brk_hit_at(track,kit,brk_hand_key(track,kit),lock));}
+/* Browse both kicks together, snares with ghost strokes, and short hats
+ * together. The 808 and 909 put claps on the ghost key. Other roles stand alone. */
+static uint32_t brk_family(uint32_t hit)
+{
+    static const uint8_t family[BRK_KEYS]={0,0,2,3,2,5,5,7,8,9,10};
+    return hit==4u || hit==15u ? 4u : family[BRK_HITS[hit].slot];
+}
+/* One detent per matching hit. Keep the original HIT numbers in the UI,
+ * swaps and locks. An old out-of-family assignment rejoins on the next turn. */
+static int16_t brk_browse(uint32_t kit,uint32_t key,int16_t value,int32_t delta)
+{
+    uint32_t family=brk_family(BRK_KIT_HIT[kit][key]);
+    uint8_t choices[BRK_POOL];
+    int32_t count=0,pos=0;
+    for(uint32_t h=0;h<BRK_POOL;h++){
+        if(brk_family(h)!=family)continue;
+        if(h+1u<(uint32_t)value || (delta>0 && h+1u==(uint32_t)value))pos++;
+        choices[count++]=(uint8_t)(h+1u);
+    }
+    pos=(pos+delta-(delta>0))%count;
+    return choices[pos<0?pos+count:pos];
+}
 static void brk_hit_set(uint32_t track,uint32_t kit,int32_t value)
 {
     uint32_t key=brk_hand_key(track,kit),hit=(uint32_t)clamp(value,1,(int32_t)BRK_POOL)-1u;
@@ -180,28 +204,27 @@ static void brk_note_on(track_t *t,voice_t *v,a_voice_t *s,uint32_t code)
     brk_play_t b;brk_start(&b,hit);
     static uint32_t rng=0x9E3779B9u;rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;   /* REV: each hit reversed with the knob's share */
     uint32_t share=(uint32_t)clamp(t->p[P_E2],0,127),rev=share && (rng>>8)%127u<share && BRK_HITS[hit].samples>2u;
+    /* Reverse only the short cymbal in its own 808 slot. REV toggles
+     * the default direction. Shared sources, swaps and singles stay forward. */
+    if(kit==0u && key==8u && hit==BRK_KIT_HIT[0][8])rev^=1u;
     if(rev)b.pos=(uint32_t)(BRK_HITS[hit].samples-1u)<<16;
     s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=0;s->mip=b.idx;
     s->previous_mip=(uint8_t)hit;s->pad[0]=(uint8_t)(BRK_ON|(rev?BRK_REV:0u)|key);s->stage=1;
     if(!one)brk_flash[(t-trk)%NTRK][key]=fm1_ms+1u;
     s->home_colour=MINI_FAR(brk_level)(kit,key,hit,v->vel);
-    /* Store pitch at note-on. HIT swaps and single sounds retain their own
+    /* Store pitch in sixteenths of a semitone at note-on. HIT swaps and single sounds retain their own
      * root. The default key keeps its tuning throughout the voice. */
     int32_t pitch=one?(int32_t)v->note-60:
         hit==BRK_KIT_HIT[kit][key]?BRK_KIT_TUNE[kit][key]:0;
-    s->velocity=(uint16_t)(128+pitch);
+    s->velocity=(uint16_t)((128+pitch)*16+BRK_HIT_TUNE[hit]);
 }
 static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t *s,int32_t *out,uint32_t n,const vmod_t *m)
 {
     brk_play_t b={s->motion,s->phase,s->morph,(int16_t)(s->random&0xFFFFu),s->morph,s->mip,s->previous_mip};
     int32_t y[CTL];
-    uint32_t step=brk_step(t->p[P_TRANS]+(int32_t)s->velocity-128);
+    uint32_t step=brk_step((t->p[P_TRANS]-128)*16+(int32_t)s->velocity);
     uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):MINI_FAR(brk_stream)(&b,step,y,n);
-    /* Only short open hats beyond the two electronic kits use overlapping tails. */
-    uint32_t slot=BRK_HITS[b.hit].slot;
-    if(!(s->pad[0]&BRK_REV) && slot==7u && b.hit>=2u*BRK_KEYS)
-        MINI_FAR(brk_overlap)(s,&b,y,step,n);
-    s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(s->random&0xffff0000u)|(uint16_t)b.prev;s->mip=b.idx;
+    s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(uint16_t)b.prev;s->mip=b.idx;
     static tsvf_t lp0;if(!lp0.a1)tsvf_coef(&lp0,BRK_CUT,40);   /* the anti-image low-pass, fully open: computed once */
     /* FLTENV CUT, its envelope (AMT) and the filter LFO move the same low-pass, never above BRK_CUT: per block, as the
      * other engines; fully open (CUT 127, no envelope or LFO) it is exactly the fixed filter. */
@@ -210,13 +233,6 @@ static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t
     const tsvf_t lp=*lpp;
     /* level x the voice's amplitude (LFO, tremolo, fades), ramped from the previous block; a choke fades it to 0 */
     int32_t a1=(s->home_colour*clamp(m->amp1,0,32767))>>15,a0=s->age?s->last_gain:a1;   /* the hit starts at full level */
-    if(s->env) {
-        uint32_t left=(uint16_t)s->env,total=s->env>>16;
-        left=left>n?left-n:0u;s->env=(total<<16)|left;
-        uint32_t r=(left<<15)/total;
-        a1=mulq15(a1,(int32_t)(((r*r>>15)*r)>>15));
-        if(!left)more=0;
-    }
     s->last_gain=a1;
     int32_t g=a0<<10,dg=((a1-a0)<<10)/(int32_t)n,fade=32767,df=s->stage==4u?32767/(int32_t)n:0;
     int32_t last=s->last;uint32_t peak=0;

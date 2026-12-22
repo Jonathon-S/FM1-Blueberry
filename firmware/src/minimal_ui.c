@@ -837,19 +837,20 @@ static void ui_input(void)
         fm1_irq_off();
         d=mini_param(k,&v); /* Capture the current role after excluding the audio event writer. */
         if(!d || !v || !d->label || d->max<=d->min) {fm1_irq_on();continue;}
+        if(ui.page==MP_HOME && k==1u && brk_track_kit(TSEL)) {   /* BREAKS HIT: recording, a step lock; else the key's swap */
+            uint32_t kit=brk_track_kit(TSEL)-1u,key=brk_hand_key(song.sel,kit);
+            int16_t next=brk_browse(kit,key,*v,delta);
+            if(next!=*v && song.rec && song.playing)mini_param_change(song.sel,P_E1,brk_lock(key,(uint32_t)next-1u),-1);
+            else if(next!=*v){brk_hit_set(song.sel,kit,next);mini_changed();}
+            fm1_irq_on();
+            continue;
+        }
         int16_t current = mini_param_id(k) == P_IMIX && mini_local_value(song.sel,P_ITYPE) != IT_CRUSH ? 0 : mini_knob_base(mini_param_id(k),*v);
         int16_t next = d->fmt == F_DELAY ? dly_turn((uint32_t)current, delta) :
             mini_param_id(k) == P_ARATE ? arp_rate_turn((uint32_t)current, mini_knob_delta(k,d,P_ARATE,delta)) :
             d->fmt == F_REV ? mini_knob_next(k,d,mini_param_id(k),current,-delta) :   /* KIT REV stores the reverse share: clockwise = forward */
             mini_knob_next(k,d,mini_param_id(k),current,delta);
         if ((next == d->min && delta < 0) || (next == d->max && delta > 0)) mini_knob_remainder[k] = 0;
-        if(ui.page==MP_HOME && k==1u && brk_track_kit(TSEL)) {   /* BREAKS HIT: recording, a step lock; else the key's swap */
-            uint32_t kit=brk_track_kit(TSEL)-1u;next=mini_knob_next(k,d,P_E1,*v,delta);
-            if(next!=*v && song.rec && song.playing)mini_param_change(song.sel,P_E1,brk_lock(brk_hand_key(song.sel,kit),(uint32_t)next-1u),-1);
-            else if(next!=*v){brk_hit_set(song.sel,kit,next);mini_changed();}
-            fm1_irq_on();
-            continue;
-        }
         if (ui.page == MP_GLOBAL3) { if(next!=ms.count_in){ms.count_in=(uint8_t)next;mini_changed();} fm1_irq_on(); continue; }
         if ((ui.page == MP_GLOBAL && k > 0u) || ui.page == MP_GLOBAL2) {
             if (ui.page == MP_GLOBAL2 && k == 2u) mini_repeat_mode_set(next);

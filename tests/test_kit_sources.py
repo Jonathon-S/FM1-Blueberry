@@ -33,7 +33,7 @@ def test_kit_sources():
     assert len(pool) == 135 and {h for row in keys for h in row} == set(range(135))
     for i, (row, name, hits) in enumerate(zip(kits, names, keys), 1):
         assert len(hits) == 11
-        assert row == [str(i), name.removesuffix(" KIT"), *(pool[h] for h in hits)]
+        assert row == [str(i), name, *(pool[h] for h in hits)]
     assert kits[2][2:] == ["MULDJORD"] * 8 + ["RUSTY", "MULDJORD", "MULDJORD"]
     assert kits[3][2:] == ["FREEPATS"] * 11
     assert pool[127:] == ["MONSTER","PHU","VCSL","PHU","MONSTER","VCSL","MONSTER","VCSL"]
@@ -49,14 +49,27 @@ def test_kit_sources():
     size = int(entries[11].split(',')[0])
     assert size == provenance['adpcm_bytes']
     assert hashlib.sha256(audio[:size]).hexdigest() == provenance['adpcm_sha256']
+    fine = list(map(int, data.split("BRK_HIT_TUNE[")[1].split("{")[1].split("}")[0].split(",")))
+    assert len(fine) == 135 and sum(bool(delta) for delta in fine) == 8
     samples = set()
+    hits = []
     for i, entry in enumerate(entries):
         off, n, _, _, slot, _ = map(int, entry.split(","))
         if i+1 in lengths_ms:
             assert abs(n*1000 - lengths_ms[i+1]*22050) <= 500
-        samples.add(audio[off:off+(n+1)//2])
+        if fine[i]:
+            assert slot == 7 and pool[i] in ("MULDJORD", "FREEPATS")
+            assert entry == entries[29 if pool[i]=="MULDJORD" else 40]
+        if slot == 7 and i >= 22:
+            assert n == (20948 if pool[i]=="MULDJORD" else 28886)
+        sample = audio[off:off+(n+1)//2]
+        assert len(sample) == (n+1)//2
+        samples.add(sample)
+        hits.append((sample,fine[i]))
         assert all(row[slot] == i for row in keys if i in row)
-    assert len(samples) == len(entries) == len(pool)
+    assert len(samples) == 127
+    assert len(set(hits)) == len(entries) == len(pool)
+    assert len({(hits[k[7]][0], fine[k[7]] + 16*t[7]) for k,t in zip(keys,tuning)}) == 59
     assert {row[10] for row in kits} == {"808", "909", "RUSTY", "CLUB", "FREEPATS"}
     assert {row[11] for row in kits} == {"808", "909", "MULDJORD", "RUSTY", "FREEPATS"}
     notice = (ROOT / "SAMPLES-NOTICE.md").read_text().upper()

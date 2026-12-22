@@ -4,11 +4,27 @@
 #define main minimal_controls_main
 #include "minimal_test.c"
 #undef main
-static const char *const KITS[BRK_KIT_COUNT]={"808 KIT","909 KIT","MULDJORD","FREEPATS","RUSTY","SWIRLY","UNRULY","CLUB","DRS","CINDER","CEDAR","BONE","WHARF","SPRING","FELT","CARBON","FINCH","BRICK","COAST","CROWN","METRO","LINEN","DUSK","CHALK","GRAVEL","STITCH","HONEY","ORBIT","DOCK","MIST","ZINC","BLOOM","RUST","PULSE","AMBER","STONE","TIDE","STATIC","GLASS","VELVET","CANYON","MOSS","PEARL","SAND","FLEET","DUST","BRASS","RAIN","SILK","JET","MINT","EMBER","GRIT","CLOUD","NOIR","BIRCH","TIN","VINYL","FROST"};
+static const char *const KITS[BRK_KIT_COUNT]={"808","909","MULDJORD","FREEPATS","RUSTY","SWIRLY","UNRULY","CLUB","DRS","CINDER","CEDAR","BONE","WHARF","SPRING","FELT","CARBON","FINCH","BRICK","COAST","CROWN","METRO","LINEN","DUSK","CHALK","GRAVEL","STITCH","HONEY","ORBIT","DOCK","MIST","ZINC","BLOOM","RUST","PULSE","AMBER","STONE","TIDE","STATIC","GLASS","VELVET","CANYON","MOSS","PEARL","SAND","FLEET","DUST","BRASS","RAIN","SILK","JET","MINT","EMBER","GRIT","CLOUD","NOIR","BIRCH","TIN","VINYL","FROST"};
 static double energy(uint32_t blocks)
 {double e=0;for(uint32_t b=0;b<blocks;b++){block();for(uint32_t j=0;j<CTL*2;j++){assert(audio[j]>-32767 && audio[j]<32767);e+=(double)audio[j]*audio[j];}}return e;}
 static uint32_t live_voices(const track_t *t)
 {uint32_t n=0;for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *s=a_voice_at(t-trk,i);n+=s!=&a_voice_empty && s->live && (s->pad[0]&BRK_ON);}return n;}
+static void moved_glass(void)
+{
+    static const char *const names[]={"BEATDRON","METALAIR","DEEPTIDE","SWARM","SHIMRAIN",
+        "GRAINFLT","DARKBED","AETHER","STARDUST","PINGFOG"};
+    for(unsigned n=0;n<NELEM(names);n++){
+        unsigned found=0;
+        for(unsigned c=0;c<MINI_CATEGORIES;c++)for(unsigned i=0,count=mini_preset_count(c);i<count;i++){
+            uint32_t ref=mini_preset_fixed_at(c,i);
+            if(str_eq(mini_ref_name(ref),names[n])){
+                assert(c==(n==9u?ENGI_BELL:1u) && MINI_REF_ENGINE(ref)==WT_GLASS_ENGINE);
+                found++;
+            }
+        }
+        assert(found==1u);
+    }
+}
 static void lists(void)
 {
     assert(mini_preset_count(MINI_CAT_BREAKS)==BRK_KIT_COUNT && mini_preset_count(ENGI_PERC)>=A_PRESET_COUNT_9);
@@ -27,11 +43,20 @@ static void lists(void)
     uint32_t bytes=0,checkpoints=0;
     for(uint32_t h=0;h<BRK_POOL;h++) {
         const brk_hit_t *hit=&BRK_HITS[h];
+        if(BRK_HIT_TUNE[h]){
+            /* Tuned hats share the complete stream and all reverse checkpoints. */
+            assert(hit->slot==7u && h>40u);
+            const brk_hit_t *base=hit->off==BRK_HITS[29].off?&BRK_HITS[29]:&BRK_HITS[40];
+            assert(hit->off==base->off && hit->samples==base->samples && hit->chk==base->chk && hit->idx0==base->idx0);
+            continue;
+        }
         assert(hit->off==bytes && hit->samples>200u && hit->idx0<=88u && hit->chk==checkpoints);
+        if(hit->slot==7 && h>=22u)assert(hit->samples>=20948u);
         if(hit->slot==8)assert(hit->samples>=7717);
         if(hit->slot==9)assert(hit->samples>=13009);
         bytes+=(hit->samples+1u)/2u;
-        checkpoints+=(hit->samples+BRK_CHK_SPACING-1u)/BRK_CHK_SPACING;
+        unsigned spacing=h==8u?128u:BRK_CHK_SPACING;
+        checkpoints+=(hit->samples+spacing-1u)/spacing;
     }
     assert(checkpoints==sizeof BRK_CHK_IDX && checkpoints==sizeof BRK_CHK_PRED/sizeof(int16_t));
     assert(bytes==sizeof BRK_ADPCM);
@@ -77,8 +102,8 @@ static void play(void)
 {
     song.sel=4;go_home();mini_set_category(TSEL,MINI_CAT_BREAKS);
     assert(TSEL->eng_req==ENGI_PERC && TSEL->preset==A_PRESET_COUNT_9 && mini_track_category(TSEL)==MINI_CAT_BREAKS);
-    assert(str_eq(mini_preset_name(TSEL),"808 KIT") && brk_track_kit(TSEL)==1u);
-    turn(EN_PRESET,1);assert(str_eq(mini_preset_name(TSEL),"909 KIT"));
+    assert(str_eq(mini_preset_name(TSEL),"808") && brk_track_kit(TSEL)==1u);
+    turn(EN_PRESET,1);assert(str_eq(mini_preset_name(TSEL),"909"));
     turn(EN_PRESET,-2);assert(str_eq(mini_preset_name(TSEL),"FROST") && TSEL->eng_req==ENGI_PERC);
     /* Knobs: HOME TONE and HIT; no WAVE endpoints, MOVE, GLIDE or DRIFT. */
     assert(str_eq(additive_desc_for(ENGI_PERC,(uint32_t)TSEL->p[P_E7],0)->label,"TONE") && TSEL->p[P_E0]==64);   /* the DJ filter, neutral */
@@ -95,13 +120,16 @@ static void play(void)
                 const a_voice_t *a=a_voice_at(song.sel,i);
                 if(a->live && !a->age && (a->pad[0]&BRK_ON)){
                     assert(a->previous_mip==BRK_KIT_HIT[k][key]);
-                    assert(a->velocity==128+BRK_KIT_TUNE[k][key]);
+                    assert(a->velocity==(128+BRK_KIT_TUNE[k][key])*16+BRK_HIT_TUNE[a->previous_mip]);
+                    assert(!!(a->pad[0]&BRK_REV)==(k==0u && key==8u));
                     matched++;
                 }
             }
             assert(matched==1);
-            double loud=energy(120);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
-            trk_note_on(TSEL,(uint8_t)(48+key),40);double soft=energy(120);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
+            /* Measure the whole 808 swell. Its peak is at the end of the recording. */
+            unsigned window=(!k && key==8u)?(2u*BRK_HITS[8].samples+CTL-1u)/CTL:120u;
+            double loud=energy(window);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
+            trk_note_on(TSEL,(uint8_t)(48+key),40);double soft=energy(window);trk_note_off(TSEL,(uint8_t)(48+key));render(400);
             if(!(loud>soft*0.99))printf("kit %u key %u loud %.3g soft %.3g\n",k,key,loud,soft);
             assert(loud>0 && soft>0 && loud>soft*0.99);   /* the output (the master limits the loudest at LEVEL 127) */
             uint32_t h=BRK_KIT_HIT[k][key];assert(brk_level(k,key,h,40)*100<brk_level(k,key,h,127)*70);   /* the curve: -3.7 dB at 40 */
@@ -124,7 +152,7 @@ static void play(void)
     assert(brk_hit_value(song.sel,0,0)==(int16_t)(1u+BRK_KIT_HIT[0][2]));
     ui.page=MP_HOME;turn(EN_K2,5);
     uint32_t swapped=brk_hit_of(song.sel,0,2);
-    assert(swapped>BRK_KIT_HIT[0][2] && ms.brk_hit[song.sel][2]==swapped+1u && brk_hit_of(song.sel,0,0)==BRK_KIT_HIT[0][0]);
+    assert(swapped==brk_browse(0,2,3,5)-1u && ms.brk_hit[song.sel][2]==swapped+1u && brk_hit_of(song.sel,0,0)==BRK_KIT_HIT[0][0]);
     assert(mini_param(1,&v) && *v==(int16_t)(swapped+1u));
     trk_note_on(TSEL,50,100);block();
     uint32_t found=0;for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *s=a_voice_at(TSEL-trk,i);if(s->live && (s->pad[0]&BRK_ON))found|=s->previous_mip==swapped;}
@@ -141,11 +169,32 @@ static void play(void)
     assert(mini_category_of(trk[4].eng_req,trk[4].preset)==MINI_CAT_BREAKS);
     song.sel=4;apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,1));assert(!ms.brk_hit[4][2]);
 }
+static void browse_hits(void)
+{
+    assert(brk_family(0)==brk_family(1) && brk_family(2)==brk_family(26));
+    assert(brk_family(4)==brk_family(15) && brk_family(2)!=brk_family(4));
+    for(unsigned kit=0;kit<BRK_KIT_COUNT;kit++)for(unsigned key=0;key<BRK_KEYS;key++){
+        uint32_t home=BRK_KIT_HIT[kit][key],family=brk_family(home);
+        uint8_t seen[BRK_POOL]={0};int16_t value=(int16_t)(home+1u);
+        do{
+            assert(value>=1 && value<=BRK_POOL && !seen[value-1]);
+            seen[value-1]=1;
+            int16_t next=brk_browse(kit,key,value,1);
+            assert(brk_browse(kit,key,next,-1)==value);
+            assert(brk_browse(kit,key,value,2)==brk_browse(kit,key,next,1));
+            value=next;
+        }while(value!=home+1u);
+        for(unsigned h=0;h<BRK_POOL;h++)assert(seen[h]==(brk_family(h)==family));
+    }
+    assert(brk_browse(0,0,1,1)==2 && brk_browse(0,0,2,1)==12);
+    assert(brk_browse(0,2,3,1)==14 && brk_browse(0,2,3,-1)==135);
+    assert(brk_browse(0,2,1,1)==3 && brk_browse(0,2,1,-1)==135);
+}
 /* HIT as a step lock: recording writes P_E1 = 1 + key * 128 + hit; that key plays it on that step, the others their own. */
 static void hit_locks(void)
 {
     mini_stop();memset(ms.event,0,sizeof ms.event);mini_reindex();
-    song.sel=5;go_home();mini_set_category(TSEL,MINI_CAT_BREAKS);render(16);   /* 808 KIT */
+    song.sel=5;go_home();mini_set_category(TSEL,MINI_CAT_BREAKS);render(16);   /* 808 */
     assert(brk_track_kit(TSEL)==1u && !TSEL->p[P_E1]);
     for(unsigned key=0;key<BRK_KEYS;key++)for(unsigned h=0;h<BRK_POOL;h++) {
         int16_t code=brk_lock(key,h);
@@ -164,7 +213,7 @@ static void hit_locks(void)
     turn(EN_K2,2);
     uint16_t e=mini_lock_find(5,P_E1);assert(e!=MINI_NONE);
     int32_t lock=mini_lock_value(&ms.event[e]),hit=(int32_t)((lock-1)&127);
-    assert(((lock-1)>>7)==2 && hit!=before-1 && !ms.brk_hit[5][2]);   /* a lock, not a swap */
+    assert(((lock-1)>>7)==2 && hit==brk_browse(0,2,before,2)-1 && !ms.brk_hit[5][2]);   /* a lock, not a swap */
     mini_param(1,&v);assert(*v==hit+1);
     assert(brk_hit_at(5,0,2,lock)==(uint32_t)hit && brk_hit_at(5,0,0,lock)==BRK_KIT_HIT[0][0] && brk_hit_at(5,0,2,0)==BRK_KIT_HIT[0][2]);
     /* The recording cursor must still be over the note when we overwrite the lock. */
@@ -233,12 +282,29 @@ static void singles(void)
     song.sel=7;go_home();apply_preset_selected(TSEL,MINI_REF(ENGI_PERC,A_PRESET_COUNT_9+BRK_KIT_COUNT+2u));render(16);
     assert(TSEL->eng_req==ENGI_PERC && a_brk_single(ENGI_PERC,(uint32_t)TSEL->p[P_E7])==3u && TSEL->p[P_VOICE]==V_POLY);
     trk_note_on(TSEL,60,110);trk_note_on(TSEL,67,110);render(2);
-    uint32_t n=0,seen=0;for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *a=a_voice_at(7,i);if(a->live && (a->pad[0]&BRK_ON)){n++;seen|=(a->velocity==128u)|(a->velocity==135u)<<1;assert(a->previous_mip==BRK_SINGLE_HIT[2]);}}
+    uint32_t n=0,seen=0;for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *a=a_voice_at(7,i);if(a->live && (a->pad[0]&BRK_ON)){n++;seen|=(a->velocity==128u*16u)|(a->velocity==135u*16u)<<1;assert(a->previous_mip==BRK_SINGLE_HIT[2]);}}
     assert(n==2u && seen==3u);trk_all_off(TSEL);render(3000);
     TSEL->p[P_VOICE]=V_MONO;trk_note_on(TSEL,60,110);render(2);trk_note_on(TSEL,62,110);render(2);
     n=0;for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *a=a_voice_at(7,i);n+=a->live && (a->pad[0]&BRK_ON);}
     assert(n==1u);trk_all_off(TSEL);render(3000);
     apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,0));render(16);assert(!TSEL->p[P_E2]);
+    /* Full REV turns the 808 swell back into the original cymbal.
+     * A swapped hit on that key follows the regular direction. */
+    for(unsigned swap=0;swap<2;swap++){
+        ms.brk_hit[7][8]=swap?10u:0u;
+        TSEL->p[P_E2]=swap?0:127;
+        trk_note_on(TSEL,56,120);block();
+        unsigned seen_forward=0;
+        for(unsigned i=0;i<NVOICE;i++){
+            const a_voice_t *a=a_voice_at(7,i);
+            if(a->live && (a->pad[0]&BRK_ON)){
+                assert(!(a->pad[0]&BRK_REV) && a->previous_mip==8u+swap);
+                seen_forward++;
+            }
+        }
+        assert(seen_forward==1u);trk_all_off(TSEL);render(3000);
+    }
+    ms.brk_hit[7][8]=0;
     /* REV: the knob's share of hits reversed (0 never, 127 always, 64 about half), drawn on each note on. */
     {uint32_t revs=0;for(uint32_t n=0;n<200u;n++){TSEL->p[P_E2]=64;trk_note_on(TSEL,50,120);block();
         for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *a=a_voice_at(7,i);if(a->live && a->age<=CTL && (a->pad[0]&BRK_ON))revs+=(a->pad[0]&BRK_REV)!=0;}trk_note_off(TSEL,50);}
@@ -265,7 +331,7 @@ static void kit_filter(void)
 /* KIT REV (EDIT 1 K1): clockwise turns toward forward. */
 static void kick_notes(void)
 {
-    song.sel=2;apply_preset_selected(TSEL,MINI_REF(ENGI_PERC,A_PRESET_COUNT_9+0u));render(8);   /* 808 KIT */
+    song.sel=2;apply_preset_selected(TSEL,MINI_REF(ENGI_PERC,A_PRESET_COUNT_9+0u));render(8);   /* 808 */
     assert(brk_kick_note(TSEL,48) && brk_kick_note(TSEL,49) && !brk_kick_note(TSEL,50) && !brk_kick_note(TSEL,53));
     ms.brk_hit[2][2]=(uint8_t)(1u+BRK_KIT_HIT[0][0]);assert(brk_kick_note(TSEL,50));ms.brk_hit[2][2]=0;   /* a kick swapped onto the snare key */
     for(uint32_t s=0;s<BRK_SINGLE_COUNT;s++){apply_preset_selected(TSEL,MINI_REF(ENGI_PERC,A_PRESET_COUNT_9+BRK_KIT_COUNT+s));
@@ -293,7 +359,7 @@ static void categories(void)
     assert(trk[2].eng_req==ENGI_PERC && str_eq(mini_preset_name(&trk[2]),"MULDJORD"));
 }
 /* Run every waveform through the actual voice, including both pitch limits.
- * Only short open hats from the other kits may outlive their source. REV remains a one-shot. */
+ * Every hit must consume exactly one pass without crossfading or rewinding. */
 static void tails(void)
 {
     track_t *t=&trk[0];voice_t v={0};a_voice_t *s=&a_voices[0];
@@ -301,44 +367,27 @@ static void tails(void)
     const int pitch[]={0,-36,36,7};
     for(unsigned h=0;h<BRK_POOL;h++) {
         const brk_hit_t *hit=&BRK_HITS[h];
-        unsigned cymbal=hit->slot>=7u && hit->slot<=9u;
-        for(unsigned mode=0;mode<(cymbal?5u:1u);mode++) {
-            unsigned rev=mode==4u;
+        for(unsigned mode=0;mode<8u;mode++) {
+            unsigned rev=mode>=4u;
             t->p[P_TRANS]=pitch[mode%4u];song.g[G_BPM]=mode==1u?300:120;
             brk_play_t b;brk_start(&b,h);
-            *s=(a_voice_t){.live=1,.stage=1,.velocity=128,.home_colour=32767,.mip=b.idx,
+            *s=(a_voice_t){.live=1,.stage=1,.velocity=128*16+BRK_HIT_TUNE[h],.home_colour=32767,.mip=b.idx,
                 .pad={BRK_ON|(rev?BRK_REV:0u)},.previous_mip=h,.morph=b.pred,
                 .motion=rev?(hit->samples-1u)<<16:b.pos};
-            /* The long 808 cymbal at -36 exceeds twelve seconds. Check its exact
-             * pitched length, including the final partial render block. */
-            unsigned natural=cymbal && (hit->slot!=7u || h<22u);
-            uint32_t step=brk_step(t->p[P_TRANS]);
-            uint32_t frames=(((uint32_t)hit->samples<<16)+step-1u)/step;
-            unsigned overlaps=0,swaps=0,post=0;
+            uint32_t step=brk_step(t->p[P_TRANS]*16+BRK_HIT_TUNE[h]);
+            uint32_t frames=rev?((hit->samples-1u)<<16)/step:
+                (((uint32_t)hit->samples<<16)+step-1u)/step;
             while(s->live) {
                 int32_t y[CTL]={0};unsigned old=s->motion;
                 brk_render(t,&v,s,y,CTL,&m);
-                assert(s->mip<=88u);
-                if(natural && !rev)assert(s->age<frames+CTL);
-                else assert(s->age<FS*7u);
-                if(!rev)assert(s->motion<=hit->samples+1u);
-                overlaps+=!!(s->random&0xff0000u);
-                swaps+=s->motion<old && !rev;
-                post+=s->age>hit->samples*2u && v.peak>0;
+                assert(s->mip<=88u && !s->env && !(s->random>>16));
+                assert(s->age<frames+CTL);
+                if(rev)assert(s->motion<=old);
+                else assert(s->motion>=old && s->motion<=hit->samples+1u);
             }
-            if(natural) {
-                assert(!overlaps && !swaps && !s->env);
-                if(!rev)assert(s->age>=frames);
-            } else if(cymbal && !rev) {
-                assert(overlaps && swaps && s->env && !(uint16_t)s->env);
-                if(!mode)assert(post && s->last_gain==0);
-            } else assert(!overlaps && !swaps && !s->env && post<=1u);
+            assert(s->age>=frames);
         }
     }
-    song.g[G_BPM]=120;
-    assert(brk_hat_tail_frames()==14994u);
-    song.g[G_BPM]=20;assert(brk_hat_tail_frames()==37044u);
-    song.g[G_BPM]=300;assert(brk_hat_tail_frames()==5997u);
     song.g[G_BPM]=120;
 }
 static void clear_hit_prompt(void)
@@ -361,7 +410,7 @@ static void clear_hit_prompt(void)
 int main(void)
 {
     panel_init();settings_init();mini_init();ms.preset_order=0;
-    lists();decoder();reverse();play();hit_locks();key_seq();singles();kit_filter();kick_notes();rev_direction();categories();clear_hit_prompt();tails();
+    lists();moved_glass();decoder();reverse();play();browse_hits();hit_locks();key_seq();singles();kit_filter();kick_notes();rev_direction();categories();clear_hit_prompt();tails();
     printf("PASS breaks: %u kits of 11 keys, %u pool hits, %u B ADPCM; keys, velocity, chokes, HIT swaps and step locks, KEY SEQ, single hits, REV, VOICE chokes, save, ALGORITHM, RANDOM, STARTUP\n",(unsigned)BRK_KIT_COUNT,
            (unsigned)BRK_POOL,(unsigned)sizeof BRK_ADPCM);
     return 0;

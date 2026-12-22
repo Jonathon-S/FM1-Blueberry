@@ -1,5 +1,5 @@
 {
-  "what": "An eight-track groovebox for the M-VAVE FM-1 with wavetable and Glass instruments, 59 drum kits drawing on 135 distinct hits, an 11-section sequencer, parameter locks, live section jumps and Punch In FX. Monitor all eight tracks on the oscilloscope.",
+  "what": "An eight-track groovebox for the M-VAVE FM-1 with wavetable and Glass instruments, 59 drum kits with 135 HIT choices from 127 stored sounds, an 11-section sequencer, parameter locks, live section jumps and Punch In FX. Monitor all eight tracks on the oscilloscope.",
   "kinds": ["groove"],
   "image": "assets/screenshots/synth.png",
   "sounds": "licensed: Michael Fischer's TR-808 via TidalCycles, Karoryfer and Versilian Studios (CC0 1.0). TR-909 JGB by Janne G:son Berg, edited by altemark, plus DrumGizmo (MuldjordKit, DRSKit, Aasimonster) and FreePats (CC BY 4.0). Modified samples and original synthesis. See SAMPLES-NOTICE.md and assets/kit-sources.csv.",
