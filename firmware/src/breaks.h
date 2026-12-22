@@ -18,7 +18,7 @@
  * sample (low 16) and overlap state (high 16), mip = ADPCM step index, previous_mip = hit, pad[0] = BRK_ON | key,
  * home_colour = level (Q15, up to x2), last_gain = the previous block's gain, stage 4 = choked (fades out over the next block). */
 #include "breaks_data.h"
-_Static_assert(BRK_POOL<128u && BRK_SINGLES_IN_DATA==BRK_SINGLE_COUNT && BRK_KEYS==11u && BRK_KITS_IN_DATA==BRK_KIT_COUNT && FS==44100,"BREAKS tables (HIT locks hold a hit in 7 bits)");
+_Static_assert(BRK_POOL<=255u && BRK_SINGLES_IN_DATA==BRK_SINGLE_COUNT && BRK_KEYS==11u && BRK_KITS_IN_DATA==BRK_KIT_COUNT && FS==44100,"BREAKS tables (one-based HIT swaps fit in a byte)");
 /* IMA ADPCM step table and index changes (as additive_bank.h A_STEPS / A_INDEX). */
 static const int16_t BRK_STEPS[89]={7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767};
 static const int8_t BRK_INDEX[8]={-1,-1,-1,-1,2,4,6,8};
@@ -133,17 +133,21 @@ static const preset_t *const BRK_SINGLE_PRESETS=BRK_PRESETS+BRK_KIT_COUNT;
 static uint32_t brk_single_role(uint32_t s){return s<BRK_SINGLE_COUNT?BRK_SINGLE_ROLE[s]:4u;}   /* s: the single-hit preset */
 static uint32_t brk_track_kit(const track_t *t){return a_brk_index(t->eng_req,(uint32_t)t->p[P_E7]);}   /* 1 + kit, 0 none */
 /* HIT knob: the hit of the key last played by hand (1..BRK_POOL). A turn stores it as that key's swap (back on its own:
- * none); while recording it writes a step lock instead: P_E1 = 1 + key * 128 + hit (0, the base, = none). On that step the
+ * none); while recording it writes a step lock instead: P_E1 = 1 + key * 128 + hit for the first 128 hits. Higher hits use a second bank
+ * after all 11 original key ranges so existing locks keep their meaning. On that step the
  * locked key plays the locked hit; the step's other keys play their own (resolved at note on, brk_hit_at). */
-#define BRK_LOCK_MAX (BRK_KEYS*128u)
+#define BRK_LOCK_BANK (BRK_KEYS*128u)
+#define BRK_LOCK_MAX (BRK_LOCK_BANK*2u)
 static const param_desc_t BRK_HIT_DESC={"HIT",F_INT,1,BRK_POOL,1,0,0};
 static uint32_t brk_hand_key(uint32_t track,uint32_t kit){return brk_key_of(kit,brk_hand_note[track]);}
-static int16_t brk_lock(uint32_t key,uint32_t hit){return (int16_t)(1u+key*128u+hit);}
+static int16_t brk_lock(uint32_t key,uint32_t hit){return (int16_t)(1u+key*128u+(hit&127u)+(hit>=128u?BRK_LOCK_BANK:0u));}
 /* A key's hit under the track's P_E1 (a step lock, or 0). */
 static uint32_t brk_hit_at(uint32_t track,uint32_t kit,uint32_t key,int32_t lock)
 {
     uint32_t l=(uint32_t)lock-1u;
-    return lock>0 && l<BRK_LOCK_MAX && l>>7==key && (l&127u)<BRK_POOL?(l&127u):brk_hit_of(track,kit,key);
+    uint32_t hit=l&127u;
+    if(l>=BRK_LOCK_BANK){l-=BRK_LOCK_BANK;hit+=128u;}
+    return lock>0 && l>>7==key && hit<BRK_POOL?hit:brk_hit_of(track,kit,key);
 }
 static int16_t brk_hit_value(uint32_t track,uint32_t kit,int32_t lock){return (int16_t)(1u+brk_hit_at(track,kit,brk_hand_key(track,kit),lock));}
 static void brk_hit_set(uint32_t track,uint32_t kit,int32_t value)
@@ -189,7 +193,10 @@ static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t
     int32_t y[CTL];
     uint32_t step=brk_step(t->p[P_TRANS]+(int32_t)s->velocity-128);
     uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):brk_stream(&b,step,y,n);
-    if(!(s->pad[0]&BRK_REV) && (uint32_t)BRK_HITS[b.hit].slot-7u<3u)brk_overlap(s,&b,y,step,n);
+    /* The six acoustic cymbals play their full recorded decay exactly once. */
+    uint32_t slot=BRK_HITS[b.hit].slot;
+    if(!(s->pad[0]&BRK_REV) && (slot==7u || (b.hit<22u && slot>=8u && slot<=9u)))
+        brk_overlap(s,&b,y,step,n);
     s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(s->random&0xffff0000u)|(uint16_t)b.prev;s->mip=b.idx;
     static tsvf_t lp0;if(!lp0.a1)tsvf_coef(&lp0,BRK_CUT,40);   /* the anti-image low-pass, fully open: computed once */
     /* FLTENV CUT, its envelope (AMT) and the filter LFO move the same low-pass, never above BRK_CUT: per block, as the

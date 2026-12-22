@@ -27,14 +27,9 @@ static void lists(void)
     uint32_t bytes=0,checkpoints=0;
     for(uint32_t h=0;h<BRK_POOL;h++) {
         const brk_hit_t *hit=&BRK_HITS[h];
-        if(h==BRK_DRY_RIDE || h==BRK_DRY_CRASH) {
-            unsigned original=BRK_KIT_HIT[2][h==BRK_DRY_RIDE?8:9];
-            assert(!memcmp(hit,&BRK_HITS[original],sizeof *hit));
-            continue;
-        }
         assert(hit->off==bytes && hit->samples>200u && hit->idx0<=88u && hit->chk==checkpoints);
-        if(hit->slot==8)assert(hit->samples>=5292);
-        if(hit->slot==9)assert(hit->samples>=6615);
+        if(hit->slot==8)assert(hit->samples>=7717);
+        if(hit->slot==9)assert(hit->samples>=13009);
         bytes+=(hit->samples+1u)/2u;
         checkpoints+=(hit->samples+BRK_CHK_SPACING-1u)/BRK_CHK_SPACING;
     }
@@ -126,9 +121,12 @@ static void play(void)
     for(uint32_t i=0;i<64u && ms.brk_hit[song.sel][2];i++)turn(EN_K2,-1);
     assert(!ms.brk_hit[song.sel][2] && brk_hit_of(song.sel,0,2)==BRK_KIT_HIT[0][2]);   /* back on its own hit: no swap stored */
     turn(EN_K2,3);assert(ms.brk_hit[song.sel][2]);
+    /* Test a HIT beyond the old 7-bit range through actual save and reload. */
+    brk_hand_note[4]=50; brk_hit_set(4,0,BRK_POOL);
+    assert(ms.brk_hit[4][2]==BRK_POOL);
     /* Save and reload keep kit and swap; a new preset drops the swaps. */
     mini_capture();mini_stop();mini_init_mode(0);
-    assert(trk[4].eng_req==ENGI_PERC && trk[4].preset==A_PRESET_COUNT_9 && trk[4].p[P_E7]==(int)A_RECIPE_COUNT_9 && ms.brk_hit[4][2]);
+    assert(trk[4].eng_req==ENGI_PERC && trk[4].preset==A_PRESET_COUNT_9 && trk[4].p[P_E7]==(int)A_RECIPE_COUNT_9 && ms.brk_hit[4][2]==BRK_POOL);
     assert(mini_category_of(trk[4].eng_req,trk[4].preset)==MINI_CAT_BREAKS);
     song.sel=4;apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,1));assert(!ms.brk_hit[4][2]);
 }
@@ -138,6 +136,17 @@ static void hit_locks(void)
     mini_stop();memset(ms.event,0,sizeof ms.event);mini_reindex();
     song.sel=5;go_home();mini_set_category(TSEL,MINI_CAT_BREAKS);render(16);   /* 808 KIT */
     assert(brk_track_kit(TSEL)==1u && !TSEL->p[P_E1]);
+    for(unsigned key=0;key<BRK_KEYS;key++)for(unsigned h=0;h<BRK_POOL;h++) {
+        int16_t code=brk_lock(key,h);
+        assert(code>0 && code<=BRK_LOCK_MAX);
+        if(h<128u)assert(code==1+key*128u+h);
+        assert(brk_hit_at(5,0,key,code)==h);
+        unsigned other=(key+1u)%BRK_KEYS;
+        assert(brk_hit_at(5,0,other,code)==BRK_KIT_HIT[0][other]);
+        brk_hand_note[5]=(uint8_t)(48u+key); brk_hit_set(5,0,(int16_t)(h+1u));
+        assert(brk_hit_of(5,0,key)==h);
+        brk_hit_set(5,0,(int16_t)(1u+BRK_KIT_HIT[0][key]));
+    }
     brk_hand_note[5]=50;   /* key 2 */
     mini_bar=mini_step=0;song.playing=song.rec=1;mini_record(5,50,100);
     int16_t *v=0;mini_param(1,&v);int16_t before=*v;
@@ -147,6 +156,11 @@ static void hit_locks(void)
     assert(((lock-1)>>7)==2 && hit!=before-1 && !ms.brk_hit[5][2]);   /* a lock, not a swap */
     mini_param(1,&v);assert(*v==hit+1);
     assert(brk_hit_at(5,0,2,lock)==(uint32_t)hit && brk_hit_at(5,0,0,lock)==BRK_KIT_HIT[0][0] && brk_hit_at(5,0,2,0)==BRK_KIT_HIT[0][2]);
+    /* The recording cursor must still be over the note when we overwrite the lock. */
+    int16_t high=brk_lock(2,BRK_POOL-1u);
+    mini_param_change(5,P_E1,high,-1);
+    e=mini_lock_find(5,P_E1);assert(e!=MINI_NONE && mini_lock_value(&ms.event[e])==high);
+    assert(brk_hit_at(5,0,2,mini_lock_value(&ms.event[e]))==BRK_POOL-1u);
     /* Playback of the step: the lock is on P_E1 at note on. */
     TSEL->p[P_E1]=(int16_t)lock;trk_note_on(TSEL,50,100);trk_note_on(TSEL,48,100);block();
     uint32_t got=0;for(uint32_t i=0;i<NVOICE;i++){const a_voice_t *a=a_voice_at(TSEL-trk,i);if(a->live && (a->pad[0]&BRK_ON))
@@ -296,7 +310,10 @@ static void tails(void)
                 swaps+=s->motion<old && !rev;
                 post+=s->age>hit->samples*2u && v.peak>0;
             }
-            if(cymbal && !rev) {
+            if(cymbal && hit->slot!=7u && h>=22u) {
+                assert(!overlaps && !swaps && !s->env);
+                if(!mode)assert(s->age>=hit->samples*2u && s->age<=hit->samples*2u+CTL);
+            } else if(cymbal && !rev) {
                 assert(overlaps && swaps && s->env && !(uint16_t)s->env);
                 if(!mode)assert(post && s->last_gain==0);
             } else assert(!overlaps && !swaps && !s->env && post<=1u);
@@ -304,7 +321,6 @@ static void tails(void)
     }
     song.g[G_BPM]=120;
     assert(brk_tail_frames(7)==14994u && brk_tail_frames(9)==55566u);
-    assert(brk_tail_frames(BRK_DRY_CRASH)==37044u && brk_tail_frames(BRK_DRY_RIDE)==26460u);
     song.g[G_BPM]=20;assert(brk_tail_frames(7)==37044u && brk_tail_frames(9)==61740u);
     song.g[G_BPM]=300;assert(brk_tail_frames(8)==30870u);
     song.g[G_BPM]=120;

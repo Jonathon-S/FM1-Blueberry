@@ -32,7 +32,7 @@ CFLAGS = ["-Os", "-ffunction-sections", "-fno-builtin", "-Wall", "-Wno-unused-fu
 LINE = re.compile(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2} )+)\s*\t(.*)$")
 
 PRODUCT = "FM-1_25830001"
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 
 def toolchain():
@@ -191,8 +191,10 @@ def build_stub():
 def build_app(stub):
     if len(stub) != STUB_LEN:
         raise ValueError("build_app requires the padded, verified boot stub")
+    from pack_tables import prepare
+    packed = prepare(FW, OUT)
     # Spend available XIP space on audio speed; loader/stub retain their size build.
-    flags = [*CFLAGS, "-mcpu=r3", "-mfprev1", "-ffp-contract=off", "-O2", "-Ifirmware/hal", "-Ifirmware/src", "-Ibuild/gen"]
+    flags = [*CFLAGS, "-mcpu=r3", "-mfprev1", "-ffp-contract=off", "-O2", "-Ibuild/packed/hal", "-Ibuild/packed/src", "-Ibuild/packed/gen"]
     for flag in ("FELUCCA_FLASH", "FELUCCA_OTA", "FELUCCA_OTA_DRYRUN", "FELUCCA_CDC", "FELUCCA_UART",
                  "FELUCCA_ICONS", "FELUCCA_SLICE", "FELUCCA_CPU1", "FELUCCA_LOGO_TEXT", "FM1_READER"):
         v = os.environ.get(flag)    # unset: the default in firmware/src/felucca.c
@@ -213,9 +215,9 @@ def build_app(stub):
            ("cc", "-c", FW / "hal" / "fm1_checkpoint_copy.S", "-o", OUT / "fm1_checkpoint_copy.o"),
            ("cc", "-c", FW / "hal" / "fm1_cpu1.S", "-o", OUT / "fm1_cpu1.o"),
            ("cc", "-c", GEN / "samples.S", "-o", OUT / "samples.o"),
-           ("cc", *flags, "-c", FW / "src" / "felucca.c", "-o", OUT / "felucca.o"))
+           ("cc", *flags, "-c", packed / "src" / "felucca.c", "-o", OUT / "felucca.o"))
     elf = OUT / "felucca.elf"
-    tc("pi32v2/bin/ld", "-T", FW / "app.ld", OUT / "crt0.o", OUT / "fm1_vec.o", OUT / "fm1_isr.o", OUT / "fm1_checkpoint_copy.o",
+    tc("pi32v2/bin/ld", "-T", packed / "app.ld", OUT / "crt0.o", OUT / "fm1_vec.o", OUT / "fm1_isr.o", OUT / "fm1_checkpoint_copy.o",
        OUT / "fm1_cpu1.o", OUT / "felucca.o", OUT / "samples.o", "-o", elf)
     return assemble_app(stub, elf)
 

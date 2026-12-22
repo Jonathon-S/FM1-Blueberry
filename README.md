@@ -4,7 +4,7 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 ## Download and install
 
-**Flash chip compatibility:** Blueberry 0.1.2 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+**Flash chip compatibility:** Blueberry 0.1.3 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
 
 1. Download `FM1-Blueberry.fwsc` from the assets on the [FM1 Blueberry Releases page](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
@@ -36,7 +36,7 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 ### Sound
 
 - Morphing between two selectable single-cycle waveforms, with adjustable depth and speed
-- 59 drum kits with 11 sounds each, with 127 HIT choices drawn from 125 stored sounds
+- 59 drum kits with 11 sounds each, drawn from 135 distinct hits
 - 54 individual drum and percussion presets
 - Per-track vibrato, tremolo and filter modulation
 
@@ -293,9 +293,13 @@ SONG plays sections in order. PERFORM loops the current section. In PERFORM, set
 
 ### Drum kits
 
-The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits. Open hats keep their tempo-dependent overlap, capped at 840 ms. Acoustic rides and crashes use 240 and 300 ms recordings. The strike plays once, then the player crossfades between later parts of the same hit. At 120 BPM the release after the first crossfade lasts 900 ms on rides and 1,260 ms on crashes. The two Dry cymbal variants have a third less release time. Reversed hits play once. A closed or pedal hat still cuts off an open hat on its own track.
+The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits.
 
-Back up older songs before switching banks. The new bank replaces the seven kits after 808 and 909, moves the individual presets and reassigns some HIT numbers. Older songs may play different sounds.
+Select a key and turn **HIT** to assign any of the 135 sounds. HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
+
+The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–575 ms and the crashes run 590–770 ms. Forward open hats and the electronic 808 and 909 cymbals retain tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
+
+Back up songs before updating. Version 0.1.3 preserves the kit order, the 54 individual presets and the original HIT lock numbers from 0.1.2. Some kits have new default sounds and earlier recordings have different tails. Earlier versions do not know the new HIT numbers.
 
 ### Kit step sequencing
 

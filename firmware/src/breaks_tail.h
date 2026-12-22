@@ -10,9 +10,8 @@ static uint32_t brk_tail_frames(uint32_t hit)
     uint32_t frames=hundredths*(FS*60u/100u)/(uint32_t)clamp(control_global(G_BPM),20,300);
     if(slot==7u)return frames>FS*84u/100u?FS*84u/100u:frames;
     /* Bound the cubic release at both tempo extremes. The packed counters
-     * hold at most 65535 frames. Dry articulations share recorded data. */
-    frames=(uint32_t)clamp((int32_t)frames,FS*7/10,FS*14/10);
-    return hit==BRK_DRY_RIDE || hit==BRK_DRY_CRASH?frames*2u/3u:frames;
+     * hold at most 65535 frames. */
+    return (uint32_t)clamp((int32_t)frames,FS*7/10,FS*14/10);
 }
 
 /* Gain proportional to sin(pi*x/2), approximated by a quadratic in Q14.
@@ -29,7 +28,7 @@ static __attribute__((noinline)) void brk_overlap(a_voice_t *s,brk_play_t *b,int
     if(h->slot!=7u) {
         /* Let the strike and wash develop. Keep the final block clear of
          * the baked fade even at +36. Electronic hits have longer fades. */
-        join=b->hit<22u?len*9u/10u:len-384u;
+        join=len*9u/10u;
         width=len/4u;
         if(width>2048u)width=2048u;
     }

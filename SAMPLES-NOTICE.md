@@ -55,8 +55,12 @@ Drum samples provided by DrumGizmo.org. Keep this credit wherever performance cr
 
 Cinder, Lagoon, Knuckles, Vector and Lattice denote original synthesized hits made with oscillators, resonant modes and noise. The same source table identifies any recorded hits used alongside them. The 909 crash is also synthesized.
 
-The acoustic hits were selected from the Ultimate Synth libraries. Changes across the bank include microphone mixing, trimming, mono conversion, retuning, filtering, saturation, fades, level balancing and conversion to 22.05 kHz 4-bit IMA ADPCM. Round, Deep, Tape, Cut, Air, Snap, Dry and Box denote processed variations. Forward open hats, rides and crashes use overlapping slices of the same recording during playback.
+The acoustic hits were selected from the Ultimate Synth libraries. Changes across the bank include microphone mixing, trimming, mono conversion, retuning, filtering, saturation, fades, level balancing and conversion to 22.05 kHz 4-bit IMA ADPCM. Round, Deep, Tape, Cut, Air, Snap, Dry and Box denote processed variations.
 
-Acoustic rides come from Big Rusty Drums and FreePats. Acoustic crashes come from MuldjordKit and FreePats. These longer excerpts have a level-adjusted tail and a short end fade. RUSTY Dry on the ride and MULDJORD Dry on the crash reuse the respective recording with a shorter playback envelope. The 808 and 909 use their existing stored cymbals. The [per-key source table](assets/kit-sources.csv) includes the shared articulations.
+### Recordings in version 0.1.3
+
+- HIT 128 and 129 are Aasimonster and Gogodze Phu snares. HIT 130 and 131 are VCSL and Gogodze Phu closed hats. HIT 132 and 133 are Aasimonster and VCSL pedal hats. HIT 134 is an Aasimonster rim and HIT 135 is a VCSL snare ghost note.
+- The acoustic rides use Big Rusty Drums, FreePats and Virtuosity Drums. The crashes use MuldjordKit, FreePats and Big Rusty Drums. The acoustic cymbals use longer excerpts with a final fade and no loop.
+- New hits were high-pass filtered, converted to mono, cropped, faded, levelled and encoded as above. Some existing hits have quiet ends shortened and faded. The 808 and 909 recordings are unchanged. Open hats and electronic rides and crashes use overlapping slices during forward playback.
 
 Keep this notice, the source table and the licence links with copies. Sample licences apply to the identified recordings. The firmware code has its own [licence](LICENSE).

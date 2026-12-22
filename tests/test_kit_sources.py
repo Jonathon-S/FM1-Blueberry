@@ -21,15 +21,23 @@ def test_kit_sources():
         assert not (source == "MULDJORD" and role == "9")
         pool.append(source + shape)
     assert len(kits) == len(names) == len(keys) == 59
-    assert len(pool) == 127 and {h for row in keys for h in row} == set(range(127))
+    assert len(pool) == 135 and {h for row in keys for h in row} == set(range(135))
     for i, (row, name, hits) in enumerate(zip(kits, names, keys), 1):
         assert len(hits) == 11
         assert row == [str(i), name.removesuffix(" KIT"), *(pool[h] for h in hits)]
     assert kits[2][2:] == ["MULDJORD"] * 8 + ["RUSTY", "MULDJORD", "MULDJORD"]
     assert kits[3][2:] == ["FREEPATS"] * 11
-    assert pool[52] == "MULDJORD Dry" and pool[62] == "RUSTY Dry"
-    assert {row[10] for row in kits} == {"808", "909", "RUSTY", "RUSTY Dry", "FREEPATS"}
-    assert {row[11] for row in kits} == {"808", "909", "MULDJORD", "MULDJORD Dry", "FREEPATS"}
+    assert pool[127:] == ["MONSTER","PHU","VCSL","PHU","MONSTER","VCSL","MONSTER","VCSL"]
+    entries = re.findall(r"^    \{([\d,]+)\},", data, re.M)
+    audio = bytes(map(int, re.findall(r"\d+", data.split("BRK_ADPCM[")[1].split("{")[1])))
+    samples = set()
+    for i, entry in enumerate(entries):
+        off, n, _, _, slot, _ = map(int, entry.split(","))
+        samples.add(audio[off:off+(n+1)//2])
+        assert all(row[slot] == i for row in keys if i in row)
+    assert len(samples) == len(entries) == len(pool)
+    assert {row[10] for row in kits} == {"808", "909", "RUSTY", "CLUB", "FREEPATS"}
+    assert {row[11] for row in kits} == {"808", "909", "MULDJORD", "RUSTY", "FREEPATS"}
     notice = (ROOT / "SAMPLES-NOTICE.md").read_text().upper()
     for label in pool:
         assert all(word.upper() in notice for word in label.split()), label
