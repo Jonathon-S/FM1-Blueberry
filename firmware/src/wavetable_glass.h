@@ -6,7 +6,7 @@
  * No extra RAM: the five oscillator phases reuse voice fields only a wavetable or ATMO voice uses. */
 typedef struct {
     preset_t preset;
-    int16_t mod[MOD_COUNT];       /* as A_PRESET_MOD: linear vibrato depth, converted on load */
+    uint8_t mod[MOD_COUNT];       /* as A_PRESET_MOD: linear vibrato depth, converted on load */
     wt_patch_t env;               /* amplitude envelope and gain, as a wavetable recipe's */
     uint32_t ratio[4];            /* partial frequency / note frequency, Q16; 0 = unused */
     uint16_t level[4];            /* Q15; the levels sum to at most 1 */

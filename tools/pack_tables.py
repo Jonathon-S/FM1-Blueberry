@@ -7,17 +7,17 @@ import shutil
 # from this build still has a reserved slot. ld rejects a backwards move.
 SLOTS = {
     'crt0': ['MINI_MASTER_POLE'],
-    'mix_block': ['A_PRESET_TRIM'],
-    'additive_render': ['A_PRESETS_1', 'A_PRESETS_8'],
-    'mini_play_onsets': ['A_PRESETS_2'],
+    'mix_block': ['A_PRESET_TRIM_DATA', 'WT_BITS'],
+    'additive_render': ['A_PRESETS_1', 'A_PRESETS_8', 'A_PRESETS_3'],
+    'mini_play_onsets': ['A_PRESETS_2', 'WT_BODY_GAIN'],
     'mix_units': ['FONT_M_DATA', 'BRK_KIT_HIT'],
     'mini_midi': ['A_RECIPE_MAP'],
-    'fm1_alnk0_irq': ['A_PRESET_GLIDE', 'WT_HOME_GAIN_ACTIVE'],
+    'fm1_alnk0_irq': ['A_PRESET_GLIDE_DATA', 'A_PRESETS_7', 'WT_HOME_GAIN_ACTIVE'],
     'mini_locks_step': ['MINI_EXP2_NEG'],
     'mini_param_at_base': ['WT_MIP_FIRST'],
     'mini_record_next_bar': ['A_PRESETS_4'],
     'mini_vel_note': ['FONT_S_BW'],
-    'mini_keys': ['A_PRESET_MOD', 'A_PRESETS_10'],
+    'mini_keys': ['A_PRESET_MOD_DATA', 'A_PRESETS_10', 'WT_HOME_TABLES', 'WT_HOME_GAIN', 'WT_HOME_DEPTH_MAX'],
 }
 
 

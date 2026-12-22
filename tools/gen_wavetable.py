@@ -120,3 +120,6 @@ visible_mod()
 # The new88 waves after BASIC and the HOME tables (existing table entries verbatim).
 from new88_presets import append_waves
 append_waves()
+
+from compact_bank import compact
+compact(S)

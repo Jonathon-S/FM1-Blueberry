@@ -8,19 +8,18 @@ static int wt_endpoints_available(uint32_t engine){return engine<NENGINES && eng
 /* Flash-only factory table. Songs and voices store recipe indices. The
  * wavetable generator does not emit additive oscillator or partial rows. */
 typedef struct {
-    uint32_t drive,noise_decay,noise_release;
+    uint16_t noise_decay,noise_release;
     uint16_t gain,noise_sustain;
     a_band_t noise_band;
-    uint8_t count,vcount,kind,tone,res,filter;int8_t noise_color;
-    uint8_t rate,root,compact;
+    uint8_t tone,filter;int8_t noise_color;uint8_t compact;
 } a_recipe_t;
-_Static_assert(sizeof(a_recipe_t)==32,"factory recipe flash budget");
+_Static_assert(sizeof(a_recipe_t)==16,"factory recipe flash budget");
 
 #include "additive_presets.h"
 #include "additive_percussion.h"
 #include "wavetable_bank.h"
 _Static_assert(NELEM(WT_OFFSET)==WT_BASE_WAVES,"bank and selectors agree");
-typedef struct {uint32_t attack;uint16_t decay,sustain,release,noise,gain;uint8_t wave,oneshot;int8_t tuning;uint8_t sweep,texture_mode,texture_rate;} wt_patch_t;
+typedef struct {uint16_t attack,decay,sustain,release,noise,gain;uint8_t wave,oneshot;int8_t tuning;uint8_t sweep,texture_mode,texture_rate;} wt_patch_t;
 #include "wavetable_patches.h"
 #define ATMO_TEXTURE_CHECKPOINT(i) CPU1_CHECKPOINT(41,i)
 #include "wavetable_texture.h"
@@ -246,7 +245,7 @@ static void additive_render(track_t *t,voice_t *v,int32_t *out,uint32_t n,const 
     }
     int32_t amp=s->last_gain*32,da=gain-s->last_gain;s->last_gain=gain;
     int32_t home_value=home.value;
-    const wt_home_table_t *profile=&WT_HOME_TABLES[t->engine%11u][p->wave];
+    const wt_home_table_t *profile=&WT_HOME_TABLES[s->recipe];
     int32_t mix[CTL];
     wt_reader_t base={0},prior={0},alternate[2]={{0}};
     uint32_t anchor_phase[2]={0};int32_t anchor_gain[2]={0};
@@ -257,8 +256,8 @@ static void additive_render(track_t *t,voice_t *v,int32_t *out,uint32_t n,const 
                 /* The truncated linear ramp stays between its endpoints; zero reads side0. */
                 if(k ? !(home.value>0 || home.target>0) : !(home.value<=0 || home.target<=0))continue;
                 uint32_t selected=(s->motion>>(WT_ENDPOINT_BITS*k))&WT_ENDPOINT_MASK;
-                if(selected){uint32_t wave=selected-1u;const wt_custom_pair_t *pair=&WT_CUSTOM_PAIRS[p->wave][wave];
-                    uint32_t other_mip=wt_mip(inc,wave);alternate[k]=wt_reader(wave,other_mip);anchor_phase[k]=(uint32_t)pair->phase<<25;anchor_gain[k]=pair->gain;
+                if(selected){uint32_t wave=selected-1u;const wt_custom_row_t *row=&WT_CUSTOM_PAIRS[p->wave];
+                    uint32_t other_mip=wt_mip(inc,wave);alternate[k]=wt_reader(wave,other_mip);anchor_phase[k]=(uint32_t)row->phase[wave]<<25;anchor_gain[k]=row->gain[wave];
                     if(wave!=p->wave && (mip || other_mip)){
                         const wt_custom_norm_t *a=&WT_CUSTOM_NORM[p->wave][mip],*b=&WT_CUSTOM_NORM[wave][other_mip];
                         anchor_gain[k]=wt_custom_gain(a,b);}

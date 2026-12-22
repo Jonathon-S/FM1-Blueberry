@@ -206,7 +206,7 @@ static void apply_preset_to(track_t *t, uint32_t pi)
         preset_extras(t->p,p);
         for(i=0;i<4;i++)t->p[P_AMODE+i]=p->arp[i]?p->arp[i]-1:TP[P_AMODE+i].def;
     }
-    if(pi<NELEM(WT_CATALOGUE_RANGES[0]))wt_catalogue_apply(t,t->eng_req,pi);   /* the catalogue covers the generated banks; extra presets have none */
+    if(pi<e->npresets)wt_catalogue_apply(t,t->eng_req,pi);   /* the catalogue covers the generated banks; extra presets have none */
     if(t->eng_req==ENGI_PERC || t->eng_req==ENGI_METAL) {
         /* DEC starts at the recipe's own decay: the same curve once AENV takes over. */
         t->p[P_DEC]=(int16_t)mini_env_step(65536u-2u*wt_patch_for(t->eng_req,(uint32_t)t->p[P_E7])->decay);
@@ -1035,7 +1035,7 @@ static uint32_t mini_wave_recipe(void)
 static uint32_t mini_wave_choice(uint32_t side,uint32_t recipe)
 {
     uint32_t choice=(uint32_t)clamp(mini_wave_shown(P_WAVE_A+side),0,WT_BASE_WAVES);
-    const wt_home_table_t *p=&WT_HOME_TABLES[TSEL->eng_req][WT_PATCHES[recipe].wave];
+    const wt_home_table_t *p=&WT_HOME_TABLES[recipe];
     return choice?choice-1u:side?p->bright:p->soft;
 }
 static int32_t mini_wave_cycle(uint32_t wave,uint32_t phase)
@@ -1087,8 +1087,8 @@ static void mini_move_preview(uint32_t refresh)
     if(!refresh && shown_position==position && shown_recipe==recipe && shown_pair==pair)return;
     shown_position=position;shown_recipe=recipe;shown_pair=pair;
     uint32_t side=position>0,wave=mini_wave_choice(side,recipe),choice=side?b:a,phase;
-    int32_t gain;const wt_home_table_t *profile=&WT_HOME_TABLES[TSEL->eng_req][base];
-    if(choice){const wt_custom_pair_t *p=&WT_CUSTOM_PAIRS[base][wave];phase=(uint32_t)p->phase<<25;gain=p->gain;}
+    int32_t gain;const wt_home_table_t *profile=&WT_HOME_TABLES[recipe];
+    if(choice){const wt_custom_row_t *row=&WT_CUSTOM_PAIRS[base];phase=(uint32_t)row->phase[wave]<<25;gain=row->gain[wave];}
     else{phase=profile->phase[side];gain=profile->gain[side];}
     cv_begin(120,36,C_BLACK);cv_rect(2,0,116,36,C_LINE);cv_rect(3,1,114,34,C_BLACK);
     int32_t previous=0,amount=position<0?-position:position;
