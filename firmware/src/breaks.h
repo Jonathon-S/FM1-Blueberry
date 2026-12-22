@@ -197,9 +197,9 @@ static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t
     int32_t y[CTL];
     uint32_t step=brk_step(t->p[P_TRANS]+(int32_t)s->velocity-128);
     uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):MINI_FAR(brk_stream)(&b,step,y,n);
-    /* The six acoustic cymbals play their full recorded decay exactly once. */
+    /* Only short open hats beyond the two electronic kits use overlapping tails. */
     uint32_t slot=BRK_HITS[b.hit].slot;
-    if(!(s->pad[0]&BRK_REV) && (slot==7u || (b.hit<22u && slot>=8u && slot<=9u)))
+    if(!(s->pad[0]&BRK_REV) && slot==7u && b.hit>=2u*BRK_KEYS)
         MINI_FAR(brk_overlap)(s,&b,y,step,n);
     s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(s->random&0xffff0000u)|(uint16_t)b.prev;s->mip=b.idx;
     static tsvf_t lp0;if(!lp0.a1)tsvf_coef(&lp0,BRK_CUT,40);   /* the anti-image low-pass, fully open: computed once */

@@ -293,7 +293,7 @@ static void categories(void)
     assert(trk[2].eng_req==ENGI_PERC && str_eq(mini_preset_name(&trk[2]),"MULDJORD"));
 }
 /* Run every waveform through the actual voice, including both pitch limits.
- * Only the three cymbal roles may outlive their source. REV remains a one-shot. */
+ * Only short open hats from the other kits may outlive their source. REV remains a one-shot. */
 static void tails(void)
 {
     track_t *t=&trk[0];voice_t v={0};a_voice_t *s=&a_voices[0];
@@ -309,9 +309,9 @@ static void tails(void)
             *s=(a_voice_t){.live=1,.stage=1,.velocity=128,.home_colour=32767,.mip=b.idx,
                 .pad={BRK_ON|(rev?BRK_REV:0u)},.previous_mip=h,.morph=b.pred,
                 .motion=rev?(hit->samples-1u)<<16:b.pos};
-            /* A natural crash at -36 can exceed eight seconds. Check its exact
+            /* The long 808 cymbal at -36 exceeds twelve seconds. Check its exact
              * pitched length, including the final partial render block. */
-            unsigned natural=cymbal && hit->slot!=7u && h>=22u;
+            unsigned natural=cymbal && (hit->slot!=7u || h<22u);
             uint32_t step=brk_step(t->p[P_TRANS]);
             uint32_t frames=(((uint32_t)hit->samples<<16)+step-1u)/step;
             unsigned overlaps=0,swaps=0,post=0;
@@ -322,8 +322,6 @@ static void tails(void)
                 if(natural && !rev)assert(s->age<frames+CTL);
                 else assert(s->age<FS*7u);
                 if(!rev)assert(s->motion<=hit->samples+1u);
-                if(!mode && !overlaps && (s->random&0xff0000u) && hit->slot>=8u)
-                    assert(s->age>=hit->samples); /* First half plays straight through. */
                 overlaps+=!!(s->random&0xff0000u);
                 swaps+=s->motion<old && !rev;
                 post+=s->age>hit->samples*2u && v.peak>0;
@@ -338,9 +336,9 @@ static void tails(void)
         }
     }
     song.g[G_BPM]=120;
-    assert(brk_tail_frames(7)==14994u && brk_tail_frames(9)==55566u);
-    song.g[G_BPM]=20;assert(brk_tail_frames(7)==37044u && brk_tail_frames(9)==61740u);
-    song.g[G_BPM]=300;assert(brk_tail_frames(8)==30870u);
+    assert(brk_hat_tail_frames()==14994u);
+    song.g[G_BPM]=20;assert(brk_hat_tail_frames()==37044u);
+    song.g[G_BPM]=300;assert(brk_hat_tail_frames()==5997u);
     song.g[G_BPM]=120;
 }
 static void clear_hit_prompt(void)

@@ -4,9 +4,11 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 ## Download and install
 
-**Flash chip compatibility:** Blueberry 0.1.3 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+[![Download the latest FM1 Blueberry firmware](assets/download-firmware.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc)
 
-1. Download `FM1-Blueberry.fwsc` from the assets on the [FM1 Blueberry Releases page](https://github.com/Jonathon-S/FM1-Blueberry/releases).
+**Flash chip compatibility:** Blueberry 0.1.4 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+
+1. [Download `FM1-Blueberry.fwsc`](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc). See [release notes and previous versions](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
 3. In M-Flasher, use **FLASH FIRMWARE** (FIRMWARE mode), choose `FM1-Blueberry.fwsc`, and follow the prompts.
 
@@ -301,9 +303,11 @@ Each of the 11 keys has a different combination of source and tuning across the 
 
 Select a key and turn **HIT** to assign any of the 135 sounds. Choosing a different hit uses its original tuning. Returning to the default restores the kit tuning. HIT 128–135 add two snares, two closed hats, two pedal hats, a rim and a ghost note. Try CARBON for the Monster snare and pedal hat, COAST for the Phu snare and closed hat, or WHARF for both VCSL hats.
 
-The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–780 ms and the crashes run 590–1,080 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms. Forward open hats and the electronic 808 and 909 cymbals retain tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
+The three acoustic rides and three acoustic crashes play their recorded decay once. At the original pitch the rides run 415–780 ms and the crashes run 590–1,080 ms. MULDJORD pairs the longest ride and crash. HIT 128–129 retain 300 and 260 ms of the two snare recordings. The closed hats on HIT 130–131 last 190 and 175 ms, and the pedal hats on HIT 132–133 last 95 and 135 ms.
 
-Back up songs before updating. Version 0.1.3 preserves the kit order, the 54 individual presets and the original HIT lock numbers from 0.1.2. Some kits have new default sounds and earlier recordings have different tails. Earlier versions do not know the new HIT numbers.
+The 808 and 909 hats, rides and crashes now play once at their original tuning, including when you assign the same hits to another kit at zero transposition. The 808 crash fades over its final 240 ms and lasts 1.60 seconds. The 909 ride lasts 1.15 seconds and its synthesized crash lasts 1 second. Only the other kits’ short open hat recordings use tempo-dependent overlapping tails. A closed or pedal hat cuts off an open hat on its own track.
+
+Back up songs before updating. Version 0.1.4 preserves the kit order, all 54 individual presets and the HIT numbers from 0.1.3. Songs using kit defaults can sound different because of the new decays, tuning and cymbal choices.
 
 ### Kit step sequencing
 

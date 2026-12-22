@@ -40,8 +40,15 @@ def test_kit_sources():
     entries = re.findall(r"^    \{([\d,]+)\},", data, re.M)
     audio = bytes(map(int, re.findall(r"\d+", data.split("BRK_ADPCM[")[1].split("{")[1])))
     # HIT numbers are one based. A loop cannot substitute for the recorded length.
-    lengths_ms = {31: 780, 32: 1080, 42: 520, 43: 690, 53: 590, 63: 415,
+    lengths_ms = {6: 110, 7: 40, 8: 240, 9: 900, 10: 1600,
+                  17: 150, 18: 310, 19: 550, 20: 1150, 21: 1000,
+                  31: 780, 32: 1080, 42: 520, 43: 690, 53: 590, 63: 415,
                   128: 300, 129: 260, 130: 190, 131: 175, 132: 95, 133: 135}
+    import hashlib
+    provenance = json.loads((ROOT / 'assets/fischer808/provenance.json').read_text())
+    size = int(entries[11].split(',')[0])
+    assert size == provenance['adpcm_bytes']
+    assert hashlib.sha256(audio[:size]).hexdigest() == provenance['adpcm_sha256']
     samples = set()
     for i, entry in enumerate(entries):
         off, n, _, _, slot, _ = map(int, entry.split(","))

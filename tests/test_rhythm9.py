@@ -25,8 +25,8 @@ def test_rhythm9():
         else:
             assert credit == "JGB " + src
             assert f"https://freesound.org/people/altemark/sounds/{src}/" in notice
-    # Hash of the eleven encoded hits in the auditioned Rhythm 9 bank.
-    assert audio.hexdigest() == "82b4ee59217985d7ffe8a3bb2920cb0702b5271e0868fdcaa63f62cc6d351485"
+    # Hash of the eleven encoded hits in the natural-decay Rhythm 9 bank.
+    assert audio.hexdigest() == "cecf27e5cee5d09a5ba2dbb84597208e755e5f38860c952e2dfceb9bc9a4ee86"
     for name in ("Janne G:son Berg", "altemark", "TR-909 JGB"):
         assert name in sounds and name in notice
     assert "CC BY 4.0" in sounds and "creativecommons.org/licenses/by/4.0/" in notice
