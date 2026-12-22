@@ -4,7 +4,7 @@
 #define main minimal_controls_main
 #include "minimal_test.c"
 #undef main
-static const char *const KITS[BRK_KIT_COUNT]={"808 KIT","909 KIT","AMEN","FUNKY","DUSTY","CRATE","DNB","TIGHT","LOFI"};
+static const char *const KITS[BRK_KIT_COUNT]={"808 KIT","909 KIT","MULDJORD","FREEPATS","RUSTY","SWIRLY","UNRULY","CLUB","DRS","CINDER","CEDAR","BONE","WHARF","SPRING","FELT","CARBON","FINCH","BRICK","COAST","CROWN","METRO","LINEN","DUSK","CHALK","GRAVEL","STITCH","HONEY","ORBIT","DOCK","MIST","ZINC","BLOOM","RUST","PULSE","AMBER","STONE","TIDE","STATIC","GLASS","VELVET","CANYON","MOSS","PEARL","SAND","FLEET","DUST","BRASS","RAIN","SILK","JET","MINT","EMBER","GRIT","CLOUD","NOIR","BIRCH","TIN","VINYL","FROST"};
 static double energy(uint32_t blocks)
 {double e=0;for(uint32_t b=0;b<blocks;b++){block();for(uint32_t j=0;j<CTL*2;j++){assert(audio[j]>-32767 && audio[j]<32767);e+=(double)audio[j]*audio[j];}}return e;}
 static uint32_t live_voices(const track_t *t)
@@ -31,7 +31,7 @@ static void lists(void)
 /* brk_stream equals the hit-pool renderer (break-hits-20261205/scripts/adpcm.c ad_play) on a whole hit. */
 static void decoder(void)
 {
-    for(uint32_t h=0;h<BRK_POOL;h+=11u) {
+    for(uint32_t h=0;h<BRK_POOL;h++) {
         const brk_hit_t *x=&BRK_HITS[h];const uint8_t *pk=BRK_ADPCM+x->off;
         int32_t pred=0,idx=x->idx0,prev=0,cur,frac=0;uint32_t pos=1,done=0;
         #define STEP(code) do{int32_t st=BRK_STEPS[idx],d=st>>3;if((code)&4)d+=st;if((code)&2)d+=st>>1;if((code)&1)d+=st>>2;\
@@ -55,7 +55,7 @@ static void decoder(void)
 static void reverse(void)
 {
     static int32_t truth[50000];
-    for(uint32_t h=0;h<BRK_POOL;h+=7u) {
+    for(uint32_t h=0;h<BRK_POOL;h++) {
         const brk_hit_t *x=&BRK_HITS[h];const uint8_t *pk=BRK_ADPCM+x->off;brk_play_t d={0};d.idx=x->idx0;
         for(uint32_t k=0;k<x->samples;k++){truth[k]=brk_adpcm(&d,(pk[k>>1]>>((k&1)*4))&15);
             if(k%BRK_CHK_SPACING==0 && k+1<x->samples)assert(1);}
@@ -70,7 +70,7 @@ static void play(void)
     assert(TSEL->eng_req==ENGI_PERC && TSEL->preset==A_PRESET_COUNT_9 && mini_track_category(TSEL)==MINI_CAT_BREAKS);
     assert(str_eq(mini_preset_name(TSEL),"808 KIT") && brk_track_kit(TSEL)==1u);
     turn(EN_PRESET,1);assert(str_eq(mini_preset_name(TSEL),"909 KIT"));
-    turn(EN_PRESET,-2);assert(str_eq(mini_preset_name(TSEL),"LOFI") && TSEL->eng_req==ENGI_PERC);
+    turn(EN_PRESET,-2);assert(str_eq(mini_preset_name(TSEL),"FROST") && TSEL->eng_req==ENGI_PERC);
     /* Knobs: HOME TONE and HIT; no WAVE endpoints, MOVE, GLIDE or DRIFT. */
     assert(str_eq(additive_desc_for(ENGI_PERC,(uint32_t)TSEL->p[P_E7],0)->label,"TONE") && TSEL->p[P_E0]==64);   /* the DJ filter, neutral */
     assert(!wt_param_enabled(ENGI_PERC,(uint32_t)TSEL->p[P_E7],P_WAVE_A) && wt_track_param_hidden(TSEL,P_MOVE_RATE) && wt_track_param_hidden(TSEL,P_E5));
@@ -87,7 +87,7 @@ static void play(void)
             uint32_t h=BRK_KIT_HIT[k][key];assert(brk_level(k,key,h,40)*100<brk_level(k,key,h,127)*70);   /* the curve: -3.7 dB at 40 */
         }
     }
-    /* Chokes by key (FUNKY): 1-2 kicks choke each other, 6-8 hats choke each other, the others only themselves. */
+    /* Chokes by key (FREEPATS): 1-2 kicks choke each other, 6-8 hats choke each other, the others only themselves. */
     apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,3));render(16);
     trk_note_on(TSEL,48,127);block();assert(live_voices(TSEL)==1u);
     trk_note_on(TSEL,49,127);render(2);assert(live_voices(TSEL)==1u);              /* kick B chokes kick A */
@@ -118,7 +118,7 @@ static void play(void)
     assert(mini_category_of(trk[4].eng_req,trk[4].preset)==MINI_CAT_BREAKS);
     song.sel=4;apply_preset_selected(TSEL,mini_preset_fixed_at(MINI_CAT_BREAKS,1));assert(!ms.brk_hit[4][2]);
 }
-/* HIT as a step lock: recording writes P_E1 = 1 + key * 64 + hit; that key plays it on that step, the others their own. */
+/* HIT as a step lock: recording writes P_E1 = 1 + key * 128 + hit; that key plays it on that step, the others their own. */
 static void hit_locks(void)
 {
     mini_stop();memset(ms.event,0,sizeof ms.event);mini_reindex();
@@ -251,12 +251,49 @@ static void categories(void)
     assert(MINI_START_CATEGORIES[MINI_CAT_BREAKS+1u]);
     ms.startup_category[2]=MINI_CAT_BREAKS+1u;ms.startup_preset[2]=3;
     memset(ms.event,0,sizeof ms.event);mini_power_on();
-    assert(trk[2].eng_req==ENGI_PERC && str_eq(mini_preset_name(&trk[2]),"AMEN"));
+    assert(trk[2].eng_req==ENGI_PERC && str_eq(mini_preset_name(&trk[2]),"MULDJORD"));
+}
+/* Run every waveform through the actual voice, including both pitch limits.
+ * Only the three cymbal roles may outlive their source. REV remains a one-shot. */
+static void tails(void)
+{
+    track_t *t=&trk[0];voice_t v={0};a_voice_t *s=&a_voices[0];
+    vmod_t m={.amp1=32767};
+    const int pitch[]={0,-36,36,7};
+    for(unsigned h=0;h<BRK_POOL;h++) {
+        const brk_hit_t *hit=&BRK_HITS[h];
+        unsigned cymbal=hit->slot>=7u && hit->slot<=9u;
+        for(unsigned mode=0;mode<(cymbal?5u:1u);mode++) {
+            unsigned rev=mode==4u;
+            t->p[P_TRANS]=pitch[mode%4u];song.g[G_BPM]=mode==1u?300:120;
+            brk_play_t b;brk_start(&b,h);
+            *s=(a_voice_t){.live=1,.stage=1,.velocity=128,.home_colour=32767,.mip=b.idx,
+                .pad={BRK_ON|(rev?BRK_REV:0u)},.previous_mip=h,.morph=b.pred,
+                .motion=rev?(hit->samples-1u)<<16:b.pos};
+            unsigned overlaps=0,swaps=0,post=0;
+            while(s->live) {
+                int32_t y[CTL]={0};unsigned old=s->motion;
+                brk_render(t,&v,s,y,CTL,&m);
+                assert(s->age<FS*7u && s->mip<=88u);
+                if(!rev)assert(s->motion<=hit->samples+1u);
+                overlaps+=!!(s->random&0xff0000u);
+                swaps+=s->motion<old && !rev;
+                post+=s->age>hit->samples*2u && v.peak>0;
+            }
+            if(cymbal && !rev) {
+                assert(overlaps && swaps && s->env && !(uint16_t)s->env);
+                if(!mode)assert(post && s->last_gain==0);
+            } else assert(!overlaps && !swaps && !s->env && post<=1u);
+        }
+    }
+    song.g[G_BPM]=120;
+    assert(brk_tail_frames(7)==14994u && brk_tail_frames(9)==34398u);
+    song.g[G_BPM]=20;assert(brk_tail_frames(9)==37044u);
 }
 int main(void)
 {
     panel_init();settings_init();mini_init();ms.preset_order=0;
-    lists();decoder();reverse();play();hit_locks();key_seq();singles();kit_filter();kick_notes();rev_direction();categories();
+    lists();decoder();reverse();play();hit_locks();key_seq();singles();kit_filter();kick_notes();rev_direction();categories();tails();
     printf("PASS breaks: %u kits of 11 keys, %u pool hits, %u B ADPCM; keys, velocity, chokes, HIT swaps and step locks, KEY SEQ, single hits, REV, VOICE chokes, save, ALGORITHM, RANDOM, STARTUP\n",(unsigned)BRK_KIT_COUNT,
            (unsigned)BRK_POOL,(unsigned)sizeof BRK_ADPCM);
     return 0;

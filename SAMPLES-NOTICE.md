@@ -1,12 +1,16 @@
 # Blueberry sample notice
 
+The [kit source table](assets/kit-sources.csv) identifies the source of each of the 59 kits’ 11 keys in playing order. The same credits apply to one-shots, HIT swaps and processed versions. The hit table in [breaks_data.h](firmware/src/breaks_data.h) lists the sources in pool order.
+
+## TR-808
+
 The Fischer TR-808 kit and its eleven source hits use Michael Fischer's TR-808 Sound Sample Set. The TidalCycles distribution identifies CC0 1.0. See the [sample licence](assets/fischer808/CC0-1.0.txt) and [upstream recordings](https://github.com/tidalcycles/sounds-tr808-fischer).
 
 ## Rhythm 9
 
 The 909 KIT uses ten recordings from the [TR-909 JGB pack](https://freesound.org/people/altemark/packs/1643/), sampled by Janne G:son Berg and edited by altemark on Freesound. These recordings are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The crash was synthesized separately.
 
-Blueberry uses the Ultimate Synth Rhythm 9 selection. The recordings were trimmed, converted to mono, resampled to 22.05 kHz, faded, level-adjusted and encoded as 4-bit IMA ADPCM. These credits also cover the individual 909 presets and hits shared with the Tight and DnB kits.
+Blueberry uses the Ultimate Synth Rhythm 9 selection. The recordings were trimmed, converted to mono, resampled to 22.05 kHz, faded, level-adjusted and encoded as 4-bit IMA ADPCM. These credits also cover the individual 909 presets and all kits that reuse these hits.
 
 | Key | Sound | Freesound ID |
 |---|---|---|
@@ -22,4 +26,35 @@ Blueberry uses the Ultimate Synth Rhythm 9 selection. The recordings were trimme
 | 10 | Crash | Synthesized |
 | 11 | Tom | [26603](https://freesound.org/people/altemark/sounds/26603/) |
 
-These licences apply only to the identified samples. The remaining break recordings still require a separate rights review before distribution.
+## Acoustic recordings
+
+Drum samples provided by DrumGizmo.org. Keep this credit wherever performance credits are given for music using the DrumGizmo kits. No endorsement is implied.
+
+## Session recordings under Creative Commons Attribution 4.0 International
+
+[CC BY 4.0 licence and terms](https://creativecommons.org/licenses/by/4.0/)
+
+- DRS — DRSKit by Jes Eiler (DRSDrums) and DrumGizmo.org. [SFZ port by kinwie](https://github.com/sfzinstruments/DrumGizmo.DRSKit).
+- Muldjord — MuldjordKit by Lars Muldjord, DrumGizmo.org. [SFZ port by kinwie](https://github.com/sfzinstruments/DrumGizmo.MuldjordKit).
+- Monster — Aasimonster 2.1 by Deva and Chaot4, [DrumGizmo.org](https://drumgizmo.org/wiki/doku.php?id=kits:the_aasimonster).
+- FreePats — MuldjordKit recorded by Lars Muldjord in 2010 for DrumGizmo.org, adapted by Roberto (zenvoid.org) for [FreePats](https://freepats.zenvoid.org/Percussion/acoustic-drum-kit.html), version 2020-10-18.
+
+## Public domain dedications
+
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- Rusty — Karoryfer [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums).
+- Swirly — Karoryfer [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums).
+- Unruly — Karoryfer [Unruly Drums](https://github.com/sfzinstruments/karoryfer.unruly-drums).
+- Phu — Karoryfer [Gogodze Phu Vol II](https://github.com/sfzinstruments/karoryfer.gogodze-phu-vol-ii).
+- Club — [Virtuosity Drums](https://versilian-studios.com/virtuosity-drums/) by Versilian Studios, performed by Austin McMahon at Virtuosity Musical Instruments, Boston. Version 0.925, mid microphone.
+- VCSL — Versilian [Community Sample Library](https://github.com/sgossner/VCSL).
+- Franken — the only selected hit is the Unruly tom from that composite kit.
+
+## Original synthesis and processing
+
+Cinder, Lagoon, Knuckles, Vector and Lattice denote original synthesized hits made with oscillators, resonant modes and noise. The same source table identifies any recorded hits used alongside them. The 909 crash is also synthesized.
+
+The acoustic hits were selected from the Ultimate Synth libraries. Changes across the bank include microphone mixing, trimming, mono conversion, retuning, filtering, saturation, fades, level balancing and conversion to 22.05 kHz 4-bit IMA ADPCM. Round, Deep, Tape, Cut, Air, Snap, Dry and Box denote processed variations. Forward open hats, rides and crashes use overlapping slices of the same recording during playback.
+
+Keep this notice, the source table and the licence links with copies. Sample licences apply to the identified recordings. The firmware code has its own [licence](LICENSE).

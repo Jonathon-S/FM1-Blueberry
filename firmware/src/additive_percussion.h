@@ -8,7 +8,7 @@ static uint32_t a_source_category(uint32_t engine){return engine;}
 #define WT_GLASS_COUNT (WT_GLASS_SHIPPED+96u)
 /* BREAKS kits (breaks.h) are PERC-engine presets and selectors after its generated bank. */
 #define BRK_ENGINE ENGI_PERC
-#define BRK_KIT_COUNT 9u   /* breaks_data.h BRK_KITS_IN_DATA */
+#define BRK_KIT_COUNT 59u   /* breaks_data.h BRK_KITS_IN_DATA */
 #define BRK_SINGLE_COUNT 54u   /* breaks_data.h BRK_SINGLES_IN_DATA: the clean stored hits offered as single-hit presets, after the kits */
 #define A_EXTRA_COUNT(e) ((e)==WT_GLASS_ENGINE?WT_GLASS_COUNT:(e)==BRK_ENGINE?BRK_KIT_COUNT+BRK_SINGLE_COUNT:0u)
 static uint32_t a_extra_count(uint32_t engine){return A_EXTRA_COUNT(engine);}

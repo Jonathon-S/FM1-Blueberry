@@ -6,7 +6,7 @@
  * (B wraps to Kick A); velocity sets its level. Keys 1-2 choke each other and 6-8 choke each other; any other key chokes
  * only itself (a 32-sample fade), with VOICE POLY; with VOICE MONO a new hit chokes every other hit on the track.
  * The choke follows the key, whatever hit HIT puts on it.
- * Single hits (a_brk_single): every stored hit is also a preset of its own (KICK / SNARE / HAT / CLAP / PERC categories,
+ * Single hits (a_brk_single): selected hits also have their own presets (KICK / SNARE / HAT / CLAP / PERC categories,
  * BRK_SINGLE_ROLE), played chromatically from note 60 at its own pitch; POLY rings over, MONO chokes the last one.
  * REV (P_E2, read at note on, lockable): the hit plays backwards. ADPCM only decodes forwards, so each block decodes
  * the few samples it needs from the nearest decoder checkpoint below them (BRK_CHK_*, every 512 samples).
@@ -15,7 +15,7 @@
  * interpolation, then a 2-pole low-pass: 10 kHz against the interpolation images, lower as FLTENV CUT / AMT / the filter LFO
  * close it. HOME TONE is the track's DJ filter.
  * Voice state reuses a_voice_t fields: motion = next code, phase = Q16 fraction, morph = predictor, random = previous
- * (low 16) and current (high 16) sample, mip = ADPCM step index, previous_mip = hit, pad[0] = BRK_ON | key,
+ * sample (low 16) and overlap state (high 16), mip = ADPCM step index, previous_mip = hit, pad[0] = BRK_ON | key,
  * home_colour = level (Q15, up to x2), last_gain = the previous block's gain, stage 4 = choked (fades out over the next block). */
 #include "breaks_data.h"
 _Static_assert(BRK_POOL<128u && BRK_SINGLES_IN_DATA==BRK_SINGLE_COUNT && BRK_KEYS==11u && BRK_KITS_IN_DATA==BRK_KIT_COUNT && FS==44100,"BREAKS tables (HIT locks hold a hit in 7 bits)");
@@ -65,9 +65,19 @@ static void brk_start(brk_play_t *b,uint32_t hit)
     b->cur=brk_adpcm(b,BRK_ADPCM[h->off]&15u);   /* primes the interpolator */
 }
 /* n samples at step (Q16 source samples per output sample); returns 0 once the hit has ended. */
-static uint32_t brk_stream(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n)
+static __attribute__((noinline)) uint32_t brk_stream(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n)
 {
     const brk_hit_t *h=&BRK_HITS[b->hit];const uint8_t *codes=BRK_ADPCM+h->off;uint32_t len=h->samples;
+    /* At concert pitch each ADPCM code gives a midpoint and a whole sample.
+     * Fall through for transposition, odd spans, residual phase or the final block. */
+    if(step==32768u && !b->frac && !(n&1u) && b->pos+n/2u<=len) {
+        for(uint32_t i=0;i<n;i+=2u) {
+            y[i]=(b->prev+b->cur)>>1;y[i+1]=b->cur;
+            uint32_t k=b->pos++;
+            b->prev=b->cur;b->cur=brk_adpcm(b,(codes[k>>1]>>((k&1u)*4u))&15u);
+        }
+        return 1;
+    }
     for(uint32_t i=0;i<n;i++) {
         if(b->pos>len){y[i]=0;continue;}
         b->frac+=step;
@@ -80,6 +90,7 @@ static uint32_t brk_stream(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n)
     }
     return b->pos<=len;
 }
+#include "breaks_tail.h"
 /* Backwards: b->pos is the read position (Q16 source samples), falling by step per output sample. The block's samples
  * come from the checkpoint at or below the lowest one it needs; returns 0 once it reaches the hit's start. */
 #define BRK_REV_WINDOW 136u   /* source samples a block can need: 32 at +36 semitones (step x4) and the interpolation */
@@ -166,7 +177,7 @@ static void brk_note_on(track_t *t,voice_t *v,a_voice_t *s,uint32_t code)
     static uint32_t rng=0x9E3779B9u;rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;   /* REV: each hit reversed with the knob's share */
     uint32_t share=(uint32_t)clamp(t->p[P_E2],0,127),rev=share && (rng>>8)%127u<share && BRK_HITS[hit].samples>2u;
     if(rev)b.pos=(uint32_t)(BRK_HITS[hit].samples-1u)<<16;
-    s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(uint16_t)b.prev|((uint32_t)b.cur<<16);s->mip=b.idx;
+    s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=0;s->mip=b.idx;
     s->previous_mip=(uint8_t)hit;s->pad[0]=(uint8_t)(BRK_ON|(rev?BRK_REV:0u)|key);s->stage=1;
     if(!one)brk_flash[(t-trk)%NTRK][key]=fm1_ms+1u;
     s->home_colour=MINI_FAR(brk_level)(kit,key,hit,v->vel);
@@ -174,11 +185,12 @@ static void brk_note_on(track_t *t,voice_t *v,a_voice_t *s,uint32_t code)
 }
 static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t *s,int32_t *out,uint32_t n,const vmod_t *m)
 {
-    brk_play_t b={s->motion,s->phase,s->morph,(int16_t)(s->random&0xFFFFu),(int32_t)s->random>>16,s->mip,s->previous_mip};
+    brk_play_t b={s->motion,s->phase,s->morph,(int16_t)(s->random&0xFFFFu),s->morph,s->mip,s->previous_mip};
     int32_t y[CTL];
     uint32_t step=brk_step(t->p[P_TRANS]+(int32_t)s->velocity-128);
     uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):brk_stream(&b,step,y,n);
-    s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(uint16_t)b.prev|((uint32_t)b.cur<<16);s->mip=b.idx;
+    if(!(s->pad[0]&BRK_REV) && (uint32_t)BRK_HITS[b.hit].slot-7u<3u)brk_overlap(s,&b,y,step,n);
+    s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(s->random&0xffff0000u)|(uint16_t)b.prev;s->mip=b.idx;
     static tsvf_t lp0;if(!lp0.a1)tsvf_coef(&lp0,BRK_CUT,40);   /* the anti-image low-pass, fully open: computed once */
     /* FLTENV CUT, its envelope (AMT) and the filter LFO move the same low-pass, never above BRK_CUT: per block, as the
      * other engines; fully open (CUT 127, no envelope or LFO) it is exactly the fixed filter. */
@@ -186,7 +198,15 @@ static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t
     if(mod_filter_on(t)){int32_t cut=clamp(mod_filter_cut(t,127)+m->cutoff,0,BRK_CUT);if(cut<BRK_CUT){tsvf_coef(&lpv,cut,40);lpp=&lpv;}}
     const tsvf_t lp=*lpp;
     /* level x the voice's amplitude (LFO, tremolo, fades), ramped from the previous block; a choke fades it to 0 */
-    int32_t a1=(s->home_colour*clamp(m->amp1,0,32767))>>15,a0=s->age?s->last_gain:a1;s->last_gain=a1;   /* the hit starts at full level */
+    int32_t a1=(s->home_colour*clamp(m->amp1,0,32767))>>15,a0=s->age?s->last_gain:a1;   /* the hit starts at full level */
+    if(s->env) {
+        uint32_t left=(uint16_t)s->env,total=s->env>>16;
+        left=left>n?left-n:0u;s->env=(total<<16)|left;
+        uint32_t r=(left<<15)/total;
+        a1=mulq15(a1,(int32_t)(((r*r>>15)*r)>>15));
+        if(!left)more=0;
+    }
+    s->last_gain=a1;
     int32_t g=a0<<10,dg=((a1-a0)<<10)/(int32_t)n,fade=32767,df=s->stage==4u?32767/(int32_t)n:0;
     int32_t last=s->last;uint32_t peak=0;
     for(uint32_t i=0;i<n;i++) {

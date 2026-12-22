@@ -4,7 +4,7 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 ## Download and install
 
-**Flash chip compatibility:** Blueberry 0.1.1 supports the original Puya chip and adds support for the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+**Flash chip compatibility:** Blueberry 0.1.2 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
 
 1. Download `FM1-Blueberry.fwsc` from the assets on the [FM1 Blueberry Releases page](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
@@ -36,7 +36,7 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 ### Sound
 
 - Morphing between two selectable single-cycle waveforms, with adjustable depth and speed
-- 9 drum kits with 11 sounds each
+- 59 drum kits with 11 sounds each, drawn from 127 shared hits
 - 54 individual drum and percussion presets
 - Per-track vibrato, tremolo and filter modulation
 
@@ -290,6 +290,12 @@ SONG plays sections in order. PERFORM loops the current section. In PERFORM, set
 | In **Edit**, tap **OCT−** | Halve the section and keep the first half. |
 | In **Edit**, tap **OCT+** | Double the section by repeating its notes and locks, up to 16 bars. |
 | In **Copy**, tap two keys of the same colour | Copy from source to destination. Black keys copy sections. White keys copy bars in the displayed section. Copy skips muted tracks. Tap the source again or press **OCT−** to cancel. |
+
+### Drum kits
+
+The [kit list](assets/kit-sources.csv) shows the source of each key, including the 808, 909, acoustic, synthesized and hybrid kits. Open hats, rides and crashes fade through overlapping slices of the original hit. The decay follows the tempo when the tail starts and is capped at 840 ms. Reversed hits play once. A closed or pedal hat still cuts off an open hat on its own track.
+
+Back up older songs before switching banks. The new bank replaces the seven kits after 808 and 909, moves the individual presets and reassigns some HIT numbers. Older songs may play different sounds.
 
 ### Kit step sequencing
 

@@ -21,3 +21,5 @@ cc -O1 -g -ffp-contract=off -Ibuild/gen -Ifirmware/src -Ifirmware/hal \
 build/breaks-test
 CORES=2 CHAOS=3 build/breaks-test
 ```
+
+Run the two sample credit checks with `python3 tests/test_rhythm9.py` and `python3 tests/test_kit_sources.py`. Both use the checked-in bank and require no sample library.

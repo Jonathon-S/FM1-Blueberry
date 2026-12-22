@@ -5,7 +5,7 @@
 #endif
 #if FM1_READER && FELUCCA_OTA
 #include "ann_words.h"
-#define ANN_NAME "Blueberry 0.1.1 words " ANN_WORDS_ID
+#define ANN_NAME "Blueberry 0.1.2 words " ANN_WORDS_ID
 #define ANN_MAX 160u
 #define ANN_DATA                           /* .bss */
 #include "announce.c"
