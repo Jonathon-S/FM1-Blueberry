@@ -1,7 +1,7 @@
 {
-  "what": "Turn your FM-1 into an eight-track groovebox with 20-voice polyphony. Build beats with 59 customisable drum kits, layer wavetable synths and lock parameter changes to individual steps. Jump between 11 sections and play 16 pressure-sensitive Punch In FX.",
+  "what": "Blueberry is an eight-track groovebox for the M-VAVE FM-1. It features a wavetable synth, 59 sample-based drum kits and up to 20 voices of polyphony. The sequencer supports 11 sections of up to 16 bars each. Other features include parameter recording, Control All and pressure-sensitive Punch In FX.",
   "kinds": ["groove"],
-  "image": "assets/screenshots/synth.png",
+  "image": "assets/blueberry.png",
   "sounds": "licensed: Michael Fischer's TR-808 via TidalCycles, Karoryfer and Versilian Studios (CC0 1.0). TR-909 JGB by Janne G:son Berg, edited by altemark, DrumGizmo (MuldjordKit, DRSKit, Aasimonster) and FreePats (CC BY 4.0). Modified samples and original synthesis. See SAMPLES-NOTICE.md.",
   "verify": "hub-cc9f97e1"
 }
