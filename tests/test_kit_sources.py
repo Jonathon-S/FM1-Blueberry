@@ -81,7 +81,16 @@ def test_kit_sources():
     notice = (ROOT / "SAMPLES-NOTICE.md").read_text().upper()
     for label in pool:
         assert all(word.upper() in notice for word in label.split()), label
-    sounds = json.loads((ROOT / "fmhub.json").read_text())["sounds"]
+    # The Hub drops the entire card, including its picture, for overlong credits.
+    card = json.loads((ROOT / "fmhub.json").read_text())
+    sounds = card["sounds"]
+    assert len(sounds) <= 300 and 20 <= len(card["what"]) <= 300
+    image = ROOT / card["image"]
+    assert image.stat().st_size <= 300 * 1024
+    png = image.read_bytes()
+    assert png.startswith(b"\x89PNG\r\n\x1a\n") and png[12:16] == b"IHDR"
+    width, height = (int.from_bytes(png[i:i+4], "big") for i in (16, 20))
+    assert 240 <= width == height <= 1024
     assert all(word in sounds for word in ("CC BY 4.0", "CC0", "DrumGizmo", "FreePats",
                                           "Karoryfer", "Versilian", "SAMPLES-NOTICE.md"))
 
