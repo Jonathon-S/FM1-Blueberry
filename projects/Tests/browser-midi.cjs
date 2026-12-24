@@ -41,7 +41,7 @@ module.exports = async function testMidi(page, waitFor, save) {
     await page.click('#connect')
   }
   for (const [mode, pattern] of [['absent',/not found/],['duplicate',/just one/],['denied',/Allow MIDI/],
-      ['disconnect',/disconnected/],['busy',/Stop playback/],['silent',/0\.1\.9/]]) {
+      ['disconnect',/disconnected/],['busy',/Stop playback/],['silent',/FM-1 detected, but no reply.*normal mode.*0\.1\.9/]]) {
     await connect(mode)
     await page.waitForSelector('#status.error')
     assert.match(await page.innerText('#status'),pattern)

@@ -41,12 +41,13 @@ static int mini_save_now(void)
 }
 static void autosave_tick(void)
 {
-    /* Power-on shuffle queues a save even without edits. Flash work blocks
-     * foreground LCD/scope updates, including Puya's program-only writes.
-     * Wait through live keys and FX gaps. Keep Puya's explicit STOP path. */
+    /* STOP used to bypass the quiet check on Puya. Even programming a blank
+     * bank blocks foreground scope updates. Keep the STOP request pending
+     * through releases and delayed echoes. Bound the wait for sustained sound
+     * on Puya only, where the erase can be sliced without muting the output. */
     if (!song.playing && !transport_req &&
-        (MINI_STORE_UNSLICED_ERASE || (MINI_STORE_PREERASE &&
-         !mini_save_stop_pending && (mini_dirty || mini_spare_blank != 1))) &&
+        (MINI_STORE_UNSLICED_ERASE || (MINI_STORE_PREERASE && (mini_dirty || mini_spare_blank != 1))) &&
+        (MINI_STORE_UNSLICED_ERASE || !mini_save_stop_pending || fm1_ms - mini_save_ms < 10000u) &&
         mini_save_audio_live()) return;
     if (MINI_STORE_PREERASE && mini_dirty && flash_ok && !song.playing && !transport_req) {
         if (mini_spare_blank < 0) (void)mini_store_prepare(0);
@@ -60,7 +61,7 @@ static void autosave_tick(void)
             int rc = mini_save_now();
             if (MINI_STORE_UNSLICED_ERASE) audio_resume();
             if (rc == -2) ui_message("SAVE AREA IN USE - RAM ONLY");
-            ui.force = 1;
+            if (rc) ui.force = 1;
             return;
         }
     }
@@ -97,5 +98,5 @@ static void autosave_tick(void)
     int rc = mini_save_now();
     if (hold) audio_resume();
     if (rc == -2) ui_message("SAVE AREA IN USE - RAM ONLY");
-    ui.force = 1;
+    if (rc) ui.force = 1;
 }

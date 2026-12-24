@@ -287,8 +287,19 @@ static void first_crash(unsigned kit, int chip)
     if(!chip){
         mini_spare_blank=-1;audio_last_signal_ms=fm1_ms;initial=flash_reads;
         fm1_ms+=500;autosave_tick();assert(initial==flash_reads);
-        mini_changed();mini_save_stop_pending=1;autosave_tick();
-        assert(mini_generation==2 && !mini_dirty);
+        /* STOP cannot pre-erase or program while a delayed hit is still possible. */
+        mini_changed();mini_save_stop_pending=1;ui.force=0;autosave_tick();
+        assert(flash_reads==initial && mini_dirty && mini_save_stop_pending);
+        fm1_ms+=1499;autosave_tick();assert(flash_reads==initial);
+        fm1_ms++;autosave_tick();
+        for(unsigned j=0;mini_dirty && j<16;j++)autosave_tick();
+        assert(mini_generation==2 && !mini_dirty && !mini_save_stop_pending && !ui.force);
+        /* A continuous sound must not starve the Puya STOP save. */
+        mini_spare_blank=1;mini_changed();mini_save_stop_pending=1;
+        fm1_ms+=9999;audio_last_signal_ms=fm1_ms;autosave_tick();
+        assert(mini_generation==2 && mini_dirty);
+        fm1_ms++;autosave_tick();assert(mini_generation==3 && !mini_dirty);
+        puts("PASS STOP keeps the scope live through tails and saves without a forced redraw");
     }
 }
 

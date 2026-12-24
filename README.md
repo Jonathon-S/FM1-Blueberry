@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/175aff4d-00f2-447b-ae8d-f65b044b22d6
 
 The 63-second demo shows Blueberry 0.1.6 running in the FM-1 emulator. Drum samples provided by DrumGizmo.org. [Sample credits and licences](SAMPLES-NOTICE.md)
 
-**Flash chip compatibility:** Blueberry 0.1.9 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
+**Flash chip compatibility:** Blueberry 0.1.10 supports the original Puya chip and the newer UCUN UC25HQ80. UCUN UC25HQ80 support has been tested in emulation only and has not been tested on physical hardware.
 
 1. [Download `FM1-Blueberry.fwsc`](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc). See [release notes and previous versions](https://github.com/Jonathon-S/FM1-Blueberry/releases).
 2. Open [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). Follow its [connection and backup guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) to enter download mode and save a full flash backup before installing.
@@ -20,7 +20,7 @@ Keep that backup if switching from another firmware. Blueberry can reclaim space
 
 ## Export projects
 
-[![Download Blueberry Projects for Mac](assets/download-projects.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.9/Blueberry-Projects-Mac.zip)
+[![Download Blueberry Projects for Mac](assets/download-projects.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.10/Blueberry-Projects-Mac.zip)
 
 **Mac · Apple silicon · macOS 14 or later**
 
@@ -261,7 +261,7 @@ The buttons are listed left to right across the top row, then the bottom row.
 
 ### PLAY / STOP
 
-Start or stop sequencer playback.
+Start or stop sequencer playback. After Stop, autosave waits for two seconds of quiet. If sound continues, Puya starts saving after ten seconds. UCUN waits for quiet. If you need to power off sooner, save manually and wait for the save to finish.
 
 ### REC
 
@@ -340,7 +340,7 @@ Each drum hit plays once. No drum tail loops or uses a crossfade. The acoustic o
 
 In the 808 kit, the third black key from the right in Kit Seq plays a 900 ms reverse swell (HIT 136). Play that key and turn **HIT** one click clockwise for the forward 808 ride (HIT 9). One click back restores the swell. Both directions share one recording. REV flips the direction of the selected sound. The next black key plays the 821 ms crash forward.
 
-Back up songs before updating. Version 0.1.9 uses the same project format as 0.1.6. Version 0.1.6 preserves the positions of all 59 kits, 54 individual presets and the existing HIT numbers. Songs using the former FreePats kit or its individual sounds now recall the replacement sounds. Saved HIT 9 locks always play the forward ride at zero REV. The default 808 ride key still plays backwards.
+Back up songs before updating. Version 0.1.10 uses the same project format as 0.1.6. Version 0.1.6 preserves the positions of all 59 kits, 54 individual presets and the existing HIT numbers. Songs using the former FreePats kit or its individual sounds now recall the replacement sounds. Saved HIT 9 locks always play the forward ride at zero REV. The default 808 ride key still plays backwards.
 
 
 ### Kit step sequencing

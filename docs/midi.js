@@ -61,7 +61,7 @@ async function readFM1(signal, progress) {
       function request() {
         clearTimeout(timer)
         if (++attempts > 3) return finish(Error(block ? 'Transfer interrupted. Please reconnect.' :
-          'No reply. USB requires Blueberry 0.1.9 or later. For older firmware use the Mac app.'))
+          'FM-1 detected, but no reply. Check that it’s in normal mode and reconnect the USB cable. If you’re using Blueberry 0.1.9 or later and it still times out, try the Mac app.'))
         timer = setTimeout(request, 900)
         try { output.send([...prefix,block & 127,block >> 7,0xf7]) }
         catch { finish(Error('Could not send to the FM-1. Check the USB connection.')) }

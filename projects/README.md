@@ -1,8 +1,8 @@
 # Blueberry Projects 1.4
 
-[Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.9/Blueberry-Projects-Mac.zip) · [Open in a browser](https://jonathon-s.github.io/FM1-Blueberry/)
+[Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.10/Blueberry-Projects-Mac.zip) · [Open in a browser](https://jonathon-s.github.io/FM1-Blueberry/)
 
-Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6 through 0.1.9. It also reads section-instrument saves in format 36. The Mac app works with these versions without a firmware update. Direct browser transfers require 0.1.9 or later.
+Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6 through 0.1.10. It also reads section-instrument saves in format 36. The Mac app works with these versions without a firmware update. Direct browser transfers require 0.1.9 or later.
 
 ## From an FM-1
 
@@ -23,6 +23,8 @@ The reader verifies its copy before requesting a restart. It uses a temporary lo
 USB MIDI reads the saved project area only. Each block has a checksum. A save during transfer invalidates the read. The device does not reboot. Only allow MIDI access for sites you trust, as software with SysEx access can read saved projects.
 
 The ZIP contains the project list, selected project data and requested audio. For a full device recovery image use the Mac app. With older firmware use the Mac app or open a saved backup below.
+
+If the FM-1 is detected but does not reply, check that it is in normal mode and running Blueberry 0.1.9 or later. A timeout can also occur on current firmware. Reconnect the cable or use the Mac app.
 
 ## From a backup
 
