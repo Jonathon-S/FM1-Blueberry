@@ -32,7 +32,7 @@ CFLAGS = ["-Os", "-ffunction-sections", "-fno-builtin", "-Wall", "-Wno-unused-fu
 LINE = re.compile(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2} )+)\s*\t(.*)$")
 
 PRODUCT = "FM-1_25830001"
-VERSION = "0.1.7"
+VERSION = "0.1.8"
 
 
 def toolchain():

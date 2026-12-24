@@ -774,7 +774,7 @@ static void ui_input(void)
                     else if (index==MSET_VEL_CURVE) { ms.vel_curve = (uint8_t)(next==0u?MINI_VEL_CURVE_LIGHT:next==2u?MINI_VEL_CURVE_HEAVY:0u); mini_changed(); }
                     else if (setting) {
                         if (setting == &ms.colour_scheme) ms.colour_custom = 0;
-                        if(setting==&ms.comp_knob || setting==&ms.play_mode)mini_settings_frame_invalid=1;
+                        if(setting==&ms.comp_knob)mini_settings_frame_invalid=1;
                         if (setting == &ms.section_change || setting==&ms.play_mode) mini_cancel_section_request();
                         *setting = mini_setting_reversed(index) ? (uint8_t)(1u-next) : next;
                         if(setting==&ms.preset_order && next)mini_preset_key=rng(); /* a fresh order now; reboots draw another */

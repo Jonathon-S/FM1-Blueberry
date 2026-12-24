@@ -32,7 +32,7 @@ static int16_t mini_lock_value(const mini_event_t *e)
     uint32_t bits = ((uint32_t)(e->vel & 127u) << 8) | e->gate;
     return (int16_t)((int32_t)(bits ^ 0x4000u) - 0x4000);
 }
-/* Settings SECTION CHANGE (stored 1..3): when a PERFORM jump lands. */
+/* Settings SECTION CHANGE (stored 1..3): when a requested jump lands. */
 enum { MINI_CHANGE_INSTANT = 1, MINI_CHANGE_BAR, MINI_CHANGE_SECTION };
 typedef struct {
     uint32_t magic;

@@ -137,7 +137,7 @@ index 0000000..0f8c46b
 +    }
 +}
 diff --git a/firmware/src/minimal_seq.c b/firmware/src/minimal_seq.c
-index ac5fc5e..a4d1f1e 100644
+index 927769a..34749f8 100644
 --- a/firmware/src/minimal_seq.c
 +++ b/firmware/src/minimal_seq.c
 @@ -55,0 +56,2 @@ static uint32_t mini_play_from, mini_play_due;
@@ -173,30 +173,21 @@ index ac5fc5e..a4d1f1e 100644
 -        }
 +        mini_track_panic(i);
 diff --git a/firmware/src/minimal_settings_controls.h b/firmware/src/minimal_settings_controls.h
-index ceeeb3c..d4b4a84 100644
+index 49a386f..852047c 100644
 --- a/firmware/src/minimal_settings_controls.h
 +++ b/firmware/src/minimal_settings_controls.h
 @@ -11 +11 @@ enum { MSET_KNOB_SENS, MSET_PUNCH_VELOCITY, MSET_RANDOMISE,
 -       MSET_BRK_SEQ, MSET_PLAY_COLOUR, MSET_FX_NOTES, MSET_USB_SYNC, MSET_VEL_SCOPE, MSET_REC_LOCKS };
 +       MSET_BRK_SEQ, MSET_PLAY_COLOUR, MSET_FX_NOTES, MSET_USB_SYNC, MSET_VEL_SCOPE, MSET_INSTRUMENTS, MSET_REC_LOCKS };
 @@ -68,0 +69 @@ static const struct {const char *name;uint8_t *value;uint8_t first,count;const c
-+    {"INSTRUMENTS",&ms.instrument_scope,0,2,(const char *const[]){"GLOBAL","PER SECTION"}},
++    {"INSTRUMENTS",&ms.instrument_scope,0,2,(const char *const[]){"GLOBAL","SECTION"}},
 @@ -77 +78 @@ static const struct {const char *name;uint8_t setting[4];} MINI_SETTING_PAGES[]=
 -    {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,255,255}},
 +    {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,MSET_INSTRUMENTS,255}},
-@@ -142,0 +144 @@ static int mini_song_empty(void)
+@@ -141,0 +143 @@ static int mini_song_empty(void)
 +    if(ms.instrument_scope)return 0;
-diff --git a/firmware/src/minimal_settings_ui.c b/firmware/src/minimal_settings_ui.c
-index 6cb7330..ad08461 100644
---- a/firmware/src/minimal_settings_ui.c
-+++ b/firmware/src/minimal_settings_ui.c
-@@ -46 +46,3 @@ static void mini_settings_draw(void)
--                draw_text_box(MINI_SETTING_VALUE_X,y+12u,MINI_SETTING_VALUE_W,&FONT_C,mini_setting_display_text(index,formatted),C_HI,2);
-+                /* This label and value each occupy eleven 10-pixel cells. */
-+                uint32_t width=index==MSET_INSTRUMENTS?110u:MINI_SETTING_VALUE_W;
-+                draw_text_box(MINI_SETTING_RIGHT-width,y+12u,width,&FONT_C,mini_setting_display_text(index,formatted),C_HI,2);
 diff --git a/firmware/src/minimal_song.h b/firmware/src/minimal_song.h
-index f2c38d1..4b3a836 100644
+index 7f6c4c1..dc6262b 100644
 --- a/firmware/src/minimal_song.h
 +++ b/firmware/src/minimal_song.h
 @@ -34,0 +35,7 @@ static int16_t mini_lock_value(const mini_event_t *e)
@@ -330,7 +321,7 @@ index 3a64d60..a84ac96 100644
 @@ -133 +178,0 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
 -        if(e->section>=MINI_SECTIONS || (!vel && note>=MINI_LOCK_PARAMS))return -1;
 diff --git a/firmware/src/minimal_ui.c b/firmware/src/minimal_ui.c
-index 2a4a09a..bb0fafc 100644
+index 672d9a4..b1d384e 100644
 --- a/firmware/src/minimal_ui.c
 +++ b/firmware/src/minimal_ui.c
 @@ -424,0 +425 @@ static const char *mini_param_label(uint32_t slot, const param_desc_t *d)
@@ -338,13 +329,10 @@ index 2a4a09a..bb0fafc 100644
 @@ -781,0 +783 @@ static void ui_input(void)
 +                        if(setting==&ms.instrument_scope)mini_instruments_mode(next);
 diff --git a/tests/minimal_test.c b/tests/minimal_test.c
-index 0c28822..e63ec10 100644
+index 38952c0..2c2fb30 100644
 --- a/tests/minimal_test.c
 +++ b/tests/minimal_test.c
-@@ -217 +217 @@ static void check_settings_screen(void) {
--            assert(divider||(x<MINI_SETTING_LEFT+MINI_SETTING_LABEL_W&&local>=3&&local<43)||(x>=MINI_SETTING_VALUE_X&&local>=12&&local<32));
-+            assert(divider||(x<MINI_SETTING_LEFT+MINI_SETTING_LABEL_W&&local>=3&&local<43)||(x>=(index==MSET_INSTRUMENTS?122u:MINI_SETTING_VALUE_X)&&local>=12&&local<32));
-@@ -412,24 +412,30 @@ static void check_engine_controls(void) {
+@@ -407,24 +407,30 @@ static void check_engine_controls(void) {
 -    uint32_t total=0;
 -    for(uint32_t category=0;category<NENGINES;category++) {
 -        set_engine_of(TSEL,category);
@@ -399,29 +387,29 @@ index 0c28822..e63ec10 100644
 +            assert(value && d->max>d->min);
 +            turn(EN_K1+slot,*value<d->max?1:-1);
 +            assert(*value>=d->min && *value<=d->max);
-@@ -436,0 +443 @@ static void check_engine_controls(void) {
+@@ -431,0 +438 @@ static void check_engine_controls(void) {
 +        total++;
-@@ -438 +445 @@ static void check_engine_controls(void) {
+@@ -433 +440 @@ static void check_engine_controls(void) {
 -    assert(total==275);puts("PASS: eleven categories/275 visible presets, four dedicated drums, shared renderer, controls and saved LFO defaults");
 +    assert(total==488);puts("PASS: 14 browse categories and 488 visible sounds fit section snapshots");
-@@ -487,0 +495 @@ int main(int argc,char **argv) {
+@@ -482,0 +490 @@ int main(int argc,char **argv) {
 +            uint32_t previous=ui.page;
-@@ -490 +497,0 @@ int main(int argc,char **argv) {
+@@ -485 +492,0 @@ int main(int argc,char **argv) {
 -            else if(pg==MP_SEL) {assert(song.sel==0);assert(mini_meter_bank==((t+1)%2)*4);}
-@@ -492 +499,2 @@ int main(int argc,char **argv) {
+@@ -487 +494,2 @@ int main(int argc,char **argv) {
 -            assert(ui.page==pg);
 +            if(pg==MP_SEL)assert(mini_meter_bank==(song.sel<4?0:4));
 +            ui_draw();assert(ui.page==mini_edit_page(previous));
-@@ -501,3 +509,3 @@ int main(int argc,char **argv) {
+@@ -496,3 +504,3 @@ int main(int argc,char **argv) {
 -        assert(TSEL->eng_req==e);uint32_t n=ENGINES[e]->npresets;
 -        uint32_t old_preset=TSEL->preset;turn(EN_PRESET,1);assert(TSEL->eng_req==e);
 -        assert(TSEL->preset==mini_preset_at(e,(mini_preset_position(e,old_preset)+1u)%mini_preset_count(e)));
 +        assert(TSEL->eng_req==e);
 +        uint32_t c=mini_track_category(TSEL),old_preset=mini_track_ref(TSEL);turn(EN_PRESET,1);
 +        assert(mini_track_ref(TSEL)==mini_preset_at(c,(mini_preset_position(c,old_preset)+1u)%mini_preset_count(c)));
-@@ -522,0 +531,2 @@ int main(int argc,char **argv) {
+@@ -517,0 +526,2 @@ int main(int argc,char **argv) {
 +    /* Undo the knob sweep before testing a single straight, immediate note. */
 +    ms.count_in=0;ms.repeat_mode=0;trk[0].p[P_AMODE]=0;ms.track_shuffle[0]=0;song.g[G_SWING]=0;
-@@ -587 +597 @@ int main(int argc,char **argv) {
+@@ -582 +592 @@ int main(int argc,char **argv) {
 -    printf("PASS: 8 tracks, 9 categories, all pages, fixed controls, gestures, looping, recording, release, audio\n");
 +    printf("PASS: 8 tracks, 14 categories, all pages, fixed controls, gestures, looping, recording, release, audio\n");

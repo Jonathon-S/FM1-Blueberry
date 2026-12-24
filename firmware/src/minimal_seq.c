@@ -224,15 +224,16 @@ static void mini_select_section(uint32_t sec)
     else if (sec != mini_section) mini_switch_keep_position(sec);
     mini_changed();
 }
-/* PERFORM jump to any section, or any existing bar (bar < MINI_BARS), without editing
- * section/bar membership. SECTION CHANGE times it: INSTANT keeps the musical position,
+/* SEL jumps to enabled sections in SONG and any section in PERFORM. Held SEQ in
+ * PERFORM also accepts existing bars (bar < MINI_BARS). Neither gesture edits
+ * section/bar membership. SECTION CHANGE controls timing: INSTANT keeps the musical position,
  * BAR END waits for the bar end, SEC END for the end of the playing section. Choosing
  * the pending target again cancels it; another target replaces it. */
 static void ui_message(const char *text);
-static void mini_perform_jump(uint32_t sec, uint32_t bar)
+static void mini_request_jump(uint32_t sec, uint32_t bar)
 {
     char message[24];
-    if (sec >= MINI_SECTIONS) return;
+    if (sec >= MINI_SECTIONS || (!mini_perform() && !ms.enabled[sec])) return;
     if (bar < MINI_BARS && bar >= ms.bars[sec]) { ui_message("PICK AN EXISTING BAR"); return; }
     uint8_t target = bar < MINI_BARS ? (uint8_t)(bar + 1u) : 0u;
     if (mini_section_req == (int)sec && mini_bar_req == target) { mini_cancel_section_request(); ui_message("JUMP CANCELLED"); return; }
@@ -401,15 +402,14 @@ static void mini_key_down(uint32_t k)
     if (mini_button(B_SEQ)) {
         /* Held SEQ, on every page: the only section gesture. No note, no page key action. */
         mini_gesture |= 2u;
-        if (mini_perform()) mini_perform_jump(b >= 0 ? (uint32_t)b : mini_section, b >= 0 ? MINI_BARS : (uint32_t)w);
+        if (mini_perform()) mini_request_jump(b >= 0 ? (uint32_t)b : mini_section, b >= 0 ? MINI_BARS : (uint32_t)w);
         else mini_edit_toggle(mini_section, w, b);
         return;
     }
     if (mini_mute_edit) {
         /* SELECT: black keys jump; white keys keep their mute gesture. */
         if (b >= 0) {
-            if (mini_perform()) mini_perform_jump((uint32_t)b, MINI_BARS);
-            else mini_select_section((uint32_t)b);
+            mini_request_jump((uint32_t)b, MINI_BARS);
             return;
         }
         if (b < 0 && w >= 0 && w < (int)NTRK) {
@@ -550,12 +550,12 @@ static MINI_RARE void mini_keys(void)
     }
     key_prev = cur;
 }
-/* Where PLAY begins: the current section if it is enabled (else the next enabled one in the order), at its first
+/* Where PLAY begins: the current section (in SONG skip to the next enabled one if needed), at its first
  * bar, or at the loop's first bar while a bar loop is set. STOP shows this at once, so the position rows are never
  * left on the step where playback happened to stop. */
 static void mini_start_position(void)
 {
-    if (!ms.enabled[mini_section]) {
+    if (!mini_perform() && !ms.enabled[mini_section]) {
         mini_loop = 0;
         for (uint32_t s = 1; s <= MINI_SECTIONS; s++) {
             uint32_t next = mini_order_next(mini_section, s);

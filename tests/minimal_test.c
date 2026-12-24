@@ -190,7 +190,6 @@ static uint32_t setting_knob(uint32_t index) {
             /* The GLOBAL page's second row shows RATIO or ATTACK, whichever is off the COMP page. */
             if(index==MSET_COMP_ATTACK && MINI_SETTING_PAGES[page].setting[row]==MSET_COMP_RATIO)ms.comp_knob=0;
             else if(index==MSET_COMP_RATIO && MINI_SETTING_PAGES[page].setting[row]==MSET_COMP_RATIO)ms.comp_knob=1;
-            if(index==MSET_SWITCH && ms.play_mode!=1){ms.play_mode=1;mini_settings_frame_invalid=1;}   /* SECTION CHANGE shows in PERFORM only */
             if((index==MSET_START_PRESET || index==MSET_PRESET_ORDER) && MINI_SETTING_PAGES[page].setting[row]==index && !mini_startup_value(MSET_START_CATEGORY)) {
                 for(uint32_t t=0;t<NTRK;t++)if(mini_startup_track>=NTRK || t==mini_startup_track)ms.startup_category[t]=1u+ENGI_BASS;   /* RANDOM hides them */
                 mini_settings_frame_invalid=1;
@@ -251,9 +250,6 @@ static void check_settings_ui(void) {
             if(index>=NELEM(MINI_SETTINGS))continue;
             assert(!(seen&(1ull<<index)));seen|=1ull<<index;
 
-            /* SECTION CHANGE shows in PERFORM only: walk it there, then return to the saved PLAY MODE. */
-            uint8_t play_mode=ms.play_mode;
-            if(index==MSET_SWITCH){ms.play_mode=1;mini_settings_frame_invalid=1;ui.force=1;ui_draw();}
             uint8_t category=ms.startup_category[mini_startup_track];
             if(index==MSET_START_PRESET || index==MSET_PRESET_ORDER){ms.startup_category[mini_startup_track]=1u+ENGI_BASS;mini_settings_frame_invalid=1;ui.force=1;ui_draw();}   /* RANDOM offers no presets and hides both rows */
             uint8_t comp_knob=ms.comp_knob;   /* row 4 of SOUND is RATIO only while COMP KNOB is ATTACK; ATTACK itself: minimal_settings_cleanup_test */
@@ -274,7 +270,6 @@ static void check_settings_ui(void) {
             turn(EN_K1+knob,199);assert(index==MSET_START_CATEGORY || mini_setting_value(index)==MINI_SETTINGS[index].first+mini_setting_count(index)-1);
             turn(EN_K1+knob,original-mini_setting_value(index));
             if(index==MSET_START_PRESET || index==MSET_PRESET_ORDER){ms.startup_category[mini_startup_track]=category;mini_settings_frame_invalid=1;ui.force=1;}
-            if(index==MSET_SWITCH){ms.play_mode=play_mode;mini_settings_frame_invalid=1;ui.force=1;}
             if(index==MSET_COMP_RATIO){ms.comp_knob=comp_knob;mini_settings_frame_invalid=1;ui.force=1;}
             ui_draw();
         }

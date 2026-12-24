@@ -72,7 +72,7 @@ static const struct {const char *name;uint8_t *value;uint8_t first,count;const c
 };
 static const struct {const char *name;uint8_t setting[4];} MINI_SETTING_PAGES[]={
     {"CONTROLS",{MSET_KNOB_SENS,MSET_VEL_CURVE,MSET_PUNCH_VELOCITY,MSET_RANDOMISE}},
-    {"PLAYBACK",{MSET_PLAY_MODE,MSET_SWITCH,MSET_MUTES,MSET_USB_SYNC}},   /* SONG hides SECTION CHANGE: MUTE and USB SYNC move up (mini_setting_at) */
+    {"PLAYBACK",{MSET_PLAY_MODE,MSET_SWITCH,MSET_MUTES,MSET_USB_SYNC}},
     {"SEQUENCER 1",{MSET_RECORD_ARP,MSET_SHUF_SCOPE,MSET_PROB_SCOPE,MSET_VEL_SCOPE}},   /* the three scopes together */
     {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,255,255}},
     {"SOUND",{MSET_SENDS,MSET_DELAY_GLIDE,MSET_COMP_KNOB,MSET_COMP_RATIO}},   /* row 4 shows RATIO or ATTACK: mini_setting_at */
@@ -86,7 +86,7 @@ static const struct {const char *name;uint8_t setting[4];} MINI_SETTING_PAGES[]=
 #define MINI_GRAND_DIAGNOSTIC_PAGE 8u   /* one past the last page unless FM1_DIAGNOSTICS builds it */
 #define MINI_GRAND_PAGE(page) (FM1_DIAGNOSTICS && (page)==MINI_GRAND_DIAGNOSTIC_PAGE)
 /* The setting a page row edits (255: hidden). The SOUND page's fourth row is whichever COMP control
- * is not on the SEL2 COMP page. SECTION CHANGE times PERFORM jumps only, so SONG mode hides it. STARTUP PRESET and
+ * is not on the SEL2 COMP page. STARTUP PRESET and
  * PRESET ORDER mean nothing while the shown ALGORITHM is RANDOM: hidden then (MIXED, on TRACK ALL, shows them). */
 static uint8_t mini_startup_value(uint32_t index);
 static uint32_t mini_setting_at(uint32_t page,uint32_t row)
@@ -94,7 +94,6 @@ static uint32_t mini_setting_at(uint32_t page,uint32_t row)
     uint32_t index=255u;
     for(uint32_t i=0,shown=0;i<4u;i++) {
         uint32_t candidate=MINI_SETTING_PAGES[page].setting[i];
-        if(candidate==MSET_SWITCH && !ms.play_mode)continue;   /* hidden: the rows below move up */
         if((candidate==MSET_START_PRESET || candidate==MSET_PRESET_ORDER) && !mini_startup_value(MSET_START_CATEGORY))continue;
         if(shown++==row){index=candidate;break;}
     }
