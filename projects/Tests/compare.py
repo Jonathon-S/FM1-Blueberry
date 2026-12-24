@@ -32,3 +32,10 @@ for name, fixture, audio in [('web35','test35-PUYA','wet'), ('web36','test36-PUY
             else:
                 assert browser == local, path
         print(name,'OK',len(expected),'files')
+
+for n in [35,36]:
+    with zipfile.ZipFile(build/f'usb{n}.zip') as usb, zipfile.ZipFile(build/f'web{n}.zip') as full:
+        assert set(usb.namelist()) == {p for p in full.namelist() if not p.startswith('Backup/')}
+        for path in usb.namelist():
+            assert usb.read(path) == full.read(path), path
+        print('USB',n,'matches full backup export without a recovery image')

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const $ = id => document.getElementById(id)
 const effects = ['reverb','delay','chorus'].map($)
-let worker, files, catalog, busy = false
+let worker, files, transfer, catalog, busy = false
 
 function message(text = '', error = false) {
   $('status').textContent = text
@@ -17,7 +17,7 @@ function resetDownload() {
 }
 function working(value) {
   busy = value
-  for (const id of ['options','projects','choose']) $(id).disabled = value
+  for (const id of ['options','projects','choose','connect']) $(id).disabled = value
   $('export').disabled = !catalog
   $('export').hidden = value
   $('stop').hidden = !value
@@ -31,32 +31,37 @@ function fail(text) {
 function load(list) {
   if (!list.length || busy) return
   worker?.terminate()
-  files = Array.from(list)
+  const direct = list instanceof Uint8Array
+  files = direct ? list : Array.from(list)
   catalog = null
+  $('hint').textContent = 'Stop playback, save and allow MIDI access when prompted.'
+  $('connect').textContent = 'Connect FM-1 via USB'
   resetDownload()
   $('selection').hidden = $('warning').hidden = true
-  $('fileName').textContent = 'Choose or drop a .bin file'
+  $('fileName').textContent = 'Open a .bin backup'
   $('detail').textContent = 'Include its .json file to verify the checksum.'
   working(true)
-  message('Checking backup…')
-  worker = new Worker('./worker.js')
+  message(direct ? 'Transfer complete. Checking projects…' : 'Checking backup…')
+  worker = new Worker('./worker.js?v=019')
   worker.onerror = () => fail('Could not start the exporter. Reload and try again.')
   worker.onmessage = ({data}) => {
     if (data.type === 'error') return fail(data.message)
     if (data.type === 'ready') {
       catalog = data.catalog
       const projects = catalog.projects
-      $('fileName').textContent = data.name
-      $('detail').textContent = projects.length + (projects.length === 1 ? ' project' : ' projects') +
-        (data.verified ? ' · Checksum verified' : ' · No checksum file')
+      $('fileName').textContent = direct ? 'Open a .bin backup' : data.name
+      $(direct ? 'hint' : 'detail').textContent = projects.length + (projects.length === 1 ? ' project' : ' projects') +
+        (direct ? ' · Safe to disconnect' : data.verified ? ' · Checksum verified' : ' · No checksum file')
       $('projects').replaceChildren(new Option('All projects','all'))
       for (const p of projects) $('projects').add(new Option(p.name+' · '+p.bpm+' BPM',p.slot))
       $('selection').hidden = projects.length === 1
       if (catalog.failed || !catalog.directoryOK) {
-        $('warning').textContent = 'Some entries failed verification. Keep your original backup.'
+        $('warning').textContent = direct ? 'Some entries failed verification. Make a full backup with the Mac app.' :
+          'Some entries failed verification. Keep your original backup.'
         $('warning').hidden = false
       }
       working(false)
+      if (direct) $('connect').textContent = 'Read FM-1 again'
       message()
     } else if (data.type === 'progress') {
       $('progress').value = data.value
@@ -69,7 +74,7 @@ function load(list) {
       message('Export ready · '+data.count+' WAV '+(data.count === 1 ? 'file' : 'files')+' · '+(data.blob.size/1048576).toFixed(1)+' MB')
     }
   }
-  worker.postMessage({files})
+  worker.postMessage(direct ? {storage:files} : {files})
 }
 $('choose').onclick = () => $('files').click()
 $('files').onchange = event => { load(event.target.files); event.target.value = '' }
@@ -86,6 +91,7 @@ $('options').onchange = event => {
 }
 $('projects').onchange = resetDownload
 $('stop').onclick = () => {
+  if (transfer) return transfer.abort()
   worker.terminate()
   working(false)
   if (catalog) load(files)
@@ -100,4 +106,34 @@ $('export').onclick = () => {
   const selected = $('projects').value
   const slots = selected === 'all' ? catalog.projects.map(p => p.slot) : [Number(selected)]
   worker.postMessage({options,slots})
+}
+
+$('connect').onclick = async () => {
+  if (busy) return
+  transfer = new AbortController()
+  const previousHint = $('hint').textContent
+  $('hint').textContent = 'Keep the FM-1 connected until the transfer finishes.'
+  $('save').hidden = true
+  working(true)
+  message('Connecting to the FM-1…')
+  try {
+    const data = await readFM1(transfer.signal, value => {
+      $('progress').value = value
+      message('Reading projects · '+Math.round(value * 100)+'%')
+    })
+    transfer.signal.throwIfAborted()
+    working(false)
+    load(data)
+  } catch (error) {
+    const stopped = transfer.signal.aborted
+    working(false)
+    $('hint').textContent = previousHint
+    if ($('save').href) {
+      $('save').hidden = false
+      $('export').hidden = true
+    }
+    message(stopped ? 'Stopped.' : error.message, !stopped)
+  } finally {
+    transfer = null
+  }
 }

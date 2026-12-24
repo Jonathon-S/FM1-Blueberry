@@ -7,27 +7,31 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Blueberry Projects · FM-1</title>
 <link rel="icon" href="blueberry.png">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=019">
+<script defer src="archive.js"></script>
+<script defer src="midi.js"></script>
+<script defer src="app.js?v=019"></script>
 </head>
 <body>
 <main>
   <header>
     <img src="blueberry.png" width="58" height="58" alt="">
-    <div><h1>Blueberry Projects</h1><p>FM-1 backup exporter</p></div>
+    <div><h1>Blueberry Projects</h1><p>FM-1 project exporter</p></div>
   </header>
   <section>
-    <h2>Open a backup</h2>
+    <div class="heading"><h2>Source</h2><small>Blueberry 0.1.9+ for USB</small></div>
+    <button id="connect" class="primary">Connect FM-1 via USB</button>
+    <p id="hint">Stop playback, save and allow MIDI access when prompted.</p>
     <input id="files" type="file" accept=".bin,.json" multiple hidden>
     <button id="choose">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 18V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20"/></svg>
-      <span><strong id="fileName">Choose or drop a .bin file</strong><small id="detail">Include its .json file to verify the checksum.</small></span>
+      <span><strong id="fileName">Open a .bin backup</strong><small id="detail">Include its .json file to verify the checksum.</small></span>
     </button>
     <div id="selection" hidden><label for="projects">Projects</label><select id="projects"></select></div>
     <p id="warning" hidden></p>
   </section>
   <section>
-    <div class="heading"><h2>Export</h2><small>Full backup always included</small></div>
+    <div class="heading"><h2>Export</h2><small>Project files included</small></div>
     <fieldset id="options">
       <div class="row"><label><input type="checkbox" id="mix" checked>Stereo mix</label><span>As saved</span></div>
       <div class="row"><label><input type="checkbox" id="stems" checked>Track stems</label>
@@ -47,7 +51,7 @@
     </div>
   </section>
   <footer>
-    <p>Connected by USB? <a href="https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.6/Blueberry-Projects-Mac.zip">Download the Mac app</a></p>
+    <p>Older firmware or full backups? <a href="https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.9/Blueberry-Projects-Mac.zip">Download the Mac app</a></p>
     <nav><a href="https://github.com/Jonathon-S/FM1-Blueberry/tree/main/projects">Instructions &amp; source</a>
     <a href="https://github.com/Jonathon-S/FM1-Blueberry/blob/main/SAMPLES-NOTICE.md">Sample credits</a></nav>
   </footer>

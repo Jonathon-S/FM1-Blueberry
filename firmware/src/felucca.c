@@ -92,8 +92,10 @@ static int st_read(uint32_t off, void *dst, uint32_t n)   /* 256-byte IRQ-off wi
     }
     return 0;
 }
+static uint32_t usb_project_next; /* any erase or program invalidates a USB snapshot */
 static int st_erase(uint32_t off)
 {
+    usb_project_next = 0;
     if (!flash_ok || !FL_STORE_OK(off, 0x1000u))
         return -8;
     /* ~1 ms slices (fm1_flash.h fl_erase4k_slice_ram, erase suspend/resume); between them XIP runs and the interrupts
@@ -129,6 +131,7 @@ static int st_erase(uint32_t off)
 }
 static int st_prog(uint32_t off, const void *src, uint32_t n)
 {
+    usb_project_next = 0;
     if (!flash_ok || !FL_STORE_OK(off, n))
         return -8;
     /* 64-byte pieces, each with the interrupts off for well under a millisecond (release tails keep playing). */
@@ -154,6 +157,7 @@ static uint8_t recovery_active;
 #define OTA_IDENTITY (recovery_active ? "FM-1_000" : FELUCCA_ID)
 /* 2.7 beta: the update (ota.c) keeps its own buffers, as in 2.6: the update path never shares RAM */
 #include "ota.c"
+#include "usb_projects.c"
 static void recovery_poll(void);
 static uint32_t ota_now_ms(void) { return fm1_ms; }
 static void ota_idle(void)

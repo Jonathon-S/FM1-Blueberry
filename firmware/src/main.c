@@ -268,9 +268,12 @@ UI_SMALL static void fm1_main(void)
             }
         }
 #if FELUCCA_OTA
-        mini_reader_receive(fm1_ms);
-        ed_service();                                   /* web editor SysEx */
-        ota_service();                                  /* M-UPGRADE handshake */
+        if (sx_ready) {
+            usb_projects_poll();
+            mini_reader_receive(fm1_ms);
+            ed_service();                                   /* web editor SysEx */
+            ota_service();                                  /* M-UPGRADE handshake */
+        }
         usb.ota_req = 0;                                /* no in-app update: the bootloader installs firmware */
 #endif
         if (usb.uboot_req) {                            /* SysEx F0 22 24 35 7D F7 from the host */
@@ -305,6 +308,7 @@ UI_SMALL static void fm1_main(void)
         while (fm1_ms - m < 15u) {                               /* ~60 UI frames/s at most */
             ui_input();
 #if FELUCCA_OTA
+            usb_projects_poll();
             ed_service();                       /* editor replies without waiting for the next frame */
 #endif
         }

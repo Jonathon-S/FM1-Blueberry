@@ -25,16 +25,30 @@ async function scan(files) {
     try { expected = JSON.parse(decoder.decode(sidecar)).sha256 } catch {}
     if (hash !== String(expected).toLowerCase()) throw Error('The backup does not match its JSON checksum.')
   }
+  await identify(flash,file.name,hash,sidecar)
+}
+
+async function scanUSB(storage) {
+  source = null
+  if (!(storage instanceof Uint8Array) || storage.length !== 60*4096) throw Error('Incomplete USB transfer.')
+  // The renderer expects flash offsets. This sparse view is never a recovery image.
+  const flash = new Uint8Array(1048576).fill(255)
+  flash.set(storage.subarray(0,57*4096),0xc2000)
+  flash.set(storage.subarray(57*4096),0xfc000)
+  await identify(flash,'FM-1')
+}
+
+async function identify(flash,label,hash,sidecar) {
   for (const version of [35,36]) {
     const mod = await engine(version)
     const catalog = run(mod,flash)
     if (catalog.projects.length) {
       if (source) throw Error('Mixed Blueberry save formats. Check the original backup.')
-      source = {flash,mod,catalog,hash,sidecar,name:clean(file.name.slice(0,-4))}
+      source = {flash,mod,catalog,hash,sidecar,name:clean(label.replace(/\.bin$/i,''))}
     }
   }
-  if (!source) throw Error('No readable Blueberry projects found in this backup.')
-  postMessage({type:'ready',catalog:source.catalog, name:file.name, verified:!!sidecar})
+  if (!source) throw Error('No readable Blueberry projects found.')
+  postMessage({type:'ready',catalog:source.catalog, name:label, verified:!!sidecar})
 }
 
 function outputs(p, section, options) {
@@ -57,12 +71,14 @@ function outputs(p, section, options) {
 async function exportProjects({options,slots}) {
   const {catalog,mod,flash,hash,sidecar,name} = source
   const zip = new Zip()
-  await zip.add('Backup/'+name+'.bin',flash)
-  if (sidecar) await zip.add('Backup/'+name+'.json',sidecar)
-  await zip.add('Backup/SHA256.txt',utf8.encode(hash+'  '+name+'.bin\n'))
+  if (hash) {
+    await zip.add('Backup/'+name+'.bin',flash)
+    if (sidecar) await zip.add('Backup/'+name+'.json',sidecar)
+    await zip.add('Backup/SHA256.txt',utf8.encode(hash+'  '+name+'.bin\n'))
+  }
   await zip.add('Library.json',json(catalog))
   if (catalog.failed || !catalog.directoryOK)
-    await zip.add('Review.txt',utf8.encode('Some entries failed verification. Keep the original backup.'))
+    await zip.add('Review.txt',utf8.encode('Some entries failed verification. Keep a full backup of the FM-1.'))
   const jobs = []
   for (const p of catalog.projects.filter(p => slots.includes(p.slot))) {
     const base = number(p.slot)+'  '+clean(p.name)+'/'
@@ -103,7 +119,8 @@ async function exportProjects({options,slots}) {
 
 onmessage = async ({data}) => {
   try {
-    if (data.files) await scan(data.files)
+    if (data.storage) await scanUSB(data.storage)
+    else if (data.files) await scan(data.files)
     else await exportProjects(data)
   } catch (err) {
     postMessage({type:'error',message:err.message || 'Cannot read this backup.'})

@@ -1,8 +1,8 @@
 # Blueberry Projects 1.4
 
-[Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.6/Blueberry-Projects-Mac.zip) · [Open in a browser](https://jonathon-s.github.io/FM1-Blueberry/)
+[Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.9/Blueberry-Projects-Mac.zip) · [Open in a browser](https://jonathon-s.github.io/FM1-Blueberry/)
 
-Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6 through 0.1.8. It also reads section-instrument saves in format 36. No firmware update is required.
+Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6 through 0.1.9. It also reads section-instrument saves in format 36. The Mac app works with these versions without a firmware update. Direct browser transfers require 0.1.9 or later.
 
 ## From an FM-1
 
@@ -14,13 +14,23 @@ Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6
 
 The reader verifies its copy before requesting a restart. It uses a temporary loader in RAM and does not install firmware. Entering read mode can save pending edits on the device.
 
+## USB in the browser
+
+1. Connect one FM-1 running Blueberry 0.1.9 or later. Stop playback and let saving finish. Leave the FM-1 in normal mode.
+2. Open [Blueberry Projects](https://jonathon-s.github.io/FM1-Blueberry/) in desktop Chrome or Edge. Click **Connect FM-1 via USB** and allow MIDI access including SysEx. Leave the controls alone while it reads.
+3. Once you see **Safe to disconnect**, the projects are in browser memory. Choose the projects and audio, then click **Export ZIP** and **Download ZIP** before closing the tab.
+
+USB MIDI reads the saved project area only. Each block has a checksum. A save during transfer invalidates the read. The device does not reboot. Only allow MIDI access for sites you trust, as software with SysEx access can read saved projects.
+
+The ZIP contains the project list, selected project data and requested audio. For a full device recovery image use the Mac app. With older firmware use the Mac app or open a saved backup below.
+
 ## From a backup
 
 Use **Open backup** on the Mac or open the browser version and choose a full 1 MiB `.bin` backup. For checksum verification, keep the matching `.json` beside it on the Mac or select both files in the browser. A `.fwsc` firmware file contains no saved songs.
 
 In the browser choose all projects or an individual project. Select **Export ZIP**, then **Download ZIP**. A local worker processes files using the Blueberry renderer compiled to WebAssembly. No project data is uploaded. The browser uses memory for each render and limits ZIP exports to 1,500 MiB. For large exports select fewer projects, export fewer stems or use the Mac app.
 
-**Every archive contains the full backup, even when selecting just one project.** Keep it private. To share audio, send just the WAV files. Keep the original backup pair together for [device recovery](https://jvitkauskas.github.io/m-apps/flasher/guide/). Individual project import is not supported.
+**Opening a backup includes the full backup in the archive, even when selecting just one project.** Keep it private. To share audio, send just the WAV files. Keep the original backup pair together for [device recovery](https://jvitkauskas.github.io/m-apps/flasher/guide/). Individual project import is not supported.
 
 ## Export options
 
@@ -50,6 +60,6 @@ python3 -m http.server 8774 --bind 127.0.0.1 --directory ../docs
 
 Both builds use disposable renderer copies under `build/`. The format 36 delta and export routing apply to those copies only. GitHub Pages serves the static files under `docs/`.
 
-The integration tests require synthetic emulator fixtures in `build/` named `test35-PUYA.bin`, `test35-UCUN.bin`, `test36-PUYA.bin` and `jump8.bin`. They are not bundled. Run `bash Tests/run.sh` after the Mac build. With the local site running, Node.js and Playwright installed, run `node Tests/browser.cjs` and `python3 Tests/compare.py`. The tests use simulated USB and compare browser archives to native exports. Never use personal backups as fixtures.
+The integration tests require synthetic emulator fixtures in `build/` named `test35-PUYA.bin`, `test35-UCUN.bin`, `test36-PUYA.bin` and `jump8.bin`. They are not bundled. Run `bash Tests/run.sh` after the Mac build, then `bash Tests/midi-export.sh` to generate USB replies from the firmware code. With the local site running, Node.js and Playwright installed, run `node Tests/browser.cjs` and `python3 Tests/compare.py`. The tests use simulated USB and compare browser archives to native exports. Never use personal backups as fixtures.
 
 [GPL-3.0](LICENSE) · [Sample credits](../SAMPLES-NOTICE.md) · [Third-party notices](../THIRD_PARTY.md)

@@ -38,6 +38,7 @@ async function test() {
       await (await download).saveAs('build/'+name+'.zip')
       console.log(name,await page.innerText('#status'))
     }
+    await require('./browser-midi.cjs')(page, waitFor, save)
     await upload([backup,pair(hash)])
     await waitFor('#export:enabled')
     assert.match(await page.innerText('#detail'),/verified/)

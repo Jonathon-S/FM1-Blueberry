@@ -2,7 +2,7 @@
 * { box-sizing:border-box }
 [hidden] { display:none !important }
 body,h1,h2,p,fieldset { margin:0 }
-main { width:min(100% - 36px,550px); margin:clamp(26px,8vh,96px) auto 36px }
+main { width:min(100% - 36px,550px); margin:clamp(18px,4vh,56px) auto 36px }
 header, .heading, .actions, #selection, label, .effects, nav, #choose { display:flex; align-items:center; gap:9px }
 header { gap:16px; padding-bottom:26px; border-bottom:1px solid var(--edge) }
 img { border-radius:12px; image-rendering:pixelated }
@@ -56,3 +56,7 @@ progress { width:100%; height:9px; margin:0 0 14px }
   .primary,#stop { min-width:124px; padding:12px 14px }
   #choose { padding:14px }
 }
+
+#connect { width:100%; margin:12px 0 7px }
+#hint { font-size:13px; text-align:center }
+#choose { padding:13px 17px }
