@@ -1,32 +1,45 @@
-# Blueberry Projects 1.4
+# Blueberry Projects
 
-[Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.10/Blueberry-Projects-Mac.zip) · [Open in a browser](https://jonathon-s.github.io/FM1-Blueberry/)
+[Open in Chrome or Edge](https://jonathon-s.github.io/FM1-Blueberry/) · [Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/Blueberry-Projects-Mac.zip)
 
-Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6 through 0.1.11. It also reads section-instrument saves in format 36. The Mac app works with these versions without a firmware update. Direct browser transfers require 0.1.9 or later.
+Export your working song and saved projects as project files, stereo mixes, track stems and effects. Audio is processed on your computer.
 
-## From an FM-1
+## Export over USB in your browser
 
-1. On an Apple silicon Mac running macOS 14 or later, unzip the download and open Blueberry Projects. The app is ad hoc signed and has not been notarised by Apple.
-2. Stop playback, save your work and wait for the save to finish. Connect one FM-1 with a USB data cable.
-3. When **FM-1 connected** appears, choose the audio you want and click **Destination** to change the folder. The default is **Music/Blueberry Projects**.
-4. Click **Export projects**. Allow USB access if prompted. The FM-1 enters read mode, transfers its backup and restarts. Keep it connected and powered on.
-5. **FM-1 back online** means you can disconnect or turn it off. The Mac finishes processing audio and opens the dated archive in Finder. If you see **Backup saved** and the FM-1 stays in USB mode, turn it off and on again.
+**Blueberry 0.1.11 or later** · No app or M-Flasher needed.
 
-The reader verifies its copy before requesting a restart. It uses a temporary loader in RAM and does not install firmware. Entering read mode can save pending edits on the device.
+1. Stop playback on the FM-1. Save your work and wait for saving to finish.
+2. Connect the FM-1 to your computer with a USB data cable. Leave it in normal playing mode.
+3. Open [Blueberry Projects](https://jonathon-s.github.io/FM1-Blueberry/) in **Chrome or Edge** on your computer.
+4. Click **Connect FM-1 via USB**. Select **FM1** in the browser window and click **Connect**.
+5. Wait for **Safe to disconnect**. You can now unplug the FM-1. Keep the browser tab open.
+6. Choose the projects and audio you want. Click **Export ZIP**, then **Download ZIP** when it appears.
 
-## USB in the browser
+Unzip the download. Each project has its own folder. **Sections** contains the audio for each section with events, even if you disabled it in the song.
 
-The WebUSB reader requires the 0.1.11 test firmware. It has passed emulator tests and still needs verification on a physical FM-1. The public site uses MIDI.
+The browser reads saved projects without changing the FM-1 or restarting it. For a full device backup, use the Mac app.
 
-1. Stop playback and wait for saving to finish. Connect one FM-1 in normal mode.
-2. On a Mac, double-click **Open Blueberry Projects.command**. Leave its Terminal window open. In desktop Chrome or Edge, click **Connect FM-1 via USB** and select **FM1**. For 0.1.9 or 0.1.10, choose **Use MIDI** and allow SysEx access. Leave the controls alone while it reads.
-3. Once you see **Safe to disconnect**, the projects are in browser memory. Choose the projects and audio, then click **Export ZIP** and **Download ZIP** before closing the tab.
+## If the FM-1 doesn't connect
 
-Both browser methods read only the save area. WebUSB uses device-level control reads and leaves the audio and MIDI interfaces alone. Each block has a checksum. A save during transfer invalidates the read. The device does not reboot. Only allow MIDI access for sites you trust, as software with SysEx access can read saved projects.
+- **No FM1 in the list?** Check that the FM-1 is powered on in normal mode. Try a USB data cable. A charging-only cable won't work.
+- **No USB button?** Open the page in desktop Chrome or Edge. If you still see only the old MIDI instructions, refresh the page.
+- **Transfer interrupted?** Stop playback, wait for any save to finish, then reconnect. Leave the controls alone until you see **Safe to disconnect**.
+- **Blueberry 0.1.9 or 0.1.10?** Click **Use MIDI** and allow MIDI access including SysEx. If there's no reply, use the Mac app.
+- **Blueberry 0.1.6 through 0.1.8?** Use the Mac app or open a saved backup in the browser.
 
-The ZIP contains the project list, selected project data and requested audio. For a full device recovery image use the Mac app. With older firmware use the Mac app or open a saved backup below.
+## Export and back up on Mac
 
-If the FM-1 is detected but does not reply, check that it is in normal mode and running Blueberry 0.1.9 or later. A timeout can also occur on current firmware. Reconnect the cable or use the Mac app.
+[Download Blueberry Projects for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/Blueberry-Projects-Mac.zip) · Apple silicon · macOS 14 or later · Blueberry 0.1.6 and later
+
+1. Unzip the download and open **Blueberry Projects**. The app is ad hoc signed and hasn't been notarised by Apple.
+2. Stop playback, save your work and wait for saving to finish. Connect one FM-1 by USB.
+3. When **FM-1 connected** appears, select your audio. Click **Destination** to change the folder. The default is **Music/Blueberry Projects**.
+4. Click **Export projects**. Allow USB access if prompted. Keep the FM-1 connected and powered on while it enters read mode, transfers the backup and restarts.
+5. Wait for **FM-1 back online** before unplugging. Finder opens the dated folder when processing finishes.
+
+If the app shows **Backup saved** but the FM-1 stays in USB mode, turn the FM-1 off and on again.
+
+The Mac app verifies the backup before requesting a restart. It uses a temporary loader in memory. It does not install firmware. Entering read mode can save pending edits.
 
 ## From a backup
 
@@ -43,7 +56,7 @@ Each project folder contains the original song payload (`.blueberry`), a readabl
 - **Stereo mix** follows the saved order and mutes. The project mix plays enabled sections once. Section mixes play each section on its own.
 - **Track stems** ignore mutes and skip silent tracks. **With FX** includes track processing, that track’s contribution to the sends and the master path. **Dry** keeps level and pan without those effects.
 - **FX sends** exports reverb, delay and chorus separately, driven by all tracks with mutes lifted. Select **Dry** stems to avoid doubling the returns. Shared effects, mutes and probability can make the sum differ from the mix.
-- Turn all audio options off to save just the backup and project data. If you see a verification warning, read `Review.txt` and keep your original files.
+- Turn all audio options off to export project data without WAV files. If you see a verification warning, read `Review.txt` and keep your original files.
 
 ## Build
 

@@ -5,7 +5,7 @@ let worker, files, transfer, catalog, busy = false
 
 // The normal USB control pipe and the older MIDI transport are independent.
 const hasUSB = typeof navigator.usb?.requestDevice === 'function'
-const defaultHint = hasUSB ? 'Stop playback, save and choose FM1 when prompted.' :
+const defaultHint = hasUSB ? $('hint').textContent :
   'Stop playback, save and allow MIDI access when prompted.'
 const hasMidi = typeof navigator.requestMIDIAccess === 'function'
 const browser = navigator.userAgentData
@@ -129,7 +129,7 @@ async function connect(read) {
   $('hint').textContent = 'Keep the FM-1 connected until the transfer finishes.'
   $('save').hidden = true
   working(true)
-  message('Connecting to the FM-1…')
+  message(read === readUSB ? 'Select FM1 and click Connect.' : 'Connecting to the FM-1…')
   try {
     const data = await read(transfer.signal, value => {
       $('progress').value = value

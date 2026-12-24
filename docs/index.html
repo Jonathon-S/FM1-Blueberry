@@ -11,7 +11,7 @@
 <script defer src="archive.js"></script>
 <script defer src="midi.js?v=010"></script>
 <script defer src="usb.js?v=011"></script>
-<script defer src="app.js?v=011"></script>
+<script defer src="app.js?v=011b"></script>
 </head>
 <body>
 <main>
@@ -20,10 +20,10 @@
     <div><h1>Blueberry Projects</h1><p>FM-1 project exporter</p></div>
   </header>
   <section>
-    <div class="heading"><h2>Source</h2><small><span id="version">Blueberry 0.1.11+ for WebUSB</span></small></div>
+    <div class="heading"><h2>Source</h2><small><span id="version">Blueberry 0.1.11 or later</span></small></div>
     <p id="browserNotice" hidden>To connect your FM-1 over USB, open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
     <button id="connect" class="primary">Connect FM-1 via USB</button>
-    <p id="hint">Stop playback, save and choose FM1 when prompted.</p>
+    <p id="hint">Stop playback and let saving finish. Connect by USB, then choose FM1.</p>
     <button id="midi" hidden>Use MIDI for Blueberry 0.1.9 or 0.1.10</button>
     <input id="files" type="file" accept=".bin,.json" multiple hidden>
     <button id="choose">
@@ -54,8 +54,8 @@
     </div>
   </section>
   <footer>
-    <p>Older firmware or full backups? <a href="https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.10/Blueberry-Projects-Mac.zip">Download the Mac app</a></p>
-    <nav><a href="https://github.com/Jonathon-S/FM1-Blueberry/tree/main/projects">Instructions &amp; source</a>
+    <p>Older firmware or full backups? <a href="https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/Blueberry-Projects-Mac.zip">Download the Mac app</a></p>
+    <nav><a href="https://github.com/Jonathon-S/FM1-Blueberry/tree/main/projects">How to export projects</a>
     <a href="https://github.com/Jonathon-S/FM1-Blueberry/blob/main/SAMPLES-NOTICE.md">Sample credits</a></nav>
   </footer>
 </main>
