@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Use synthetic fixtures only. Serve ../docs locally, with no private files under it.
+const {chromium} = require('playwright')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const crypto = require('node:crypto')
+async function test() {
+  const browser = await chromium.launch({executablePath:process.env.CHROME, headless:true})
+  try {
+    const page = await browser.newPage({viewport:{width:960,height:830}})
+    page.setDefaultTimeout(60000)
+    page.on('pageerror', e => {throw e})
+    page.on('request', r => {assert.equal(r.method(),'GET')})
+    page.on('console', log=>{ if (log.type()==='error') console.log(log.text()) })
+    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:8774/')
+    await page.screenshot({path:'build/desktop.png'})
+    assert(await page.isDisabled('#export'))
+    const upload = file => page.setInputFiles('#files', file)
+    async function waitFor(selector) {
+      await page.waitForSelector(selector+', #status.error')
+      if (await page.isVisible('#status.error')) throw Error(await page.innerText('#status'))
+    }
+    await upload({name:'wrong.bin',mimeType:'application/octet-stream',buffer:Buffer.alloc(15)})
+    await page.waitForSelector('#status.error')
+    assert(await page.isDisabled('#export'))
+    const fixture = 'build/test35-PUYA.bin'
+    const pair = (sha256) => ({name:'backup.json', mimeType:'application/json',buffer:Buffer.from(JSON.stringify({sha256}))})
+    const backup = {name:'backup.bin',mimeType:'application/octet-stream',buffer:fs.readFileSync(fixture)}
+    await upload([backup,pair('wrong')])
+    await page.waitForSelector('#status.error')
+    assert.match(await page.innerText('#status'),/checksum/)
+    const hash = crypto.createHash('sha256').update(backup.buffer).digest('hex')
+    async function save(name) {
+      await page.click('#export')
+      await waitFor('#save')
+      const download=page.waitForEvent('download')
+      await page.click('#save')
+      await (await download).saveAs('build/'+name+'.zip')
+      console.log(name,await page.innerText('#status'))
+    }
+    await upload([backup,pair(hash)])
+    await waitFor('#export:enabled')
+    assert.match(await page.innerText('#detail'),/verified/)
+    await page.setViewportSize({width:375,height:800})
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth))
+    await page.screenshot({path:'build/mobile.png',fullPage:true})
+    await save('web35')
+    await page.selectOption('#projects','1')
+    await page.click('#mix')
+    await page.click('#stems')
+    await save('webData')
+    await upload('build/disabled.bin')
+    await waitFor('#export:enabled')
+    await page.click('#stems')
+    await page.click('#dry')
+    await page.click('#sends')
+    await page.click('#mix')
+    await save('webDry')
+    await page.click('#sends')
+    await page.click('#wet')
+    await upload('build/test36-PUYA.bin')
+    await waitFor('#export:enabled')
+    await save('web36')
+  } finally { await browser.close() }
+}
+test().catch(e => {console.error(e);process.exitCode=1})

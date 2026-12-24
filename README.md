@@ -18,6 +18,24 @@ The 63-second demo shows Blueberry 0.1.6 running in the FM-1 emulator. Drum samp
 
 Keep that backup if switching from another firmware. Blueberry can reclaim space occupied by save data it cannot use.
 
+## Export projects
+
+[![Download Blueberry Projects for Mac](assets/download-projects.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.6/Blueberry-Projects-Mac.zip)
+
+**Mac · Apple silicon · macOS 14 or later**
+
+1. Unzip Blueberry Projects and open it. Stop playback, save your work and connect the FM-1 by USB.
+2. Choose a destination and select the stereo mix, track stems or FX sends. Click **Export projects**.
+3. Wait for **FM-1 back online** before disconnecting. The Mac finishes processing the audio and opens the folder in Finder.
+
+The Mac app is ad hoc signed. macOS may ask you to approve it in Privacy & Security.
+
+**[Open Blueberry Projects in your browser](https://jonathon-s.github.io/FM1-Blueberry/)**
+
+Choose a saved `.bin` backup and its optional `.json` checksum file. Select the audio you want, click **Export ZIP**, then **Download ZIP**. Processing stays on your device. Use the Mac app for direct USB access.
+
+Both versions include a full backup. Keep the archive private. [Export options and source](projects/)
+
 ## Features
 
 ### Sequencer
