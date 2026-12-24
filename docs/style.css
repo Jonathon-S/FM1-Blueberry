@@ -61,3 +61,4 @@ progress { width:100%; height:9px; margin:0 0 14px }
 #connect { width:100%; margin:12px 0 7px }
 #hint { font-size:13px; text-align:center }
 #choose { padding:13px 17px }
+#midi { display:block; margin:3px auto; padding:5px; font-size:13px; background:transparent; color:var(--light); text-decoration:underline; text-underline-offset:3px }

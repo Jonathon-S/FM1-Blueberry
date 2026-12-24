@@ -3,13 +3,19 @@ const $ = id => document.getElementById(id)
 const effects = ['reverb','delay','chorus'].map($)
 let worker, files, transfer, catalog, busy = false
 
-// Browser branding only controls the recommendation. Keep USB available wherever Web MIDI works.
+// The normal USB control pipe and the older MIDI transport are independent.
+const hasUSB = typeof navigator.usb?.requestDevice === 'function'
+const defaultHint = hasUSB ? 'Stop playback, save and choose FM1 when prompted.' :
+  'Stop playback, save and allow MIDI access when prompted.'
 const hasMidi = typeof navigator.requestMIDIAccess === 'function'
 const browser = navigator.userAgentData
 const recommended = browser && !browser.mobile &&
   browser.brands.some(({brand}) => brand === 'Google Chrome' || brand === 'Microsoft Edge')
-$('browserNotice').hidden = hasMidi && recommended
-$('connect').hidden = $('hint').hidden = !hasMidi
+$('browserNotice').hidden = (hasUSB || hasMidi) && recommended
+$('connect').hidden = $('hint').hidden = !hasUSB && !hasMidi
+$('midi').hidden = !hasUSB || !hasMidi
+$('hint').textContent = defaultHint
+if (!hasUSB) $('version').textContent = hasMidi ? 'Blueberry 0.1.9+ for MIDI' : ''
 
 function message(text = '', error = false) {
   $('status').textContent = text
@@ -25,7 +31,7 @@ function resetDownload() {
 }
 function working(value) {
   busy = value
-  for (const id of ['options','projects','choose','connect']) $(id).disabled = value
+  for (const id of ['options','projects','choose','connect','midi']) $(id).disabled = value
   $('export').disabled = !catalog
   $('export').hidden = value
   $('stop').hidden = !value
@@ -36,13 +42,13 @@ function fail(text) {
   working(false)
   message(text,true)
 }
-function load(list) {
+function load(list, viaMidi = false) {
   if (!list.length || busy) return
   worker?.terminate()
   const direct = list instanceof Uint8Array
   files = direct ? list : Array.from(list)
   catalog = null
-  $('hint').textContent = 'Stop playback, save and allow MIDI access when prompted.'
+  $('hint').textContent = defaultHint
   $('connect').textContent = 'Connect FM-1 via USB'
   resetDownload()
   $('selection').hidden = $('warning').hidden = true
@@ -69,7 +75,7 @@ function load(list) {
         $('warning').hidden = false
       }
       working(false)
-      if (direct) $('connect').textContent = 'Read FM-1 again'
+      if (direct && !(viaMidi && hasUSB)) $('connect').textContent = 'Read FM-1 again'
       message()
     } else if (data.type === 'progress') {
       $('progress').value = data.value
@@ -116,7 +122,7 @@ $('export').onclick = () => {
   worker.postMessage({options,slots})
 }
 
-$('connect').onclick = async () => {
+async function connect(read) {
   if (busy) return
   transfer = new AbortController()
   const previousHint = $('hint').textContent
@@ -125,13 +131,13 @@ $('connect').onclick = async () => {
   working(true)
   message('Connecting to the FM-1…')
   try {
-    const data = await readFM1(transfer.signal, value => {
+    const data = await read(transfer.signal, value => {
       $('progress').value = value
       message('Reading projects · '+Math.round(value * 100)+'%')
     })
     transfer.signal.throwIfAborted()
     working(false)
-    load(data)
+    load(data, read === readFM1)
   } catch (error) {
     const stopped = transfer.signal.aborted
     working(false)
@@ -145,3 +151,5 @@ $('connect').onclick = async () => {
     transfer = null
   }
 }
+$('connect').onclick = () => connect(hasUSB ? readUSB : readFM1)
+$('midi').onclick = () => connect(readFM1)

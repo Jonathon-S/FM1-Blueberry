@@ -20,6 +20,7 @@ async function test() {
       const other = await browser.newPage({viewport:{width:375,height:800}})
       await other.addInitScript(({brand,mobile,midi}) => {
         Object.defineProperty(navigator, 'userAgentData', {value:brand ? {brands:[{brand}],mobile} : undefined})
+        Object.defineProperty(navigator,'usb',{value:undefined})
         if (!midi) Object.defineProperty(navigator,'requestMIDIAccess',{value:undefined})
       }, {brand,mobile,midi})
       await other.goto(url)
@@ -35,6 +36,9 @@ async function test() {
       }
       await other.close()
     }
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator,'usb',{value:{requestDevice(){throw Error('Unexpected USB request')}}})
+    })
     await page.goto(url)
     assert(await page.isHidden('#browserNotice') && await page.isVisible('#connect'))
     await page.screenshot({path:'build/desktop.png'})
@@ -62,6 +66,8 @@ async function test() {
       await (await download).saveAs('build/'+name+'.zip')
       console.log(name,await page.innerText('#status'))
     }
+    await require('./browser-usb.cjs')(page, waitFor, save)
+    await page.reload()
     await require('./browser-midi.cjs')(page, waitFor, save)
     await upload([backup,pair(hash)])
     await waitFor('#export:enabled')

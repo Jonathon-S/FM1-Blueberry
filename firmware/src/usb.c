@@ -600,6 +600,11 @@ static void ep0_service(void)
     wvalue = (uint16_t)(s[2] | s[3] << 8);
     wlength = (uint16_t)(s[6] | s[7] << 8);
     switch ((uint32_t)s[0] << 8 | s[1]) {
+#ifdef BLUEBERRY_USB_PROJECTS
+    case 0xc0bb:                                        /* device vendor IN only */
+        if (usb_project_control(wvalue, (uint16_t)(s[4] | s[5] << 8), wlength)) return;
+        goto stall;
+#endif
     case 0x0005:                                        /* SET_ADDRESS */
         usb.pend_addr = s[2] & 0x7Fu;
         usb.has_pend_addr = 1;

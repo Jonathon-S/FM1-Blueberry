@@ -47,6 +47,10 @@
 #ifndef FELUCCA_UAC_TONE
 #define FELUCCA_UAC_TONE 0       /* bench: the USB input sends test triangles instead of the music */
 #endif
+#if !defined(FELUCCA_FLASH) || FELUCCA_FLASH
+#define BLUEBERRY_USB_PROJECTS 1
+static int usb_project_control(uint16_t block, uint16_t index, uint16_t length);
+#endif
 #include "usb.c"
 #ifndef FELUCCA_UART
 #define FELUCCA_UART 1           /* TRS MIDI IN on UART1 (3.5 mm jack) */
@@ -93,7 +97,8 @@ static int st_read(uint32_t off, void *dst, uint32_t n)   /* 256-byte IRQ-off wi
     return 0;
 }
 static uint32_t usb_project_next; /* any erase or program invalidates a USB snapshot */
-static int st_erase(uint32_t off)
+static volatile uint32_t usb_store_epoch; /* odd during a write, read by the control endpoint */
+static int st_erase_impl(uint32_t off)
 {
     usb_project_next = 0;
     if (!flash_ok || !FL_STORE_OK(off, 0x1000u))
@@ -129,7 +134,7 @@ static int st_erase(uint32_t off)
     }
     return -9;
 }
-static int st_prog(uint32_t off, const void *src, uint32_t n)
+static int st_prog_impl(uint32_t off, const void *src, uint32_t n)
 {
     usb_project_next = 0;
     if (!flash_ok || !FL_STORE_OK(off, n))
@@ -147,8 +152,23 @@ static int st_prog(uint32_t off, const void *src, uint32_t n)
     }
     return 0;
 }
+static int st_erase(uint32_t off)
+{
+    usb_store_epoch++;
+    int rc = st_erase_impl(off);
+    usb_store_epoch++;
+    return rc;
+}
+static int st_prog(uint32_t off, const void *src, uint32_t n)
+{
+    usb_store_epoch++;
+    int rc = st_prog_impl(off,src,n);
+    usb_store_epoch++;
+    return rc;
+}
 #define ST_XIP_PTR(off) fm1_xip_ptr(off)   /* sloop-lab: storage.c st_xip, an object read where it is (fm1_xip.h) */
 #include "storage.c"
+#include "usb_project_control.c"
 #endif
 // #include "upreset.c"          /* user presets (read in the XIP window; the host test keeps a RAM mirror) */
 #include "minimal_project.c"

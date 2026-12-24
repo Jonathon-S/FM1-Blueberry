@@ -8,7 +8,8 @@ import tempfile
 import zipfile
 
 build = Path('build')
-for name, fixture, audio in [('web35','test35-PUYA','wet'), ('web36','test36-PUYA','wet'),
+for name, fixture, audio in [('control35','control35','wet'), ('control36','control36','wet'),
+                             ('web35','test35-PUYA','wet'), ('web36','test36-PUYA','wet'),
                              ('webDry','disabled','dry'), ('webData','test35-PUYA','data')]:
     with tempfile.TemporaryDirectory(dir=build) as tmp, zipfile.ZipFile(build/(name+'.zip')) as web:
         assert web.testzip() is None
@@ -20,7 +21,10 @@ for name, fixture, audio in [('web35','test35-PUYA','wet'), ('web36','test36-PUY
         subprocess.run([build/'Runner', source, dest], check=True, env=dict(os.environ,TEST_AUDIO=audio))
         root, = dest.iterdir()
         assert json.loads(web.read('Library.json')) == json.loads((root/'Library.json').read_bytes())
-        assert web.read(next(p for p in web.namelist() if p.endswith('.bin'))) == data
+        if name.startswith('control'):
+            assert not any(p.startswith('Backup/') for p in web.namelist())
+        else:
+            assert web.read(next(p for p in web.namelist() if p.endswith('.bin'))) == data
         expected = {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()
                     and p.parent.name != 'Backup' and not (name=='webData' and p.relative_to(root).parts[0].startswith('00 '))}
         assert expected == {p for p in web.namelist() if not p.startswith('Backup/')}

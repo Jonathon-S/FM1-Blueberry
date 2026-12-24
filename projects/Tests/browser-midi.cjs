@@ -38,7 +38,7 @@ module.exports = async function testMidi(page, waitFor, save) {
   await setFixture(35)
   async function connect(mode) {
     await page.evaluate(mode=>window.scenario=mode,mode)
-    await page.click('#connect')
+    await page.click('#midi')
   }
   for (const [mode, pattern] of [['absent',/not found/],['duplicate',/just one/],['denied',/Allow MIDI/],
       ['disconnect',/disconnected/],['busy',/Stop playback/],['silent',/FM-1 detected, but no reply.*normal mode.*0\.1\.9/]]) {
