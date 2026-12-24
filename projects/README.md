@@ -2,7 +2,7 @@
 
 [Download for Mac](https://github.com/Jonathon-S/FM1-Blueberry/releases/download/v0.1.6/Blueberry-Projects-Mac.zip) · [Open in a browser](https://jonathon-s.github.io/FM1-Blueberry/)
 
-Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6. It also reads section-instrument saves in format 36. No firmware update is required.
+Blueberry Projects exports saved songs and the working song from Blueberry 0.1.6 and 0.1.7. It also reads section-instrument saves in format 36. No firmware update is required.
 
 ## From an FM-1
 

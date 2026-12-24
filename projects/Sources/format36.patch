@@ -330,7 +330,7 @@ index 3a64d60..a84ac96 100644
 @@ -133 +178,0 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
 -        if(e->section>=MINI_SECTIONS || (!vel && note>=MINI_LOCK_PARAMS))return -1;
 diff --git a/firmware/src/minimal_ui.c b/firmware/src/minimal_ui.c
-index 792dd17..1e4900d 100644
+index 2a4a09a..bb0fafc 100644
 --- a/firmware/src/minimal_ui.c
 +++ b/firmware/src/minimal_ui.c
 @@ -424,0 +425 @@ static const char *mini_param_label(uint32_t slot, const param_desc_t *d)
@@ -338,7 +338,7 @@ index 792dd17..1e4900d 100644
 @@ -781,0 +783 @@ static void ui_input(void)
 +                        if(setting==&ms.instrument_scope)mini_instruments_mode(next);
 diff --git a/tests/minimal_test.c b/tests/minimal_test.c
-index c1b5038..0fdabac 100644
+index 0c28822..e63ec10 100644
 --- a/tests/minimal_test.c
 +++ b/tests/minimal_test.c
 @@ -217 +217 @@ static void check_settings_screen(void) {

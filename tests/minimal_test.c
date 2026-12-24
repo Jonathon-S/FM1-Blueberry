@@ -138,8 +138,8 @@ static void check_position(void) {
     uint32_t section=mini_seq_edit?mini_edit_section:mini_section;
     for(uint32_t position=0;position<MINI_SECTIONS && !(mini_seq_edit&&mini_action==MA_MOVE);position++) {
         uint32_t i=ms.section_order[position];
-        assert(screen[177*240+13+position*20]==swap16(i==mini_section && !mini_perform()?C_WHITE:C_BLACK));
-        assert(screen[198*240+13+position*20]==swap16((mini_seq_edit || mini_mute_edit) && i==mini_edit_section && !(mini_perform() && i==mini_section)?C_HI:i==mini_section?C_WHITE:C_BLACK));
+        assert(screen[177*240+13+position*20]==swap16(i==mini_section?C_WHITE:C_BLACK));
+        assert(screen[198*240+13+position*20]==swap16(i==mini_section?C_WHITE:mini_seq_edit && !mini_seq_hold_drawn && i==mini_edit_section?C_HI:C_BLACK));
         if(i!=mini_section) {
             uint32_t lit=0;
             for(uint32_t y=176;y<198;y++)for(uint32_t x=14+position*20;x<26+position*20;x++) {
@@ -327,7 +327,7 @@ static void check_position_ui(const char *worst_case_path) {
     mini_project_enter(PJ_MENU);
     go_home();ui_draw();assert(notice_blank());mini_save_failed=0;
     mini_section_req=2;fm1_ms=(fm1_ms/800+1)*800+400;ui.force=1;ui_draw();check_position();
-    assert(screen[176*240+52]==swap16(C_HI));
+    assert(screen[176*240+52]==swap16(C_BLACK));
     fm1_ms+=400;ui_draw();check_position();assert(screen[176*240+52]==swap16(C_HI));
     mini_section_req=-1;mini_loop=2;mini_lo=2;mini_hi=4;ui.force=1;ui_draw();
     for(uint32_t bar=0;bar<8;bar++)assert(screen[214*240+2+bar*30]==swap16(bar>=2&&bar<=4?C_REC:C_BLACK));

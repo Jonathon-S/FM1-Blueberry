@@ -928,8 +928,8 @@ static void mini_position(uint32_t section, uint32_t bar, uint32_t step)
     static uint8_t previous_sections[MINI_SECTIONS+7], previous_step = 255;
     static uint32_t previous_bars;
     static uint8_t previous_queued;
-    uint8_t state[MINI_SECTIONS+7] = {section, pending+1, ((mini_mute_edit || mini_perform()) && pending>=0)?(fm1_ms/400u)&1u:0,
-                                   (mini_seq_edit || mini_mute_edit) && !mini_seq_hold_drawn ? mini_edit_section+1u : 0, move | (mini_perform()<<1), 0, 0};
+    uint8_t state[MINI_SECTIONS+7] = {section, pending+1, pending>=0?(fm1_ms/400u)&1u:0,
+                                   mini_seq_edit && !mini_seq_hold_drawn && mini_edit_section != section ? mini_edit_section+1u : 0, move | (mini_perform()<<1), 0, 0};
     for (uint32_t id = 0; id < MINI_SECTIONS; id++) if (ms.enabled[id]) state[5+id/8u] |= (uint8_t)(1u<<(id%8u));
     memcpy(state+7,ms.section_order,MINI_SECTIONS);
     if (mini_position_invalid || (move && mini_move_running) || memcmp(state,previous_sections,sizeof state)) {
@@ -941,12 +941,9 @@ static void mini_position(uint32_t section, uint32_t bar, uint32_t step)
         int32_t x = move ? mini_move_position(id,0) : 10 + (int32_t)i * 20;
         int32_t y = move ? mini_move_position(id,1) : 4;
         char letter[2] = {(char)('A' + id),0};
-        if (id == section) {
-            if (mini_perform()) cv_rect(x+2,y+22,16,2,C_WHITE);
-            else cv_rect(x+2,y,16,24,C_WHITE);
-        }
-        cv_text(x+4,y,&FONT_M,letter,mini_perform()?C_HI:id==section?C_BLACK:lifted?C_WHITE:ms.enabled[id]?C_HI:C_LINE);
-        if (state[3] && id == mini_edit_section && !(mini_perform() && id == section)) cv_rect(x+2,y+22,16,2,C_HI);
+        if (id == section) cv_rect(x+2,y,16,24,C_WHITE);
+        cv_text(x+4,y,&FONT_M,letter,id==section?C_BLACK:lifted?C_WHITE:mini_perform()||ms.enabled[id]?C_HI:C_LINE);
+        if (state[3] == id+1u) cv_rect(x+2,y+22,16,2,C_HI);
         if ((int32_t)id == pending && !state[2]) {
             cv_rect(x+2,y,16,1,C_HI); cv_rect(x+2,y+23,16,1,C_HI);
             cv_rect(x+2,y,1,24,C_HI); cv_rect(x+17,y,1,24,C_HI);
