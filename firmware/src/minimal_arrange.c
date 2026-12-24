@@ -284,6 +284,7 @@ static int mini_edit_copy(uint32_t source, uint32_t target)
         else mini_copy_events(source, target, &src, &dst, mutes);
     } else if (mini_index_unordered()) mini_reindex_limit(mini_extent);
     if (target >= MINI_BARS) {
+        if(ms.instrument_scope)mini_instruments_copy(source-MINI_BARS,target-MINI_BARS,mutes);
         ms.bars[target - MINI_BARS] = ms.bars[source - MINI_BARS];
         ms.bar_off[target - MINI_BARS] = ms.bar_off[source - MINI_BARS];
         /* The destination keeps its own per-section mutes (COPY skips muted tracks). */

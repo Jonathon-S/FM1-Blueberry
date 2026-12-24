@@ -167,6 +167,7 @@ static void mini_init_mode(int startup)
         if (i == MINI_SECTIONS) ms.enabled[mini_section] = 1;
         else mini_section = ms.section_order[i];
     }
+    mini_instruments_init();
     mini_apply_mutes();
     mini_bar = (uint8_t)mini_first_bar(mini_section);
     mini_step = 0;

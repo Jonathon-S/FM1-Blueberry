@@ -8,7 +8,7 @@ enum { MSET_KNOB_SENS, MSET_PUNCH_VELOCITY, MSET_RANDOMISE,
        MSET_REC_BRIGHTNESS, MSET_GLOW, MSET_SCHEME, MSET_START_PRESET,
        MSET_START_TRACK, MSET_START_CATEGORY, MSET_SHUF_SCOPE, MSET_RECORD_ARP,
        MSET_COMP_KNOB, MSET_COMP_RATIO, MSET_COMP_ATTACK, MSET_PRESET_ORDER, MSET_DELAY_GLIDE, MSET_VEL_CURVE, MSET_SHOW_LOCKS, MSET_PROB_SCOPE,
-       MSET_BRK_SEQ, MSET_PLAY_COLOUR, MSET_FX_NOTES, MSET_USB_SYNC, MSET_VEL_SCOPE, MSET_REC_LOCKS };
+       MSET_BRK_SEQ, MSET_PLAY_COLOUR, MSET_FX_NOTES, MSET_USB_SYNC, MSET_VEL_SCOPE, MSET_INSTRUMENTS, MSET_REC_LOCKS };
 /* Full names for the reader; the value column shows mini_setting_display_text aliases. */
 static const char *const MINI_CHANGE_MODES[]={"INSTANT","END OF BAR","END OF SECTION"};
 static const char *const MINI_SHUFFLE_SCOPES[]={"GLOBAL","TRACK"};
@@ -66,6 +66,7 @@ static const struct {const char *name;uint8_t *value;uint8_t first,count;const c
     /* GLOBAL (default): GLOBAL2 VEL is one value for every track; TRACK: each track's own (ms.track_vel), first taken
      * from the global value, which is kept. */
     {"VEL",&ms.vel_scope,0,2,MINI_SHUFFLE_SCOPES},
+    {"INSTRUMENTS",&ms.instrument_scope,0,2,(const char *const[]){"GLOBAL","SECTION"}},
     /* OFF: knob turns (and MIDI CC, ARP, REPEAT rate) while recording change the sound but write no step locks;
      * notes still record and existing locks still play. */
     {"RECORD P-LOCKS",&ms.rec_locks_off,0,2,(const char *const[]){"OFF","ON"}}   /* shown reversed: stored 0 = ON */
@@ -74,7 +75,7 @@ static const struct {const char *name;uint8_t setting[4];} MINI_SETTING_PAGES[]=
     {"CONTROLS",{MSET_KNOB_SENS,MSET_VEL_CURVE,MSET_PUNCH_VELOCITY,MSET_RANDOMISE}},
     {"PLAYBACK",{MSET_PLAY_MODE,MSET_SWITCH,MSET_MUTES,MSET_USB_SYNC}},
     {"SEQUENCER 1",{MSET_RECORD_ARP,MSET_SHUF_SCOPE,MSET_PROB_SCOPE,MSET_VEL_SCOPE}},   /* the three scopes together */
-    {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,255,255}},
+    {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,MSET_INSTRUMENTS,255}},
     {"SOUND",{MSET_SENDS,MSET_DELAY_GLIDE,MSET_COMP_KNOB,MSET_COMP_RATIO}},   /* row 4 shows RATIO or ATTACK: mini_setting_at */
     {"STARTUP",{MSET_START_TRACK,MSET_START_CATEGORY,MSET_START_PRESET,MSET_PRESET_ORDER}},
     {"DISPLAY 1",{MSET_BRIGHTNESS,MSET_REC_BRIGHTNESS,MSET_GLOW,MSET_SCHEME}},
@@ -139,6 +140,7 @@ static int mini_startup_turn(uint32_t index,int32_t delta)
 static uint8_t mini_startup_random;
 static int mini_song_empty(void)
 {
+    if(ms.instrument_scope)return 0;
     for(uint32_t i=0;i<MINI_EVENTS;i++)if(ms.event[i].vel && !mini_is_lock(&ms.event[i]))return 0;
     return 1;
 }

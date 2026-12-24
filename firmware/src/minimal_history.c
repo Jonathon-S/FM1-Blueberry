@@ -14,6 +14,7 @@ static void mini_capture(void)
     ms.selected = song.sel;
     ms.section = mini_section;
     for (i = 0; i < NTRK; i++) {
+        if(ms.instrument_scope)mini_patch_save(&ms.instrument[mini_section][i],i);
         ms.engine[i] = trk[i].eng_req;
         ms.preset[i] = trk[i].preset;
         ms.octave[i] = mini_octave[i];

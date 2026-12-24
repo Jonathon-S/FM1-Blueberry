@@ -93,6 +93,7 @@ static void decoder(void)
 static void reverse(void)
 {
     static int32_t truth[50000];
+    brk_reverse_t cache={0};
     for(uint32_t h=0;h<BRK_POOL;h++) {
         const brk_hit_t *x=&BRK_HITS[h];const uint8_t *pk=BRK_ADPCM+x->off;brk_play_t d={0};d.idx=x->idx0;
         unsigned spacing=(x->slot==8u || x->slot==9u)?128u:BRK_CHK_SPACING;
@@ -104,8 +105,24 @@ static void reverse(void)
             truth[k]=brk_adpcm(&d,(pk[k>>1]>>((k&1)*4))&15);
         }
         brk_play_t b={0};b.hit=(uint8_t)h;b.pos=(x->samples-1u)<<16;int32_t y[CTL];uint32_t i=0,more=1;
-        while(more){more=brk_stream_rev(&b,65536u,y,CTL);for(uint32_t j=0;j<CTL && i+2u<=x->samples-1u;j++,i++)if(more || j<CTL)assert(y[j]==truth[x->samples-2u-i]);}
+        while(more){more=brk_stream_rev(&b,65536u,y,CTL,&cache);for(uint32_t j=0;j<CTL && i+2u<=x->samples-1u;j++,i++)if(more || j<CTL)assert(y[j]==truth[x->samples-2u-i]);}
         assert(i+2u>=x->samples-1u);
+        /* Change speed at block boundaries and reuse the slot on every hit. */
+        b.pos=(x->samples-1u)<<16;
+        uint32_t r=b.pos;
+        for(unsigned block=0;r;block++){
+            static const uint32_t steps[]={32768,79001,260000,9911};
+            uint32_t step=steps[block%4];
+            more=brk_stream_rev(&b,step,y,CTL,&cache);
+            for(unsigned j=0;j<CTL;j++){
+                if(r<step){assert(!y[j]);continue;}
+                r-=step;
+                uint32_t k=r>>16;
+                assert(y[j]==truth[k]+(((truth[k+1]-truth[k])*(int32_t)((r&65535u)>>1))>>15));
+            }
+            assert(b.pos==r && more==(r>=step));
+            if(!more)break;
+        }
     }
 }
 static void play(void)

@@ -303,8 +303,10 @@ static void first_crash(unsigned kit, int chip)
     }
 }
 
+#include "section_instruments_test.h"
 int main(void)
 {
+    section_instrument_test();section_transition_audio();section_parameter_test();
     for(int chip=0;chip<=1;chip++){
         first_crash(55,chip);   /* BIRCH */
         first_crash(32,chip);   /* RUST, still playing after the one-second save deadline */

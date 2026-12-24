@@ -1,19 +1,21 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Two song banks at the start of the save area (hal/fm1_flash.h), 14 sectors each: a full 8000-event song is 54.6 KB.
+/* Two song banks at the start of the save area (hal/fm1_flash.h), 14 sectors each: even 8000 notes plus all 88 patches fit.
  * Existing data is protected; only erased or owned space is writable. */
 #define MINI_BANK0 0xC2000u
 #define MINI_BANK1 0xD0000u
 #define MINI_BANK_BYTES (56u * 1024u)
 #define MINI_PAYLOAD 256u
-#define MINI_STORE_VERSION 35u
+#define MINI_STORE_VERSION 36u
 #define MINI_STORE_PREFIX ((uint32_t)__builtin_offsetof(mini_store_t, event))
 #define MINI_STORE_SUFFIX ((uint32_t)(sizeof(mini_store_t) - __builtin_offsetof(mini_store_t,quantise)))
-#define MINI_STORE_META_BYTES (MINI_STORE_PREFIX + MINI_STORE_SUFFIX)
+#define MINI_STORE_FULL (MINI_STORE_PREFIX + MINI_STORE_SUFFIX)
+#define MINI_STORE_BASE (MINI_STORE_PREFIX + (uint32_t)(__builtin_offsetof(mini_store_t,instrument) - __builtin_offsetof(mini_store_t,quantise)))
+#define MINI_STORE_META_BYTES (ms.instrument_map ? MINI_STORE_FULL : MINI_STORE_BASE)
 #define MINI_STORE_MAX_BYTES (MINI_BANK_BYTES - MINI_PAYLOAD)
-_Static_assert(MINI_STORE_META_BYTES + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLOAD <= MINI_BANK_BYTES,
+_Static_assert(MINI_STORE_BASE + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLOAD <= MINI_BANK_BYTES,
                "all 8000 notes fit without per-role extensions");
-_Static_assert(MINI_BANK_BYTES % 4096u == 0u && MINI_STORE_META_BYTES + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLOAD > MINI_BANK_BYTES - 4096u,
-               "the banks are no larger than a full song needs");
+_Static_assert(MINI_BANK_BYTES % 4096u == 0u && MINI_STORE_FULL + 2u + (MINI_EVENTS * 49u + 7u) / 8u + MINI_PAYLOAD <= MINI_BANK_BYTES,
+               "all 8000 notes fit with all 88 instruments");
 typedef struct { uint32_t magic, version, size, seq, crc, reserved[2], hcrc; } mini_header_t;
 enum { MINI_BANK_EMPTY = -1 };
 static int8_t mini_bank = MINI_BANK_EMPTY;
@@ -23,7 +25,7 @@ static uint8_t mini_store_read_uncertain;
 #define MINI_OWNER_MAGIC 0x314F4E4Du
 static uint32_t mini_store_meta(uint32_t version){(void)version;return MINI_STORE_META_BYTES;}
 static int mini_store_format(uint32_t version,uint32_t size)
-{return version==MINI_STORE_VERSION && size>=MINI_STORE_META_BYTES+2u && size<=MINI_STORE_MAX_BYTES;}
+{return version==MINI_STORE_VERSION && size>=MINI_STORE_BASE+2u && size<=MINI_STORE_MAX_BYTES;}
 static uint32_t mini_bank_offset(uint32_t bank) { return bank ? MINI_BANK1 : MINI_BANK0; }
 /* Positive for a valid record, zero for invalid data, negative for unreadable data. */
 static int mini_bank_valid_at(uint32_t off, uint32_t bytes, mini_header_t *h)

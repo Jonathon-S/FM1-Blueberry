@@ -422,6 +422,7 @@ static const char *mini_param_label(uint32_t slot, const param_desc_t *d)
     return d->label;
 }
 #include "minimal_palette_sync.c"
+#include "minimal_instruments.c"
 #include "minimal_history.c"
 #include "minimal_text.c"
 /* KIT REV's label: an arrow < - > whose left head fades in with the reverse share and right head with the forward share
@@ -779,6 +780,7 @@ static void ui_input(void)
                         *setting = mini_setting_reversed(index) ? (uint8_t)(1u-next) : next;
                         if(setting==&ms.preset_order && next)mini_preset_key=rng(); /* a fresh order now; reboots draw another */
                         if(setting==&ms.vel_scope && next)for(uint32_t t=0;t<NTRK;t++)if(!ms.track_vel[t])ms.track_vel[t]=(uint8_t)(ms.velocity_sensitivity+1u);   /* first TRACK: from the global value */
+                        if(setting==&ms.instrument_scope)mini_instruments_mode(next);
                         if(setting==&ms.mute_scope)mini_apply_mutes();
                         mini_touch_settings();
                         mini_changed();

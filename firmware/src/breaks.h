@@ -94,7 +94,15 @@ static __attribute__((noinline)) uint32_t brk_stream(brk_play_t *b,uint32_t step
 /* Backwards: b->pos is the read position (Q16 source samples), falling by step per output sample. The block's samples
  * come from the checkpoint at or below the lowest one it needs; returns 0 once it reaches the hit's start. */
 #define BRK_REV_WINDOW 136u   /* source samples a block can need: 32 at +36 semitones (step x4) and the interpolation */
-static uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n)
+/* A reverse voice was decoding up to 511 preceding samples every block.
+ * Keep exact decoder states at 32-sample intervals on the first walk. A
+ * voice owns its cache on either core. The tag also covers slot reuse. */
+typedef struct {
+    uint32_t tag,count;
+    int16_t pred[BRK_CHK_SPACING/32u];
+    uint8_t idx[BRK_CHK_SPACING/32u];
+} brk_reverse_t;
+static __attribute__((noinline)) uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n,brk_reverse_t *cache)
 {
     const brk_hit_t *h=&BRK_HITS[b->hit];const uint8_t *codes=BRK_ADPCM+h->off;
     uint32_t r=b->pos,need=step*n,lo=r>need?(r-need)>>16:0u,hi=(r>>16)+1u;
@@ -104,7 +112,18 @@ static uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n
     /* Bound the repeated ADPCM work for long rides and crashes. */
     unsigned shift=(h->slot==8u || h->slot==9u)?7u:9u;
     uint32_t cp=lo>>shift,k=cp<<shift;
-    d.pred=BRK_CHK_PRED[h->chk+cp];d.idx=BRK_CHK_IDX[h->chk+cp];
+    uint32_t tag=((uint32_t)b->hit<<16)|cp,slot=(lo-k)>>5;
+    if(cache->tag==tag && slot<cache->count){
+        d.pred=cache->pred[slot];d.idx=cache->idx[slot];k+=slot<<5;
+    } else {
+        d.pred=BRK_CHK_PRED[h->chk+cp];d.idx=BRK_CHK_IDX[h->chk+cp];
+        cache->tag=tag;cache->count=slot+1u;
+        for(uint32_t i=0;;i++){
+            cache->pred[i]=(int16_t)d.pred;cache->idx[i]=d.idx;
+            if(i==slot)break;
+            for(uint32_t end=k+32u;k<end;k++)brk_adpcm(&d,(codes[k>>1]>>((k&1u)*4u))&15u);
+        }
+    }
     for(;k<=hi;k++){int32_t v=brk_adpcm(&d,(codes[k>>1]>>((k&1u)*4u))&15u);if(k>=lo)w[k-lo]=(int16_t)v;}
     uint32_t more=1;
     for(uint32_t i=0;i<n;i++) {
@@ -223,7 +242,8 @@ static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t
     brk_play_t b={s->motion,s->phase,s->morph,(int16_t)(s->random&0xFFFFu),s->morph,s->mip,s->previous_mip};
     int32_t y[CTL];
     uint32_t step=brk_step((t->p[P_TRANS]-128)*16+(int32_t)s->velocity);
-    uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):MINI_FAR(brk_stream)(&b,step,y,n);
+    static brk_reverse_t reverse[A_VOICE_STORAGE_COUNT];
+    uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n,&reverse[s-a_voices]):MINI_FAR(brk_stream)(&b,step,y,n);
     s->motion=b.pos;s->phase=b.frac;s->morph=b.pred;s->random=(uint16_t)b.prev;s->mip=b.idx;
     static tsvf_t lp0;if(!lp0.a1)tsvf_coef(&lp0,BRK_CUT,40);   /* the anti-image low-pass, fully open: computed once */
     /* FLTENV CUT, its envelope (AMT) and the filter LFO move the same low-pass, never above BRK_CUT: per block, as the

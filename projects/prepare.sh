@@ -12,8 +12,8 @@ for format in 35 36; do
   mkdir -p "$root/tests"
   cp -R ../firmware "$root/"
   cp ../tests/{minimal_test,cpu1_host}.c "$root/tests/"
-  if [[ $format == 36 ]]; then
-    patch -f -s -d "$root" -p1 < Sources/format36.patch
+  if [[ $format == 35 ]]; then
+    patch -f -s -d "$root" -p1 < Sources/format35.patch
   fi
   python3 Sources/routing.py "$root"
 done

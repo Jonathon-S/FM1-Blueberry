@@ -4,6 +4,8 @@
 
 Export your working song and saved projects as project files, stereo mixes, track stems and effects. Audio is processed on your computer.
 
+**Upgrading to 0.1.12?** Export your songs before installing. The new firmware clears songs from older public releases. This exporter reads both formats. Keep a full flash backup for recovery. Individual project files cannot be imported into the firmware.
+
 ## Export over USB in your browser
 
 **Blueberry 0.1.11 or later** · No app or M-Flasher needed.
@@ -15,7 +17,7 @@ Export your working song and saved projects as project files, stereo mixes, trac
 5. Wait for **Safe to disconnect**. You can now unplug the FM-1. Keep the browser tab open.
 6. Choose the projects and audio you want. Click **Export ZIP**, then **Download ZIP** when it appears.
 
-Unzip the download. Each project has its own folder. **Sections** contains the audio for each section with events, even if you disabled it in the song.
+Unzip the download. Each project has its own folder. **Sections** contains the audio for each section with events, even if you disabled it in the song. In 0.1.12, section stems use the instruments and presets saved for that section.
 
 The browser reads saved projects without changing the FM-1 or restarting it. For a full device backup, use the Mac app.
 
@@ -75,7 +77,7 @@ bash web.sh
 python3 -m http.server 8774 --bind 127.0.0.1 --directory ../docs
 ```
 
-Both builds use disposable renderer copies under `build/`. The format 36 delta and export routing apply to those copies only. GitHub Pages serves the static files under `docs/`.
+Both builds use disposable renderer copies under `build/`. The current renderer reads format 36. The build applies `Sources/format35.patch` to a separate copy for older public saves. GitHub Pages serves the static files under `docs/`.
 
 The integration tests require synthetic emulator fixtures in `build/` named `test35-PUYA.bin`, `test35-UCUN.bin`, `test36-PUYA.bin` and `jump8.bin`. They are not bundled. Run `bash Tests/run.sh` after the Mac build, then `bash Tests/midi-export.sh` to generate USB replies from the firmware code. With the local site running, Node.js 22.15+ and Playwright installed, run `node Tests/browser.cjs` and `python3 Tests/compare.py`. The tests use simulated USB and compare browser archives to native exports. Never use personal backups as fixtures.
 

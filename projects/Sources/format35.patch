@@ -1,0 +1,415 @@
+diff --git b/firmware/src/breaks.h a/firmware/src/breaks.h
+index 82430c8..f110da8 100644
+--- b/firmware/src/breaks.h
++++ a/firmware/src/breaks.h
+@@ -97,9 +97 @@ static __attribute__((noinline)) uint32_t brk_stream(brk_play_t *b,uint32_t step
+-/* A reverse voice was decoding up to 511 preceding samples every block.
+- * Keep exact decoder states at 32-sample intervals on the first walk. A
+- * voice owns its cache on either core. The tag also covers slot reuse. */
+-typedef struct {
+-    uint32_t tag,count;
+-    int16_t pred[BRK_CHK_SPACING/32u];
+-    uint8_t idx[BRK_CHK_SPACING/32u];
+-} brk_reverse_t;
+-static __attribute__((noinline)) uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n,brk_reverse_t *cache)
++static uint32_t brk_stream_rev(brk_play_t *b,uint32_t step,int32_t *y,uint32_t n)
+@@ -115,12 +107 @@ static __attribute__((noinline)) uint32_t brk_stream_rev(brk_play_t *b,uint32_t
+-    uint32_t tag=((uint32_t)b->hit<<16)|cp,slot=(lo-k)>>5;
+-    if(cache->tag==tag && slot<cache->count){
+-        d.pred=cache->pred[slot];d.idx=cache->idx[slot];k+=slot<<5;
+-    } else {
+-        d.pred=BRK_CHK_PRED[h->chk+cp];d.idx=BRK_CHK_IDX[h->chk+cp];
+-        cache->tag=tag;cache->count=slot+1u;
+-        for(uint32_t i=0;;i++){
+-            cache->pred[i]=(int16_t)d.pred;cache->idx[i]=d.idx;
+-            if(i==slot)break;
+-            for(uint32_t end=k+32u;k<end;k++)brk_adpcm(&d,(codes[k>>1]>>((k&1u)*4u))&15u);
+-        }
+-    }
++    d.pred=BRK_CHK_PRED[h->chk+cp];d.idx=BRK_CHK_IDX[h->chk+cp];
+@@ -245,2 +226 @@ static __attribute__((noinline)) void brk_render(track_t *t,voice_t *v,a_voice_t
+-    static brk_reverse_t reverse[A_VOICE_STORAGE_COUNT];
+-    uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n,&reverse[s-a_voices]):MINI_FAR(brk_stream)(&b,step,y,n);
++    uint32_t more=s->pad[0]&BRK_REV?brk_stream_rev(&b,step,y,n):MINI_FAR(brk_stream)(&b,step,y,n);
+diff --git b/firmware/src/minimal_arrange.c a/firmware/src/minimal_arrange.c
+index 29684e3..fa5b593 100644
+--- b/firmware/src/minimal_arrange.c
++++ a/firmware/src/minimal_arrange.c
+@@ -287 +286,0 @@ static int mini_edit_copy(uint32_t source, uint32_t target)
+-        if(ms.instrument_scope)mini_instruments_copy(source-MINI_BARS,target-MINI_BARS,mutes);
+diff --git b/firmware/src/minimal_history.c a/firmware/src/minimal_history.c
+index 1dfa20e..5ef9afc 100644
+--- b/firmware/src/minimal_history.c
++++ a/firmware/src/minimal_history.c
+@@ -17 +16,0 @@ static void mini_capture(void)
+-        if(ms.instrument_scope)mini_patch_save(&ms.instrument[mini_section][i],i);
+diff --git b/firmware/src/minimal_init.c a/firmware/src/minimal_init.c
+index 7ad609d..b4ebcb0 100644
+--- b/firmware/src/minimal_init.c
++++ a/firmware/src/minimal_init.c
+@@ -170 +169,0 @@ static void mini_init_mode(int startup)
+-    mini_instruments_init();
+diff --git b/firmware/src/minimal_instruments.c a/firmware/src/minimal_instruments.c
+deleted file mode 100644
+index 0f8c46b..0000000
+--- b/firmware/src/minimal_instruments.c
++++ /dev/null
+@@ -1,81 +0,0 @@
+-/* SPDX-License-Identifier: GPL-3.0-only */
+-/* The project is the patch cache. No preset lookup or NOR read at a jump. */
+-static uint8_t mini_patch_section;
+-static void mini_patch_save(mini_patch_t *p,uint32_t k)
+-{
+-    const track_t *t=&trk[k];
+-    p->engine=t->eng_req;p->preset=t->preset;p->user=t->user;
+-    for(uint32_t i=0;i<P_COUNT;i++)p->p[i]=(int8_t)mini_lock_base_value(k,i,t->p[i]);
+-    for(uint32_t i=0;i<MOD_COUNT;i++)p->mod[i]=(int8_t)mini_lock_base_value(k,P_COUNT+i,t->mod[i]);
+-    p->p[P_LEVEL]=p->p[P_PAN]=p->p[P_MUTE]=p->p[P_PRIO]=p->p[P_TFLT]=0;
+-    memcpy(p->hit,ms.brk_hit[k],sizeof p->hit);
+-}
+-static void mini_patch_load(uint32_t k,const mini_patch_t *p)
+-{
+-    track_t *t=&trk[k];
+-    for(uint32_t i=0;i<P_COUNT;i++)
+-        if(i!=P_LEVEL && i!=P_PAN && i!=P_MUTE && i!=P_PRIO && i!=P_TFLT)t->p[i]=p->p[i];
+-    t->p[P_E7]=(uint8_t)p->p[P_E7];
+-    for(uint32_t i=0;i<MOD_COUNT;i++)t->mod[i]=p->mod[i];
+-    memcpy(ms.brk_hit[k],p->hit,sizeof p->hit);
+-    t->eng_req=p->engine;t->preset=p->preset;t->user=p->user;
+-    voice_requests[k]=0;
+-}
+-/* Retire old owners now. Posting a panic for the next block would kill the
+- * first incoming notes. The normal 8-block fade uses the outgoing controls. */
+-static void mini_patch_switch(uint32_t k,mini_patch_t *from,const mini_patch_t *to)
+-{
+-    mini_patch_t temporary;
+-    if(!from)from=&temporary;
+-    mini_patch_save(from,k);
+-    if(!memcmp(from,to,sizeof *to))return;
+-    mini_locks_release_track(k);
+-    sound_change(&trk[k]);
+-    if(mini_notes.on[k] || mini_arp_sequence.count[k])mini_release_track_sequence(k);
+-    mini_track_panic(k);
+-    panic_req&=(uint8_t)~(1u<<k);
+-    mini_patch_load(k,to);
+-    ui.force=1;
+-}
+-static void mini_instruments_switch(void)
+-{
+-    if(mini_section==mini_patch_section)return;
+-    for(uint32_t k=0;k<NTRK;k++)
+-        mini_patch_switch(k,mini_patch_section<MINI_SECTIONS?&ms.instrument[mini_patch_section][k]:0,
+-                          &ms.instrument[mini_section][k]);
+-    mini_patch_section=mini_section;
+-}
+-static void mini_instruments_mode(uint32_t per_section)
+-{
+-    if(!ms.instrument_map){
+-        for(uint32_t k=0;k<NTRK;k++)mini_patch_save(&ms.instrument[0][k],k);
+-        for(uint32_t s=1;s<MINI_SECTIONS;s++)memcpy(ms.instrument[s],ms.instrument[0],sizeof ms.instrument[0]);
+-        ms.instrument_map=1;
+-        mini_patch_section=mini_section;
+-    } else if(per_section)mini_instruments_switch();
+-    else {
+-        for(uint32_t k=0;k<NTRK;k++)mini_patch_save(&ms.instrument[mini_section][k],k);
+-        mini_patch_section=MINI_SECTIONS;
+-    }
+-}
+-static void mini_instruments_copy(uint32_t src,uint32_t dst,uint8_t muted)
+-{
+-    if(src==dst)return;
+-    for(uint32_t k=0;k<NTRK;k++)if(!(muted&(1u<<k))){
+-        mini_patch_t *p=&ms.instrument[dst][k];
+-        if(src==mini_section)mini_patch_save(p,k);
+-        else *p=ms.instrument[src][k];
+-        if(dst==mini_section)mini_patch_switch(k,0,p);
+-    }
+-}
+-static void mini_instruments_init(void)
+-{
+-    mini_patch_section=MINI_SECTIONS;
+-    if(!ms.instrument_scope)return;
+-    if(!ms.instrument_map){mini_instruments_mode(1);return;}
+-    mini_patch_section=mini_section;
+-    for(uint32_t k=0;k<NTRK;k++){
+-        mini_patch_load(k,&ms.instrument[mini_section][k]);
+-        trk[k].engine=trk[k].eng_req;
+-    }
+-}
+diff --git b/firmware/src/minimal_seq.c a/firmware/src/minimal_seq.c
+index 34749f8..927769a 100644
+--- b/firmware/src/minimal_seq.c
++++ a/firmware/src/minimal_seq.c
+@@ -56,2 +55,0 @@ static uint32_t mini_play_from, mini_play_due;
+-static void mini_instruments_switch(void);
+-static void mini_instruments_copy(uint32_t src,uint32_t dst,uint8_t muted);
+@@ -60 +57,0 @@ static void mini_apply_mutes(void)
+-    if(ms.instrument_scope)mini_instruments_switch();
+@@ -606 +603 @@ static void mini_stop(void)
+-    if (was_playing) { mini_start_position(); if(ms.instrument_scope)mini_apply_mutes(); }   /* the position rows show where PLAY will begin (they redraw on any change) */
++    if (was_playing) mini_start_position();   /* the position rows show where PLAY will begin (they redraw on any change) */
+@@ -828,12 +824,0 @@ static uint32_t mini_key_velocity(uint32_t track, uint32_t note)
+-static void mini_track_panic(uint32_t i)
+-{
+-    mini_midi_panic(i);
+-    trk_all_off(&trk[i]);
+-    trk[i].nheld = 0;
+-    trk[i].arp_note = 0;
+-    memset(mini_refs[i],0,sizeof mini_refs[i]);
+-    for (uint32_t k = 0; k < 27u; k++) if (key_track[k] == i) {
+-        mini_key_mask_clear(&key_pending,1u<<k); mini_key_mask_clear(&key_pending_record,1u<<k);
+-        mini_key_finish(k); key_event[k] = MINI_NONE; key_on[k] = 0;
+-    }
+-}
+@@ -849 +834,9 @@ static MINI_RARE void events_requests(void)             /* RECORD ARP mode, tran
+-        mini_track_panic(i);
++        mini_midi_panic(i);
++        trk_all_off(&trk[i]);
++        trk[i].nheld = 0;
++        trk[i].arp_note = 0;
++        memset(mini_refs[i],0,sizeof mini_refs[i]);
++        for (uint32_t k = 0; k < 27u; k++) if (key_track[k] == i) {
++            mini_key_mask_clear(&key_pending,1u<<k); mini_key_mask_clear(&key_pending_record,1u<<k);
++            mini_key_finish(k); key_event[k] = MINI_NONE; key_on[k] = 0;
++        }
+diff --git b/firmware/src/minimal_settings_controls.h a/firmware/src/minimal_settings_controls.h
+index 852047c..49a386f 100644
+--- b/firmware/src/minimal_settings_controls.h
++++ a/firmware/src/minimal_settings_controls.h
+@@ -11 +11 @@ enum { MSET_KNOB_SENS, MSET_PUNCH_VELOCITY, MSET_RANDOMISE,
+-       MSET_BRK_SEQ, MSET_PLAY_COLOUR, MSET_FX_NOTES, MSET_USB_SYNC, MSET_VEL_SCOPE, MSET_INSTRUMENTS, MSET_REC_LOCKS };
++       MSET_BRK_SEQ, MSET_PLAY_COLOUR, MSET_FX_NOTES, MSET_USB_SYNC, MSET_VEL_SCOPE, MSET_REC_LOCKS };
+@@ -69 +68,0 @@ static const struct {const char *name;uint8_t *value;uint8_t first,count;const c
+-    {"INSTRUMENTS",&ms.instrument_scope,0,2,(const char *const[]){"GLOBAL","SECTION"}},
+@@ -78 +77 @@ static const struct {const char *name;uint8_t setting[4];} MINI_SETTING_PAGES[]=
+-    {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,MSET_INSTRUMENTS,255}},
++    {"SEQUENCER 2",{MSET_BRK_SEQ,MSET_REC_LOCKS,255,255}},
+@@ -143 +141,0 @@ static int mini_song_empty(void)
+-    if(ms.instrument_scope)return 0;
+diff --git b/firmware/src/minimal_song.h a/firmware/src/minimal_song.h
+index dc6262b..7f6c4c1 100644
+--- b/firmware/src/minimal_song.h
++++ a/firmware/src/minimal_song.h
+@@ -35,7 +34,0 @@ static int16_t mini_lock_value(const mini_event_t *e)
+-/* Sound controls fit in signed bytes except for the unsigned selector P_E7.
+- * The five mixer fields are zero in snapshots so mixer changes never retrigger. */
+-typedef struct {
+-    uint8_t engine,preset,user;
+-    int8_t p[P_COUNT],mod[MOD_COUNT];
+-    uint8_t hit[12];
+-} mini_patch_t;
+@@ -109,4 +101,0 @@ typedef struct {
+-    /* Zero until first enabled. Selection is independent of shuffled browse order. */
+-    uint8_t instrument_scope, instrument_map;
+-    mini_patch_t instrument[MINI_SECTIONS][NTRK];
+-    uint16_t section_events[MINI_SECTIONS];
+diff --git b/firmware/src/minimal_store.c a/firmware/src/minimal_store.c
+index f60e326..030afbf 100644
+--- b/firmware/src/minimal_store.c
++++ a/firmware/src/minimal_store.c
+@@ -2 +2 @@
+-/* Two song banks at the start of the save area (hal/fm1_flash.h), 14 sectors each: even 8000 notes plus all 88 patches fit.
++/* Two song banks at the start of the save area (hal/fm1_flash.h), 14 sectors each: a full 8000-event song is 54.6 KB.
+@@ -8 +8 @@
+-#define MINI_STORE_VERSION 36u
++#define MINI_STORE_VERSION 35u
+@@ -11,3 +11 @@
+-#define MINI_STORE_FULL (MINI_STORE_PREFIX + MINI_STORE_SUFFIX)
+-#define MINI_STORE_BASE (MINI_STORE_PREFIX + (uint32_t)(__builtin_offsetof(mini_store_t,instrument) - __builtin_offsetof(mini_store_t,quantise)))
+-#define MINI_STORE_META_BYTES (ms.instrument_map ? MINI_STORE_FULL : MINI_STORE_BASE)
++#define MINI_STORE_META_BYTES (MINI_STORE_PREFIX + MINI_STORE_SUFFIX)
+@@ -15 +13 @@
+-_Static_assert(MINI_STORE_BASE + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLOAD <= MINI_BANK_BYTES,
++_Static_assert(MINI_STORE_META_BYTES + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLOAD <= MINI_BANK_BYTES,
+@@ -17,2 +15,2 @@ _Static_assert(MINI_STORE_BASE + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLO
+-_Static_assert(MINI_BANK_BYTES % 4096u == 0u && MINI_STORE_FULL + 2u + (MINI_EVENTS * 49u + 7u) / 8u + MINI_PAYLOAD <= MINI_BANK_BYTES,
+-               "all 8000 notes fit with all 88 instruments");
++_Static_assert(MINI_BANK_BYTES % 4096u == 0u && MINI_STORE_META_BYTES + 2u + (MINI_EVENTS * 53u + 7u) / 8u + MINI_PAYLOAD > MINI_BANK_BYTES - 4096u,
++               "the banks are no larger than a full song needs");
+@@ -28 +26 @@ static int mini_store_format(uint32_t version,uint32_t size)
+-{return version==MINI_STORE_VERSION && size>=MINI_STORE_BASE+2u && size<=MINI_STORE_MAX_BYTES;}
++{return version==MINI_STORE_VERSION && size>=MINI_STORE_META_BYTES+2u && size<=MINI_STORE_MAX_BYTES;}
+diff --git b/firmware/src/minimal_store_codec.c a/firmware/src/minimal_store_codec.c
+index a84ac96..3a64d60 100644
+--- b/firmware/src/minimal_store_codec.c
++++ a/firmware/src/minimal_store_codec.c
+@@ -2,4 +2 @@
+-/* GLOBAL uses 53 bits per note, 46 per lock. With section sounds, group
+- * events by section on save, keeping their order within each section. This
+- * saves four bits per event without rounding gates, velocities or timing.
+- * Only the foreground writer does the extra passes. */
++/* Persist active events only: 53 bits per note, 46 per track lock, with lossless timing. */
+@@ -14 +11 @@ static int mini_payload_read(uint32_t off, void *dst, uint32_t n)
+-typedef struct { uint32_t acc,bits,index,field,count,section; } mini_store_encoder_t;
++typedef struct { uint32_t acc,bits,index,field,count; } mini_store_encoder_t;
+@@ -19 +15,0 @@ static uint32_t mini_store_size(uint32_t *count)
+-    memset(ms.section_events,0,sizeof ms.section_events);
+@@ -26 +21,0 @@ static uint32_t mini_store_size(uint32_t *count)
+-        if(ms.instrument_map){ms.section_events[e->section]++;bits-=4u;}
+@@ -36,10 +31,2 @@ static uint8_t mini_store_next(mini_store_encoder_t *s)
+-            while(s->index<MINI_EVENTS) {
+-                const mini_event_t *e=&ms.event[s->index];
+-                if(e->vel && (!ms.instrument_map || e->section==s->section))break;
+-                s->index++;
+-            }
+-            if(s->index==MINI_EVENTS) {
+-                if(!ms.instrument_map || ++s->section==MINI_SECTIONS){s->bits=8u;break;}
+-                s->index=0;
+-                continue;
+-            }
++            while (s->index < MINI_EVENTS && !ms.event[s->index].vel) s->index++;
++            if (s->index == MINI_EVENTS) { s->bits = 8u; break; }
+@@ -51,3 +38 @@ static uint8_t mini_store_next(mini_store_encoder_t *s)
+-        case 0: value = e->section | (e->track << 4) | (e->step << 7); width = 15;
+-            if(ms.instrument_map){value>>=4;width=11;}
+-            break;
++        case 0: value = e->section | (e->track << 4) | (e->step << 7); width = 15; break;
+@@ -74 +59 @@ static void mini_store_block(uint8_t *block,uint32_t off,uint32_t n,mini_store_e
+-        s->acc=s->bits=s->index=s->field=s->section=0;
++        s->acc=s->bits=s->index=s->field=0;
+@@ -113 +98 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-    uint32_t meta=MINI_STORE_BASE,count;
++    uint32_t meta=MINI_STORE_META_BYTES,count;
+@@ -117,5 +101,0 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-    if(ms.instrument_scope>1 || ms.instrument_map>1 || ms.instrument_scope>ms.instrument_map)return -1;
+-    if(ms.instrument_map){
+-        if(size<MINI_STORE_FULL+2u || mini_payload_read(off+meta,(uint8_t *)&ms+__builtin_offsetof(mini_store_t,instrument),MINI_STORE_FULL-meta))return -1;
+-        meta=MINI_STORE_FULL;
+-    }
+@@ -135,17 +114,0 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-    uint32_t total=0;
+-    if(ms.instrument_map)for(uint32_t j=0;j<MINI_SECTIONS;j++){
+-        total+=ms.section_events[j];
+-        for(uint32_t k=0;k<NTRK;k++){
+-            const mini_patch_t *p=&ms.instrument[j][k];
+-            if(p->engine>=NENGINES || p->preset>=a_preset_count(p->engine) || p->user>MINI_USER_SLOTS ||
+-               (uint8_t)p->p[P_E7]>=a_selector_count(p->engine))return -1;
+-            for(uint32_t i=0;i<P_E0;i++){
+-                const param_desc_t *d=dd_source_desc(p->engine,(uint8_t)p->p[P_E7],i);
+-                if(!d)d=&TP[i];
+-                if(p->p[i]<d->min || p->p[i]>d->max)return -1;
+-            }
+-            for(uint32_t i=0;i<MOD_COUNT;i++)if(p->mod[i]<0)return -1;
+-            if((uint8_t)p->p[P_WAVE_A]>WT_BASE_WAVES || (uint8_t)p->p[P_WAVE_B]>WT_BASE_WAVES)return -1;
+-            for(uint32_t h=0;h<sizeof p->hit;h++)if(p->hit[h]>BRK_POOL)return -1;
+-        }
+-    }
+@@ -154,2 +117 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-    if(count>MINI_EVENTS || ms.magic!=MINI_MAGIC || (ms.instrument_map && total!=count))return -1;
+-    uint32_t group=0,end=ms.section_events[0];
++    if(count>MINI_EVENTS || ms.magic!=MINI_MAGIC)return -1;
+@@ -159 +121 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-        if (mini_store_bits(&s,ms.instrument_map?11:15,&pos) || mini_store_bits(&s, 7, &vel) ||
++        if (mini_store_bits(&s, 15, &pos) || mini_store_bits(&s, 7, &vel) ||
+@@ -162,4 +123,0 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-        if(ms.instrument_map){
+-            while(i>=end)end+=ms.section_events[++group];
+-            pos=(pos<<4)|group;
+-        }
+@@ -169,6 +127,2 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-        if(e->section>=MINI_SECTIONS || (!vel && note>=MINI_LOCK_PARAMS))return -1;
+-        /* A section lock can be dormant in GLOBAL mode. Accept either saved
+-         * instrument. Playback applies the active track's parameter limits. */
+-        uint32_t engine=ms.engine[e->track];
+-        uint32_t section=ms.instrument_map?ms.instrument[e->section][e->track].engine:engine;
+-        if(!vel && (note==P_WAVE_A || note==P_WAVE_B) && ((!wt_endpoints_available(engine) && !wt_endpoints_available(section)) || mini_lock_value(e)<0 || mini_lock_value(e)>WT_BASE_WAVES))return -1;
++        uint32_t engine=ms.engine[e->track]<NENGINES?ms.engine[e->track]:0u;
++        if(!vel && (note==P_WAVE_A || note==P_WAVE_B) && (!wt_endpoints_available(engine) || mini_lock_value(e)<0 || mini_lock_value(e)>WT_BASE_WAVES))return -1;
+@@ -176 +130 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
+-        if(!vel && note==P_E7 && (mini_lock_value(e)<0 || (mini_lock_value(e)>=(int32_t)a_selector_count(engine) && mini_lock_value(e)>=(int32_t)a_selector_count(section))))return -1;
++        if(!vel && note==P_E7 && (mini_lock_value(e)<0 || mini_lock_value(e)>=(int32_t)a_selector_count(engine)))return -1;
+@@ -178,0 +133 @@ static int mini_store_decode(uint32_t off, uint32_t size, uint32_t version)
++        if(e->section>=MINI_SECTIONS || (!vel && note>=MINI_LOCK_PARAMS))return -1;
+diff --git b/firmware/src/minimal_ui.c a/firmware/src/minimal_ui.c
+index b1d384e..672d9a4 100644
+--- b/firmware/src/minimal_ui.c
++++ a/firmware/src/minimal_ui.c
+@@ -425 +424,0 @@ static const char *mini_param_label(uint32_t slot, const param_desc_t *d)
+-#include "minimal_instruments.c"
+@@ -783 +781,0 @@ static void ui_input(void)
+-                        if(setting==&ms.instrument_scope)mini_instruments_mode(next);
+diff --git b/tests/minimal_test.c a/tests/minimal_test.c
+index 2c2fb30..38952c0 100644
+--- b/tests/minimal_test.c
++++ a/tests/minimal_test.c
+@@ -407,30 +407,24 @@ static void check_engine_controls(void) {
+-    unsigned total=0;
+-    uint8_t seen[NENGINES][256]={0};
+-    for(unsigned c=0;c<MINI_CATEGORIES;c++)for(unsigned i=0,n=mini_preset_count(c);i<n;i++){
+-        uint32_t ref=mini_preset_at(c,i),e=MINI_REF_ENGINE(ref),pi=MINI_REF_PRESET(ref);
+-        assert(ENGINES[e]->render==additive_render && !seen[e][pi]++);
+-        mini_apply_ref(TSEL,ref,1);render(16);go_home();ui_draw();check_header_row();
+-        assert(mini_track_ref(TSEL)==ref && mini_track_category(TSEL)==c);
+-        assert(TSEL->p[P_E7]==mini_preset_selector(e,pi));
+-        const char *name=mini_preset_name(TSEL);
+-        assert(str_eq(name,mini_ref_name(ref)) && *name && text_w(&FONT_M,name)<=96);
+-        for(const char *q=name;*q;q++)assert(*q>=32 && *q<127 && q-name<8);
+-        mini_patch_t p;
+-        mini_patch_save(&p,song.sel);
+-        for(unsigned k=0;k<P_COUNT;k++){
+-            if(k==P_LEVEL || k==P_PAN || k==P_MUTE || k==P_PRIO || k==P_TFLT)continue;
+-            assert((k==P_E7?(uint8_t)p.p[k]:p.p[k])==TSEL->p[k]);
+-        }
+-        const wt_glass_t *glass=e==WT_GLASS_ENGINE && pi>=ENGINES[e]->npresets?&WT_GLASS[pi-ENGINES[e]->npresets]:0;
+-        for(unsigned k=0;k<MOD_COUNT;k++){
+-            int expected=glass?glass->mod[k]:A_PRESET_MOD[a_source_category(e)][a_source_preset(e,pi)][k];
+-            if(k==MOD_VIB_DEPTH)expected=mini_vib_position(expected);
+-            assert(p.mod[k]==expected && p.mod[k]==TSEL->mod[k]);
+-        }
+-        mini_page(MP_SOUND1);
+-        for(unsigned slot=0;slot<4;slot++){
+-            int16_t *value;const param_desc_t *d=mini_param(slot,&value);
+-            if(!d)continue;
+-            assert(value && d->max>d->min);
+-            turn(EN_K1+slot,*value<d->max?1:-1);
+-            assert(*value>=d->min && *value<=d->max);
++    uint32_t total=0;
++    for(uint32_t category=0;category<NENGINES;category++) {
++        set_engine_of(TSEL,category);
++        assert(ENGINES[category]->render==additive_render && mini_preset_count(category)==ENGINES[category]->npresets);
++        for(uint32_t position=0;position<mini_preset_count(category);position++) {
++            uint32_t pi=mini_preset_at(category,position);
++            apply_preset_to(TSEL,pi);render(16);go_home();ui_draw();check_header_row();
++            assert(TSEL->preset==pi && TSEL->p[P_E7]==ENGINES[category]->presets[pi].e[7]);
++            assert(str_eq(mini_preset_name(TSEL),ENGINES[category]->presets[pi].name));
++            const char *name=mini_preset_name(TSEL);uint32_t length=0;
++            for(const char *p=name;*p;p++){assert(*p>=32 && *p<127);length++;}
++            assert(length && length<=8 && text_w(&FONT_M,name)<=96);
++            for(uint32_t other=0;other<pi;other++)assert(!str_eq(name,ENGINES[category]->presets[other].name));
++            for(uint32_t mod=0;mod<MOD_COUNT;mod++)assert(TSEL->mod[mod]==A_PRESET_MOD[a_source_category(category)][a_source_preset(category,pi)][mod]);
++            mini_page(MP_SOUND1);
++            for(uint32_t slot=0;slot<4;slot++) {
++                int16_t *value;const param_desc_t *d=mini_param(slot,&value);
++                assert(d && value && d->max>d->min);
++                int32_t id=mini_param_id(slot);int16_t shared=TSEL->p[id];
++                mini_param_change(song.sel,id,64,-1);turn(EN_K1+slot,1);
++                mini_param(slot,&value);assert(*value>64 || d->max<=64);
++
++            }
++            total++;
+@@ -438 +431,0 @@ static void check_engine_controls(void) {
+-        total++;
+@@ -440 +433 @@ static void check_engine_controls(void) {
+-    assert(total==488);puts("PASS: 14 browse categories and 488 visible sounds fit section snapshots");
++    assert(total==275);puts("PASS: eleven categories/275 visible presets, four dedicated drums, shared renderer, controls and saved LFO defaults");
+@@ -490 +482,0 @@ int main(int argc,char **argv) {
+-            uint32_t previous=ui.page;
+@@ -492,0 +485 @@ int main(int argc,char **argv) {
++            else if(pg==MP_SEL) {assert(song.sel==0);assert(mini_meter_bank==((t+1)%2)*4);}
+@@ -494,2 +487 @@ int main(int argc,char **argv) {
+-            if(pg==MP_SEL)assert(mini_meter_bank==(song.sel<4?0:4));
+-            ui_draw();assert(ui.page==mini_edit_page(previous));
++            assert(ui.page==pg);
+@@ -504,3 +496,3 @@ int main(int argc,char **argv) {
+-        assert(TSEL->eng_req==e);
+-        uint32_t c=mini_track_category(TSEL),old_preset=mini_track_ref(TSEL);turn(EN_PRESET,1);
+-        assert(mini_track_ref(TSEL)==mini_preset_at(c,(mini_preset_position(c,old_preset)+1u)%mini_preset_count(c)));
++        assert(TSEL->eng_req==e);uint32_t n=ENGINES[e]->npresets;
++        uint32_t old_preset=TSEL->preset;turn(EN_PRESET,1);assert(TSEL->eng_req==e);
++        assert(TSEL->preset==mini_preset_at(e,(mini_preset_position(e,old_preset)+1u)%mini_preset_count(e)));
+@@ -526,2 +517,0 @@ int main(int argc,char **argv) {
+-    /* Undo the knob sweep before testing a single straight, immediate note. */
+-    ms.count_in=0;ms.repeat_mode=0;trk[0].p[P_AMODE]=0;ms.track_shuffle[0]=0;song.g[G_SWING]=0;
+@@ -592 +582 @@ int main(int argc,char **argv) {
+-    printf("PASS: 8 tracks, 14 categories, all pages, fixed controls, gestures, looping, recording, release, audio\n");
++    printf("PASS: 8 tracks, 9 categories, all pages, fixed controls, gestures, looping, recording, release, audio\n");

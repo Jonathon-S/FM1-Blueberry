@@ -53,8 +53,11 @@ static void mini_live_set(uint32_t ti, uint32_t note, uint32_t count)
 static int mini_gate_on(uint32_t ti, uint32_t slot) { return (mini_notes.on[ti] >> slot) & 1u; }
 static uint32_t mini_play_from, mini_play_due;
 #include "minimal_locks.c"
+static void mini_instruments_switch(void);
+static void mini_instruments_copy(uint32_t src,uint32_t dst,uint8_t muted);
 static void mini_apply_mutes(void)
 {
+    if(ms.instrument_scope)mini_instruments_switch();
     for (uint32_t t = 0; t < NTRK; t++) {
         int mute = !!((ms.mute_scope?ms.section_mute[mini_section]:ms.global_mute) & (1u << t));
         if (mute && !trk[t].p[P_MUTE]) trk_all_off(&trk[t]);
@@ -600,7 +603,7 @@ static void mini_stop(void)
     song.playing = song.rec = 0;mini_record_epoch++;mini_record_skip_reset();
     mini_cancel_section_request();
     mini_last_grid = 0xFFFFFFFFu;
-    if (was_playing) mini_start_position();   /* the position rows show where PLAY will begin (they redraw on any change) */
+    if (was_playing) { mini_start_position(); if(ms.instrument_scope)mini_apply_mutes(); }   /* the position rows show where PLAY will begin (they redraw on any change) */
 }
 static void mini_next_bar(void)
 {
@@ -822,6 +825,18 @@ static uint32_t mini_key_velocity(uint32_t track, uint32_t note)
     return 100;
 }
 #include "minimal_arp.c"
+static void mini_track_panic(uint32_t i)
+{
+    mini_midi_panic(i);
+    trk_all_off(&trk[i]);
+    trk[i].nheld = 0;
+    trk[i].arp_note = 0;
+    memset(mini_refs[i],0,sizeof mini_refs[i]);
+    for (uint32_t k = 0; k < 27u; k++) if (key_track[k] == i) {
+        mini_key_mask_clear(&key_pending,1u<<k); mini_key_mask_clear(&key_pending_record,1u<<k);
+        mini_key_finish(k); key_event[k] = MINI_NONE; key_on[k] = 0;
+    }
+}
 static MINI_RARE void events_requests(void)             /* RECORD ARP mode, transport and panic requests */
 {
     uint32_t i;
@@ -831,15 +846,7 @@ static MINI_RARE void events_requests(void)             /* RECORD ARP mode, tran
         transport_req = 0;
     }
     for (i = 0; i < NTRK; i++) if ((panic_req >> i) & 1u) {
-        mini_midi_panic(i);
-        trk_all_off(&trk[i]);
-        trk[i].nheld = 0;
-        trk[i].arp_note = 0;
-        memset(mini_refs[i],0,sizeof mini_refs[i]);
-        for (uint32_t k = 0; k < 27u; k++) if (key_track[k] == i) {
-            mini_key_mask_clear(&key_pending,1u<<k); mini_key_mask_clear(&key_pending_record,1u<<k);
-            mini_key_finish(k); key_event[k] = MINI_NONE; key_on[k] = 0;
-        }
+        mini_track_panic(i);
 
     }
     panic_req = 0;

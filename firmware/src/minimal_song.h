@@ -32,6 +32,13 @@ static int16_t mini_lock_value(const mini_event_t *e)
     uint32_t bits = ((uint32_t)(e->vel & 127u) << 8) | e->gate;
     return (int16_t)((int32_t)(bits ^ 0x4000u) - 0x4000);
 }
+/* Sound controls fit in signed bytes except for the unsigned selector P_E7.
+ * The five mixer fields are zero in snapshots so mixer changes never retrigger. */
+typedef struct {
+    uint8_t engine,preset,user;
+    int8_t p[P_COUNT],mod[MOD_COUNT];
+    uint8_t hit[12];
+} mini_patch_t;
 /* Settings SECTION CHANGE (stored 1..3): when a requested jump lands. */
 enum { MINI_CHANGE_INSTANT = 1, MINI_CHANGE_BAR, MINI_CHANGE_SECTION };
 typedef struct {
@@ -99,6 +106,10 @@ typedef struct {
     union { uint8_t spare_jump; uint8_t prob_global_miss; }; /* 100 - the GLOBAL PROB % (0 = 100 %, so the former free HOLD SEQ JUMP byte needs no default). */
     uint16_t master_attack, master_release; /* Milliseconds; payload format30. */
     uint8_t brk_hit[NTRK][12]; /* Format 35: BREAKS HIT swaps per track and key, 0 the kit's own, else 1 + pool hit (breaks.h). */
+    /* Zero until first enabled. Selection is independent of shuffled browse order. */
+    uint8_t instrument_scope, instrument_map;
+    mini_patch_t instrument[MINI_SECTIONS][NTRK];
+    uint16_t section_events[MINI_SECTIONS];
 } mini_store_t;
 /* Monotonic project/undo selector cache. Updates piggyback on existing event work;
  * configuration checks never scan the 10,000-event pool under IRQ-off. */

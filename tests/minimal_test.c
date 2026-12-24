@@ -404,33 +404,40 @@ static void check_header_row(void) {
         if((!mini_track_scope_page(ui.page)&&!mini_master_page(ui.page))||y<60||y>=(mini_master_page(ui.page)?102:90))   /* COMP and TONE share the master scope */assert(screen[y*240+x]==swap16(C_BLACK));
 }
 static void check_engine_controls(void) {
-    uint32_t total=0;
-    for(uint32_t category=0;category<NENGINES;category++) {
-        set_engine_of(TSEL,category);
-        assert(ENGINES[category]->render==additive_render && mini_preset_count(category)==ENGINES[category]->npresets);
-        for(uint32_t position=0;position<mini_preset_count(category);position++) {
-            uint32_t pi=mini_preset_at(category,position);
-            apply_preset_to(TSEL,pi);render(16);go_home();ui_draw();check_header_row();
-            assert(TSEL->preset==pi && TSEL->p[P_E7]==ENGINES[category]->presets[pi].e[7]);
-            assert(str_eq(mini_preset_name(TSEL),ENGINES[category]->presets[pi].name));
-            const char *name=mini_preset_name(TSEL);uint32_t length=0;
-            for(const char *p=name;*p;p++){assert(*p>=32 && *p<127);length++;}
-            assert(length && length<=8 && text_w(&FONT_M,name)<=96);
-            for(uint32_t other=0;other<pi;other++)assert(!str_eq(name,ENGINES[category]->presets[other].name));
-            for(uint32_t mod=0;mod<MOD_COUNT;mod++)assert(TSEL->mod[mod]==A_PRESET_MOD[a_source_category(category)][a_source_preset(category,pi)][mod]);
-            mini_page(MP_SOUND1);
-            for(uint32_t slot=0;slot<4;slot++) {
-                int16_t *value;const param_desc_t *d=mini_param(slot,&value);
-                assert(d && value && d->max>d->min);
-                int32_t id=mini_param_id(slot);int16_t shared=TSEL->p[id];
-                mini_param_change(song.sel,id,64,-1);turn(EN_K1+slot,1);
-                mini_param(slot,&value);assert(*value>64 || d->max<=64);
-
-            }
-            total++;
+    unsigned total=0;
+    uint8_t seen[NENGINES][256]={0};
+    for(unsigned c=0;c<MINI_CATEGORIES;c++)for(unsigned i=0,n=mini_preset_count(c);i<n;i++){
+        uint32_t ref=mini_preset_at(c,i),e=MINI_REF_ENGINE(ref),pi=MINI_REF_PRESET(ref);
+        assert(ENGINES[e]->render==additive_render && !seen[e][pi]++);
+        mini_apply_ref(TSEL,ref,1);render(16);go_home();ui_draw();check_header_row();
+        assert(mini_track_ref(TSEL)==ref && mini_track_category(TSEL)==c);
+        assert(TSEL->p[P_E7]==mini_preset_selector(e,pi));
+        const char *name=mini_preset_name(TSEL);
+        assert(str_eq(name,mini_ref_name(ref)) && *name && text_w(&FONT_M,name)<=96);
+        for(const char *q=name;*q;q++)assert(*q>=32 && *q<127 && q-name<8);
+        mini_patch_t p;
+        mini_patch_save(&p,song.sel);
+        for(unsigned k=0;k<P_COUNT;k++){
+            if(k==P_LEVEL || k==P_PAN || k==P_MUTE || k==P_PRIO || k==P_TFLT)continue;
+            assert((k==P_E7?(uint8_t)p.p[k]:p.p[k])==TSEL->p[k]);
         }
+        const wt_glass_t *glass=e==WT_GLASS_ENGINE && pi>=ENGINES[e]->npresets?&WT_GLASS[pi-ENGINES[e]->npresets]:0;
+        for(unsigned k=0;k<MOD_COUNT;k++){
+            int expected=glass?glass->mod[k]:A_PRESET_MOD[a_source_category(e)][a_source_preset(e,pi)][k];
+            if(k==MOD_VIB_DEPTH)expected=mini_vib_position(expected);
+            assert(p.mod[k]==expected && p.mod[k]==TSEL->mod[k]);
+        }
+        mini_page(MP_SOUND1);
+        for(unsigned slot=0;slot<4;slot++){
+            int16_t *value;const param_desc_t *d=mini_param(slot,&value);
+            if(!d)continue;
+            assert(value && d->max>d->min);
+            turn(EN_K1+slot,*value<d->max?1:-1);
+            assert(*value>=d->min && *value<=d->max);
+        }
+        total++;
     }
-    assert(total==275);puts("PASS: eleven categories/275 visible presets, four dedicated drums, shared renderer, controls and saved LFO defaults");
+    assert(total==488);puts("PASS: 14 browse categories and 488 visible sounds fit section snapshots");
 }
 int main(int argc,char **argv) {
     panel_init();settings_init();mini_init();
@@ -480,11 +487,12 @@ int main(int argc,char **argv) {
         if(pg==MP_SETTINGS || !MINI_PAGES[pg].name)continue;
         mini_page(pg);
         for(uint32_t t=0;t<NTRK;t++) {
+            uint32_t previous=ui.page;
             turn(EN_SELECT,1);
             if(pg==MP_SAVE)assert(song.sel==0);
-            else if(pg==MP_SEL) {assert(song.sel==0);assert(mini_meter_bank==((t+1)%2)*4);}
             else assert(song.sel==(t+1)%NTRK);
-            assert(ui.page==pg);
+            if(pg==MP_SEL)assert(mini_meter_bank==(song.sel<4?0:4));
+            ui_draw();assert(ui.page==mini_edit_page(previous));
         }
         ui_draw();
         for(uint32_t k=0;k<4;k++) {int16_t *p;const param_desc_t *d=mini_param(k,&p);if(d&&p){turn(EN_K1+k,1);assert(*p>=d->min&&*p<=d->max);}}
@@ -493,9 +501,9 @@ int main(int argc,char **argv) {
     go_home();song.sel=0;
     for(uint32_t e=0;e<NENGINES;e++) {
         fm1_irq_off();set_engine_of(TSEL,e);fm1_irq_on();render(12);
-        assert(TSEL->eng_req==e);uint32_t n=ENGINES[e]->npresets;
-        uint32_t old_preset=TSEL->preset;turn(EN_PRESET,1);assert(TSEL->eng_req==e);
-        assert(TSEL->preset==mini_preset_at(e,(mini_preset_position(e,old_preset)+1u)%mini_preset_count(e)));
+        assert(TSEL->eng_req==e);
+        uint32_t c=mini_track_category(TSEL),old_preset=mini_track_ref(TSEL);turn(EN_PRESET,1);
+        assert(mini_track_ref(TSEL)==mini_preset_at(c,(mini_preset_position(c,old_preset)+1u)%mini_preset_count(c)));
         key(7,1);double energy=0;for(uint32_t i=0;i<150;i++){block();for(uint32_t j=0;j<CTL*2;j++)energy+=(double)audio[j]*audio[j];}key(7,0);render(150);
         fprintf(stderr,"engine %u energy %.0f\n",e,energy);assert(energy>0);ui_draw();
     }
@@ -515,6 +523,8 @@ int main(int argc,char **argv) {
     chord(B_PLAY,3);assert(song.playing && mini_loop==2);
     tap(B_PLAY);assert(!song.playing);
     mini_loop=0;mini_select_section(0);mini_set_bars(16);go_home();
+    /* Undo the knob sweep before testing a single straight, immediate note. */
+    ms.count_in=0;ms.repeat_mode=0;trk[0].p[P_AMODE]=0;ms.track_shuffle[0]=0;song.g[G_SWING]=0;
     tap(B_REC);assert(song.playing && song.rec==1);
     key(7,1);advance_step();advance_step();key(7,0);assert(mini_used==1 && ms.event[0].gate==2);
     tap(B_PLAY);assert(!song.playing && !song.rec);
@@ -579,7 +589,7 @@ int main(int argc,char **argv) {
     }
     render(12000);assert(audio_quiet());
     mini_page(MP_HOME);ui_draw();
-    printf("PASS: 8 tracks, 9 categories, all pages, fixed controls, gestures, looping, recording, release, audio\n");
+    printf("PASS: 8 tracks, 14 categories, all pages, fixed controls, gestures, looping, recording, release, audio\n");
     printf("sizes: tracks=%zu arena=%zu song=%zu canvas=%zu\n",sizeof trk,sizeof a_voices,sizeof ms,sizeof cv_px);
     return 0;
 }
