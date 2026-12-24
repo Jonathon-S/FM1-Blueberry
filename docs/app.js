@@ -3,6 +3,14 @@ const $ = id => document.getElementById(id)
 const effects = ['reverb','delay','chorus'].map($)
 let worker, files, transfer, catalog, busy = false
 
+// Browser branding only controls the recommendation. Keep USB available wherever Web MIDI works.
+const hasMidi = typeof navigator.requestMIDIAccess === 'function'
+const browser = navigator.userAgentData
+const recommended = browser && !browser.mobile &&
+  browser.brands.some(({brand}) => brand === 'Google Chrome' || brand === 'Microsoft Edge')
+$('browserNotice').hidden = hasMidi && recommended
+$('connect').hidden = $('hint').hidden = !hasMidi
+
 function message(text = '', error = false) {
   $('status').textContent = text
   $('status').hidden = !text

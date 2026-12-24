@@ -7,10 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Blueberry Projects · FM-1</title>
 <link rel="icon" href="blueberry.png">
-<link rel="stylesheet" href="style.css?v=019">
+<link rel="stylesheet" href="style.css?v=019a">
 <script defer src="archive.js"></script>
 <script defer src="midi.js"></script>
-<script defer src="app.js?v=019"></script>
+<script defer src="app.js?v=019a"></script>
 </head>
 <body>
 <main>
@@ -20,6 +20,7 @@
   </header>
   <section>
     <div class="heading"><h2>Source</h2><small>Blueberry 0.1.9+ for USB</small></div>
+    <p id="browserNotice" hidden>To connect your FM-1 over USB, open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
     <button id="connect" class="primary">Connect FM-1 via USB</button>
     <p id="hint">Stop playback, save and allow MIDI access when prompted.</p>
     <input id="files" type="file" accept=".bin,.json" multiple hidden>

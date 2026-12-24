@@ -12,7 +12,31 @@ async function test() {
     page.on('pageerror', e => {throw e})
     page.on('request', r => {assert.equal(r.method(),'GET')})
     page.on('console', log=>{ if (log.type()==='error') console.log(log.text()) })
-    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:8774/')
+    const url = process.env.TEST_URL || 'http://127.0.0.1:8774/'
+    for (const [brand, mobile, midi, notice] of [
+      ['Microsoft Edge',false,true,false], ['Google Chrome',true,true,true],
+      ['Chromium',false,true,true], [null,false,true,true], [null,false,false,true]
+    ]) {
+      const other = await browser.newPage({viewport:{width:375,height:800}})
+      await other.addInitScript(({brand,mobile,midi}) => {
+        Object.defineProperty(navigator, 'userAgentData', {value:brand ? {brands:[{brand}],mobile} : undefined})
+        if (!midi) Object.defineProperty(navigator,'requestMIDIAccess',{value:undefined})
+      }, {brand,mobile,midi})
+      await other.goto(url)
+      assert.equal(await other.isVisible('#browserNotice'),notice)
+      assert.equal(await other.isVisible('#connect'),midi)
+      assert(await other.isEnabled('#choose'))
+      if (!midi) {
+        assert.match(await other.innerText('#browserNotice'), /Chrome or Edge/)
+        await other.setInputFiles('#files','build/test35-PUYA.bin')
+        await other.waitForSelector('#export:enabled')
+        assert(await other.isVisible('#browserNotice') && await other.isHidden('#connect'))
+        assert(await other.evaluate(()=>document.documentElement.scrollWidth===innerWidth))
+      }
+      await other.close()
+    }
+    await page.goto(url)
+    assert(await page.isHidden('#browserNotice') && await page.isVisible('#connect'))
     await page.screenshot({path:'build/desktop.png'})
     assert(await page.isDisabled('#export'))
     const upload = file => page.setInputFiles('#files', file)
