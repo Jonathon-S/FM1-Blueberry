@@ -10,9 +10,9 @@ Blueberry is a custom firmware for the M-VAVE FM-1.
 
 [![Download the latest FM1 Blueberry firmware](assets/download-firmware.svg)](https://github.com/Jonathon-S/FM1-Blueberry/releases/latest/download/FM1-Blueberry.fwsc)
 
-<table>
+<table align="center">
 <tr>
-<td width="60%" valign="top">
+<td width="640" align="center">
 
 **Original demo · 1:03**<br>
 Recording an eight-track loop from scratch.
@@ -20,12 +20,14 @@ Recording an eight-track loop from scratch.
 https://github.com/user-attachments/assets/175aff4d-00f2-447b-ae8d-f65b044b22d6
 
 </td>
-<td width="40%" valign="top">
+</tr>
+<tr>
+<td width="640" align="center">
 
-**[▶ Bitshift · 0:30](https://jonathon-s.github.io/FM1-Blueberry/bitshift.mp4)**<br>
+**Bitshift · 0:30**<br>
 Live section jumps, track mutes and Punch In FX.
 
-[![Play Bitshift](assets/bitshift.png)](https://jonathon-s.github.io/FM1-Blueberry/bitshift.mp4)
+https://github.com/user-attachments/assets/cd368ea8-242d-4ed2-80a9-5e079cff5c79
 
 </td>
 </tr>
